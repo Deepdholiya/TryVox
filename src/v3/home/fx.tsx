@@ -1,16 +1,29 @@
 "use client";
-/* Homepage motion, all in one place:
+/* Site motion, all in one place (mounted once in the layout):
    [data-rv]     fades and rises in when it enters the viewport (children stagger through --i)
    .spot         a soft light follows the pointer across the card
    .cap3d        a keycap that tilts toward the pointer and presses on hover
    [data-count]  counts up to its number once, when first seen
+   .lit          the pointer light; added here to panels and cards on every page
+   Below-the-fold blocks on inner pages are tagged [data-rv] here, so nothing on screen at load flickers.
    Reduced motion skips the tilt and count and shows everything at once. */
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-export function HomeFx() {
+const AUTO_RV = ".sec-h,.pn,.cmp-w,.faq,.bento>li,.cta-g>*,.fit-l,.fit-r,.price>div,.steps>li,.flow4>li,.rows>li,.ph-stats,.badges,.grid2>*,.grid3>*,.grid4>*";
+const AUTO_LIT = ".pn,.bx a,.fit-r a,.price>div,.rows>li,.cell";
+
+export function SiteFx() {
+  const path = usePathname();
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".h3d");
+    const root = document.querySelector<HTMLElement>("main");
     if (!root) return;
+    root.querySelectorAll<HTMLElement>(AUTO_LIT).forEach((el) => el.classList.add("lit"));
+    const fold = innerHeight * 0.92;
+    root.querySelectorAll<HTMLElement>(AUTO_RV).forEach((el) => {
+      if (el.closest("[data-rv]") || el.getBoundingClientRect().top < fold) return;
+      el.setAttribute("data-rv", "");
+    });
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const count = (el: HTMLElement) => {
@@ -42,7 +55,7 @@ export function HomeFx() {
 
     const move = (e: PointerEvent) => {
       const t = e.target as Element | null;
-      const spot = t?.closest<HTMLElement>(".spot");
+      const spot = t?.closest<HTMLElement>(".spot,.lit");
       if (spot) {
         const r = spot.getBoundingClientRect();
         spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -66,11 +79,51 @@ export function HomeFx() {
     };
     root.addEventListener("pointermove", move);
     root.addEventListener("pointerout", out);
+
+    /* chapter counter: the numbered section labels on the page, shown as "03 / 06 · name" */
+    const marks = [...root.querySelectorAll<HTMLElement>(".lbl, .hh-k")]
+      .map((el) => {
+        const n = el.querySelector(".lbl-n, .hh-n")?.textContent?.trim();
+        const name = el.classList.contains("hh-k") ? el.textContent!.replace(/^\s*\d+\s*·\s*/, "") : el.querySelector(".lbl-d + span")?.textContent;
+        return n && name ? { el, n, name: name.trim().toLowerCase() } : null;
+      })
+      .filter((m): m is { el: HTMLElement; n: string; name: string } => !!m);
+    let chap: HTMLDivElement | null = null;
+    let onChap = () => {};
+    if (marks.length >= 3) {
+      chap = document.createElement("div");
+      chap.className = "chap";
+      chap.setAttribute("aria-hidden", "true");
+      chap.innerHTML = '<span class="bar"><i></i></span><span><b></b> / ' + String(marks.length).padStart(2, "0") + ' · <span class="nm"></span></span>';
+      document.body.appendChild(chap);
+      const b = chap.querySelector("b")!;
+      const nm = chap.querySelector<HTMLElement>(".nm")!;
+      const bar = chap.querySelector<HTMLElement>(".bar")!;
+      let raf = 0;
+      onChap = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          let cur = -1;
+          marks.forEach((m, k) => m.el.getBoundingClientRect().top < innerHeight * 0.5 && (cur = k));
+          chap!.classList.toggle("on", cur >= 0 && scrollY > 300);
+          if (cur < 0) return;
+          b.textContent = String(cur + 1).padStart(2, "0");
+          nm.textContent = marks[cur].name;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          bar.style.setProperty("--p", String(max > 0 ? scrollY / max : 0));
+        });
+      };
+      addEventListener("scroll", onChap, { passive: true });
+      onChap();
+    }
     return () => {
+      removeEventListener("scroll", onChap);
+      chap?.remove();
       io.disconnect();
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerout", out);
     };
-  }, []);
+  }, [path]);
   return null;
 }

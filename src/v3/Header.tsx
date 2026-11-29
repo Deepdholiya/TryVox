@@ -178,11 +178,8 @@ export function Header() {
   }, [sheet]);
 
   const cur = (href: string) => (path === href ? "page" : undefined);
-  /* pages whose hero is dark: the transparent header starts with light text */
-  const darkHero = path === "/" || path.startsWith("/solutions/");
-  /* the homepage is dark top to bottom, so its header keeps light text and turns into dark glass on scroll */
-  const darkPage = path === "/";
-  const cls = ["hdr", scrolled && "scrolled", !sheet && darkHero && (!scrolled || darkPage) && "ondk", darkPage && "dkpage", sheet && "open"].filter(Boolean).join(" ");
+  /* every page is dark: light header text, turning into a dark glass bar on scroll */
+  const cls = ["hdr", scrolled && "scrolled", "ondk", "dkpage", sheet && "open"].filter(Boolean).join(" ");
 
   return (
     <header className={cls}>

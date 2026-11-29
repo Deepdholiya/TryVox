@@ -4,7 +4,6 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { ICONS } from "@/content/icons";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-import { HomeFx } from "@/v3/home/fx";
 import { Keypad3D } from "@/v3/home/Keypad3D";
 import "@/v3/home/home.css";
 
@@ -37,6 +36,13 @@ const STEPS: [string, string, string][] = [
   ["Connect", "Bind it to your agent", "Bind the number to your Vapi, Retell, LiveKit or Bolna agent in the dashboard."],
   ["Stream", "Audio flows both ways", "Live audio flows both ways while your agent talks."],
   ["Observe", "See every call", "Webhooks, recordings and call records for every call."],
+];
+
+const RULES: [string, string, string, string][] = [
+  ["Onboarding", "Business KYC, done online", "Upload your documents once. Numbers go live when the check clears.", "id"],
+  ["Outbound", "Consent kept with every campaign", "Record where each contact's consent came from, next to the calls you make.", "users"],
+  ["Messaging", "DLT registration for SMS", "Entity, header and template IDs on file, so messages are delivered.", "mail"],
+  ["Every call", "Verified caller ID and signed webhooks", "Your business name on the screen, and events your server can trust.", "shield"],
 ];
 
 const FAQ: [string, string][] = [
@@ -83,10 +89,12 @@ function Words({ children, hot }: { children: string; hot?: string }) {
   );
 }
 
-function Head({ k, id, children, hot, lead }: { k: string; id: string; children: string; hot?: string; lead?: ReactNode }) {
+function Head({ n, k, id, children, hot, lead }: { n: string; k: string; id: string; children: string; hot?: string; lead?: ReactNode }) {
   return (
     <header className="hh" data-rv>
-      <p className="hh-k">{k}</p>
+      <p className="hh-k">
+        <span className="hh-n">{n}</span> · {k.toLowerCase()}
+      </p>
       <h2 className="hh-t" id={id}>
         <Words hot={hot}>{children}</Words>
       </h2>
@@ -98,9 +106,6 @@ function Head({ k, id, children, hot, lead }: { k: string; id: string; children:
 export default function Home() {
   return (
     <main id="top" className="h3d">
-      {/* hide reveal targets before first paint, only when scripts run */}
-      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('fx')" }} />
-      <HomeFx />
 
       {/* ---------- hero ---------- */}
       <section className="hx" aria-labelledby="hero-h">
@@ -140,7 +145,7 @@ export default function Home() {
 
       {/* ---------- bring your agent ---------- */}
       <section className="sx" aria-labelledby="ways-h">
-        <Head k="Bring your agent" id="ways-h" hot="One phone line." lead="Keep the agent you already built. Bind it to a number in a few clicks, point a SIP trunk at your stack, or place calls from your own code.">
+        <Head n="01" k="Bring your agent" id="ways-h" hot="One phone line." lead="Keep the agent you already built. Bind it to a number in a few clicks, point a SIP trunk at your stack, or place calls from your own code.">
           Any agent, any stack.
         </Head>
         <ul className="hway" data-rv>
@@ -164,7 +169,7 @@ export default function Home() {
 
       {/* ---------- why: six keycaps ---------- */}
       <section className="sx" aria-labelledby="why-h">
-        <Head k="Why TryVox" id="why-h" hot="AI agent needs." lead="The six things a phone line for an AI agent needs, built into one account.">
+        <Head n="02" k="Why TryVox" id="why-h" hot="AI agent needs." lead="The six things a phone line for an AI agent needs, built into one account.">
           What a phone line for an
         </Head>
         <ul className="caps" data-rv>
@@ -216,7 +221,7 @@ export default function Home() {
 
       {/* ---------- how it works ---------- */}
       <section className="sx" aria-labelledby="how-h">
-        <Head k="How it works" id="how-h" hot="phone line." lead="Most teams go live the same day.">
+        <Head n="03" k="How it works" id="how-h" hot="phone line." lead="Most teams go live the same day.">
           Turn any agent into a
         </Head>
         <ol className="hstep" data-rv>
@@ -233,9 +238,59 @@ export default function Home() {
         </ol>
       </section>
 
+      {/* ---------- compliance ---------- */}
+      <section className="sx" aria-labelledby="rules-h">
+        <Head n="04" k="Compliance" id="rules-h" hot="handled for you." lead="KYC, consent and DLT are part of setting up a number, not a project you run on the side. Every record stays on your account if anyone asks.">
+          Indian telecom rules,
+        </Head>
+        <ul className="rules" data-rv>
+          {RULES.map(([k, t, p, icon], n) => (
+            <li key={t} style={i(n)}>
+              <a className="spot rule" href="/products/compliance/">
+                <span className="rule-top">
+                  <span className="rule-i" aria-hidden="true">
+                    {ICONS[icon]}
+                  </span>
+                  <span className="rule-ok">
+                    <i aria-hidden="true" /> {k}
+                  </span>
+                </span>
+                <span className="rule-t">{t}</span>
+                <span className="rule-p">{p}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="px-more" data-rv>
+          <a className="tlk" href="/security/">
+            Security at TryVox <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </section>
+
+      {/* ---------- lead band ---------- */}
+      <section className="lead3" aria-labelledby="lead-h">
+        <div className="lead3-in spot" data-rv>
+          <div>
+            <h2 className="lead3-t" id="lead-h">
+              See what TryVox would connect for your agent.
+            </h2>
+            <p className="lead3-l">Tell us where your agent runs and how many minutes you expect. We&rsquo;ll come back with numbers, a trunk plan and a rate card.</p>
+          </div>
+          <div className="lead3-f">
+            <a className="b3 pri" href="mailto:team@tryvox.io?subject=Rate%20card%20request">
+              Get a rate card <kbd aria-hidden="true">↵</kbd>
+            </a>
+            <a className="b3" href="mailto:team@tryvox.io?subject=Demo%20request">
+              Book a demo
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ---------- pricing ---------- */}
       <section className="sx" aria-labelledby="price-h">
-        <Head k="Pricing" id="price-h" hot="pay per minute." lead="Simple to start, with rate cards for volume. Voice and messaging land on the same bill.">
+        <Head n="05" k="Pricing" id="price-h" hot="pay per minute." lead="Simple to start, with rate cards for volume. Voice and messaging land on the same bill.">
           Pay for the line, then
         </Head>
         <div className="px" data-rv>
@@ -264,7 +319,7 @@ export default function Home() {
 
       {/* ---------- faq ---------- */}
       <section className="sx fq" aria-labelledby="faq-h">
-        <Head k="FAQ" id="faq-h">
+        <Head n="06" k="FAQ" id="faq-h">
           Questions teams ask before they switch.
         </Head>
         <div className="fq-l" data-rv>
