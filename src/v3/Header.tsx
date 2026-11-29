@@ -178,9 +178,8 @@ export function Header() {
   }, [sheet]);
 
   const cur = (href: string) => (path === href ? "page" : undefined);
-  /* pages whose hero is dark: the transparent header starts with light text */
-  const darkHero = path === "/" || path.startsWith("/solutions/");
-  const cls = ["hdr", scrolled && "scrolled", !scrolled && !sheet && darkHero && "ondk", sheet && "open"].filter(Boolean).join(" ");
+  /* every page starts light, so the header is always the white bar */
+  const cls = ["hdr", scrolled && "scrolled", sheet && "open"].filter(Boolean).join(" ");
 
   return (
     <header className={cls}>
