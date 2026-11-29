@@ -101,7 +101,10 @@ export function SiteFx() {
           let cur = -1;
           marks.forEach((m, k) => m.el.getBoundingClientRect().top < innerHeight * 0.5 && (cur = k));
           const nearEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 700;
-          chap!.classList.toggle("on", cur >= 0 && scrollY > 300 && !nearEnd);
+          /* How it works has its own step control at the bottom of the screen, so step aside while it is pinned */
+          const ht = document.querySelector(".htrack")?.getBoundingClientRect();
+          const inHow = !!ht && ht.top < innerHeight * 0.6 && ht.bottom > innerHeight * 0.4;
+          chap!.classList.toggle("on", cur >= 0 && scrollY > 300 && !nearEnd && !inHow);
           links.forEach((a, k) => a.classList.toggle("cur", k === cur));
         });
       };

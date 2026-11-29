@@ -3,11 +3,11 @@ import type { CSSProperties } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-import { HeroFlow } from "@/v3/home/HeroFlow";
+import { HeroFx, HeroRig } from "@/v3/live/HeroLive";
+import { HowItWorks } from "@/v3/live/HowLive";
+import "@/v3/live/live.css";
 import { Numbers } from "@/v3/home/Numbers";
 import { SecHead } from "@/v3/ui";
-import { CallDemo } from "@/v3/home/CallDemo";
-import { Converge } from "@/v3/home/Converge";
 import "@/v3/home/home.css";
 
 export const metadata: Metadata = pageMeta({
@@ -47,32 +47,42 @@ const INTEGRATIONS: [string, string][] = [
 export default function Home() {
   return (
     <main id="top" className="home">
-      {/* ---------- hero ---------- */}
-      <section className="hx" aria-labelledby="hero-h">
-        <div className="wrap">
-          <div className="hx-copy" data-rv>
-            <p className="hx-pill">
-              <i aria-hidden="true" /> Telephony infrastructure for voice AI in India
+      {/* ---------- hero: the live site's hero, as it is ---------- */}
+      <div className="lv">
+        <div className="th hsky" id="hsky">
+          <HeroFx variant="globe" />
+          <section className="hero wrap" aria-labelledby="hero-h">
+            <p className="tag">
+              <i />
+              Telephony infrastructure for voice AI
             </p>
-            <h1 className="h1 hx-t" id="hero-h">
-              Give your voice agent <span className="hl">a real phone number.</span>
-            </h1>
-            <p className="lead hx-l">Numbers, SIP trunks and a Voice API for the AI agent you already built. KYC, consent and DLT are handled, so your agent can take its first call today.</p>
-            <div className="btns hx-cta">
-              <a className="btn" href={APP}>
-                Start free
-              </a>
-              <a className="btn line" href="/contact/">
-                Talk to sales
-              </a>
+            <div className="hero-top">
+              <h1 className="hd h1" id="hero-h">
+                <span className="ln">Give your agent</span> <span className="ln">a <em>phone line.</em></span>
+              </h1>
+              <div className="hero-side">
+                <p className="sub">
+                  Indian phone numbers, SIP trunking and carrier-grade calling APIs that connect any AI voice agent to real phone networks. We don&rsquo;t build agents, so we never compete with yours.
+                </p>
+                <div className="cta">
+                  <a className="kbtn" href={APP}>
+                    Start free
+                  </a>
+                  <a className="obtn" href="/contact/">
+                    Book a demo
+                  </a>
+                </div>
+                <div className="micro">
+                  <span>No lock-in</span>
+                  <span>Pay per minute</span>
+                  <span>Live in minutes</span>
+                </div>
+              </div>
             </div>
-          </div>
-          <div className="hx-vis" data-rv>
-            <HeroFlow />
-            <p className="hx-cap">One call, from the carrier through TryVox to the agent you already run</p>
-          </div>
+            <HeroRig />
+          </section>
         </div>
-      </section>
+      </div>
 
       {/* ---------- client ticker ---------- */}
       <section className="tk" aria-label="Customers">
@@ -241,30 +251,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- how it works (dark): a call played out, then what TryVox does around it ---------- */}
-      <section className="sec dark hw2" aria-labelledby="how-h">
-        <div className="wrap">
-          <div className="hw2-g">
-            <div className="hw2-h">
-              <p className="lbl">
-                <span className="lbl-n">03</span>
-                <span className="lbl-d" aria-hidden="true" />
-                <span>how it works</span>
-              </p>
-              <h2 className="h2 hw2-t" id="how-h">
-                Agents that pick up <span className="hl">real calls.</span>
-              </h2>
-              <p className="lead hw2-l">One call on a TryVox number, from the first ring to the record it leaves behind. Most teams go live the same day.</p>
-            </div>
-            <CallDemo />
-          </div>
-        </div>
-      </section>
-      <section className="sec dark cv-sec" aria-label="Connect, observe, improve">
-        <div className="wrap">
-          <Converge />
-        </div>
-      </section>
+      {/* ---------- how it works: the live site's version, on a darker band ---------- */}
+      <div className="lv">
+        <HowItWorks />
+      </div>
 
       {/* ---------- outcomes ---------- */}
       <section className="sec" aria-labelledby="out-h">
