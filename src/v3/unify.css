@@ -15,7 +15,7 @@
   --sec:104px;
   
   --night:#0B0716; --night-2:#150E26; --night-line:rgba(255,255,255,.1); --night-ink-2:#B3AAC8;
-  --accent:#4E1FB3; --accent-hi:#D9C8FF; --green:#00B900; --ok:#00A300;
+  --accent:#171717; --accent-hi:#FFFFFF; --violet:#4E1FB3; --green:#00B900; --ok:#00A300;
   --key:linear-gradient(155deg,#5A27C4 10%,#3A1491 90%);
   --key-edge:rgba(180,150,255,.35);
   --key-cast:4px 6px 14px rgba(30,8,70,.32),inset 1px 1px 0 rgba(255,255,255,.18);
@@ -48,19 +48,19 @@ main.home .st4{padding:0!important}
 .h1{font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.045em}
 .h2{font-size:clamp(32px,3.9vw,56px);line-height:1.06;letter-spacing:-.04em}
 .h3{letter-spacing:-.02em}
-.hl,.ph-light .hl,.ph-dark .hl{color:var(--accent)}
-.dark .h2 .hl,.dk .h2 .hl,.how .h2 .hl,.cta-band .hl,.ph .hl{color:var(--accent-hi)}
+.hl,.ph-light .hl,.ph-dark .hl{color:var(--ink-4)}
+.dark .h2 .hl,.dk .h2 .hl,.how .h2 .hl,.cta-band .hl,.ph .hl{color:rgba(255,255,255,.5)}
 .lead{font-size:clamp(16px,1.2vw,18px);line-height:1.55}
 .sec-h .lead{font-size:clamp(16px,1.2vw,18px)}
 
 /* section label, as the live tag: green square, small caps text. The number stays for the chapter bar. */
 .lbl{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);gap:10px;align-items:center}
 .lbl::before{content:"";width:7px;height:7px;flex:none;background:var(--green)}
-.lbl-n{color:var(--accent);font-weight:500}
+.lbl-n{color:var(--ink-3);font-weight:500}
 .lbl .lbl-d+span::before{content:"/ ";color:var(--ink-3)}
 .lbl-m{letter-spacing:.04em;text-transform:none}
 .dark .lbl,.dk .lbl,.how .lbl,.cta-band .lbl,.ph .lbl{color:#fff}
-.dark .lbl-n,.dk .lbl-n,.cta-band .lbl-n,.ph .lbl-n{color:var(--accent-hi)}
+.dark .lbl-n,.dk .lbl-n,.cta-band .lbl-n,.ph .lbl-n{color:rgba(255,255,255,.5)}
 
 /* ---------- buttons: the live key and outline ---------- */
 .btn,.hdr .btn,.hdr.ondk .btn,.hero .btn,.ph-dark .btn,.dk .btn,.dark .btn,.how .btn{
@@ -88,7 +88,7 @@ main.home .st4{padding:0!important}
 
 /* ---------- small things that carry the colour ---------- */
 .chip .dot,.ph-chip .dot,.nm-kyc i,.ok{color:var(--ok)}
-.chap a.cur{background:var(--accent)}
+.chap a.cur{background:var(--ink)}
 ::selection{background:#E4D6FF}
 
 /* ---------- inner page heroes: the live sky, as on tryvox.io's inner pages ---------- */
@@ -100,26 +100,26 @@ main.home .st4{padding:0!important}
   -webkit-mask-image:linear-gradient(#000 50%,transparent 85%);mask-image:linear-gradient(#000 50%,transparent 85%)}
 .ph>*{position:relative}
 .ph .h1,.ph-light .h1,.ph-dark .h1{color:#fff}
-.ph .lead,.ph-dark .lead,.ph-light .lead,.ph .ph-note,.ph-dark .ph-note{color:#D3CBEC}
-.ph .crumbs,.ph-dark .crumbs,.ph-light .crumbs{color:#B9AEDB}.ph .crumbs a:hover{color:#fff}.ph .crumbs li+li::before{color:rgba(255,255,255,.3)}
-.ph .chip,.ph .ph-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#E2DBF6}
-.ph .ph-stats dt,.ph-dark .ph-stats dt{color:#B9AEDB}.ph .ph-stats dd{color:#fff}
+.ph .lead,.ph-dark .lead,.ph-light .lead,.ph .ph-note,.ph-dark .ph-note{color:rgba(255,255,255,.74)}
+.ph .crumbs,.ph-dark .crumbs,.ph-light .crumbs{color:rgba(255,255,255,.6)}.ph .crumbs a:hover{color:#fff}.ph .crumbs li+li::before{color:rgba(255,255,255,.3)}
+.ph .chip,.ph .ph-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.86)}
+.ph .ph-stats dt,.ph-dark .ph-stats dt{color:rgba(255,255,255,.6)}.ph .ph-stats dd{color:#fff}
 .ph .ph-stats,.ph .ph-stats div{border-color:rgba(255,255,255,.16)}
 .ph .ph-stage,.ph-light .ph-stage,.ph-dark .ph-stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
 .ph .ph-vis,.ph-dark .ph-vis{color:#fff}
 .ph .pn{color:var(--ink)}
 
 /* ---------- home details ---------- */
-main.home .hl{color:var(--accent)}
-main.home .dark .hl{color:var(--accent-hi)}
+main.home .hl{color:var(--ink-4)}
+main.home .dark .hl{color:rgba(255,255,255,.5)}
 .cta2-k{font-size:12px!important;letter-spacing:.07em!important;color:#fff!important}
 .cta2-k i,.cta2-k::before{background:var(--green)!important}
 .cta2-ticks{color:var(--night-ink-2)!important}
 .cta2-ticks li::before{color:var(--green)!important}
 @media (min-width:761px){.tk-cap{padding-left:0!important}}
-.nm-buy.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.nm-tab[aria-selected="true"]{box-shadow:inset 2px 0 0 var(--accent)}
-main.home .nm-buy.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.nm-buy.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.nm-tab[aria-selected="true"]{box-shadow:inset 2px 0 0 var(--ink)}
+main.home .nm-buy.on{background:var(--ink);border-color:var(--ink);color:#fff}
 @media (max-width:640px){main.home .st4-g>div{padding:var(--s4) 12px}main.home .st4-g dd{font-size:clamp(26px,7.6vw,34px)}}
 
 /* ---------- How it works: a dark segmented control at the bottom, square, with the docs link beside it ---------- */
@@ -143,3 +143,28 @@ main .lv{--key:linear-gradient(155deg,#5A27C4 10%,#3A1491 90%);--key-edge:rgba(1
 main .lv .kbtn:hover{box-shadow:6px 9px 18px rgba(30,8,70,.38),inset 1px 1px 0 rgba(255,255,255,.22)}
 .hdr .logo,.hdr .logo svg,.hdr .logo img{flex:none}
 @media (max-width:640px){.hdr .btn{height:36px;padding:0 12px;font-size:11px}main.home .st4-g dd{font-size:clamp(22px,6.4vw,30px)}main.home .st4-g>div{padding:var(--s4) 10px}}
+
+/* ---------- v18: no italic anywhere, no purple text ---------- */
+*,*::before,*::after{font-style:normal!important}
+main .lv{--accent:#171717}
+main .lv em,main .lv .th h1 em,main .lv .th .hd em,main .lv .hd em{color:rgba(255,255,255,.55)!important;font-family:inherit!important}
+main .lv .htitle em,main .lv .how em{color:inherit!important}
+main .lv .seg .cnt b{color:inherit}
+.tl,.pn-bar .r,.trace .k,.steps .n,.stage2-h .n,.how3-n,.ticks li::before,.faq-jump a:hover,.tag.acc,.hop.us,.cid .av,.sc-ic{color:var(--ink)}
+.ph .tl,.dark .tl,.dk .tl,.cta-band .tl{color:#fff}
+.ph .pn-bar .r{color:var(--ink)}
+
+/* ---------- v18: horizontal lines and grids run out to the margin lines; text stays 24px inside ---------- */
+main .wrap>:is(.ft4,.nm,.oc,.ig,.st4-g,.cmp-w,.feat,.how3,.steps,.stage,.logos,.say,.ph-stats),
+main .wrap>*>:is(.ft4,.nm,.oc,.ig,.st4-g,.cmp-w,.feat,.how3,.steps,.stage,.logos,.say,.ph-stats){
+  margin-left:calc(-1 * var(--inset));margin-right:calc(-1 * var(--inset));width:auto;max-width:none}
+/* cells that had no inner space get the same 24px, so their text never sits on a line */
+:is(.how3,.steps)>li,.ph-stats>div,.say>*,.oc>li,.ig>li{padding-left:var(--inset);padding-right:var(--inset)}
+.cmp th:first-child,.cmp td:first-child{padding-left:var(--inset)}
+.cmp th:last-child,.cmp td:last-child{padding-right:var(--inset)}
+.feat>*{padding-left:var(--inset);padding-right:var(--inset)}
+main .lv .g-lcd,main .lv .g-lcd *{color:#F2F0F5!important;text-shadow:0 0 18px rgba(255,255,255,.18)!important}
+.ig>li{padding-left:12px;padding-right:12px;min-width:0}
+@media (max-width:640px){.ig>li{padding-left:6px;padding-right:6px}}
+@media (max-width:560px){main.home .ig{grid-template-columns:repeat(2,minmax(0,1fr))}main.home .ig li:nth-child(3n+1){border-left:1px solid var(--line)}main.home .ig li:nth-child(2n+1){border-left:0}main.home .ig li:nth-child(n+3){border-top:1px solid var(--line)}main.home .ig li{min-height:120px}}
+.ig-more{padding-left:var(--inset)!important;padding-right:var(--inset)!important}
