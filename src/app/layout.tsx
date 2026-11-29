@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@/v3/v3.css";
-import "@/v3/dark.css";
+import "@/v3/light.css";
 import { JsonLd, LogoDefs } from "@/components/ui";
 import { ONE_LINER, SITE_NAME, SITE_URL } from "@/content/site";
 import { ORG_LD } from "@/lib/seo";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { types: { "text/plain": [{ url: "/llms.txt", title: "LLM summary" }] } },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#07060B", colorScheme: "dark" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#FFFFFF", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

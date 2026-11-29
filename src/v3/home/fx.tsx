@@ -2,11 +2,10 @@
 /* Site motion, all in one place (mounted once in the layout):
    [data-rv]     fades and rises in when it enters the viewport (children stagger through --i)
    .spot         a soft light follows the pointer across the card
-   .cap3d        a keycap that tilts toward the pointer and presses on hover
    [data-count]  counts up to its number once, when first seen
    .lit          the pointer light; added here to panels and cards on every page
    Below-the-fold blocks on inner pages are tagged [data-rv] here, so nothing on screen at load flickers.
-   Reduced motion skips the tilt and count and shows everything at once. */
+   Reduced motion skips the count and shows everything at once. */
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -61,24 +60,8 @@ export function SiteFx() {
         spot.style.setProperty("--mx", `${e.clientX - r.left}px`);
         spot.style.setProperty("--my", `${e.clientY - r.top}px`);
       }
-      const cap = t?.closest<HTMLElement>(".cap3d");
-      if (cap && !reduce && e.pointerType === "mouse") {
-        const r = cap.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        cap.style.setProperty("--ry", `${x * 10}deg`);
-        cap.style.setProperty("--rx", `${-y * 10}deg`);
-      }
-    };
-    const out = (e: PointerEvent) => {
-      const cap = (e.target as Element | null)?.closest<HTMLElement>(".cap3d");
-      if (cap && !cap.contains(e.relatedTarget as Node)) {
-        cap.style.setProperty("--rx", "0deg");
-        cap.style.setProperty("--ry", "0deg");
-      }
     };
     root.addEventListener("pointermove", move);
-    root.addEventListener("pointerout", out);
 
     /* chapter counter: the numbered section labels on the page, shown as "03 / 06 · name" */
     const marks = [...root.querySelectorAll<HTMLElement>(".lbl, .hh-k")]
@@ -130,7 +113,6 @@ export function SiteFx() {
       chap?.remove();
       io.disconnect();
       root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerout", out);
     };
   }, [path]);
   return null;

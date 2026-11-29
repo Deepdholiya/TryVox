@@ -178,8 +178,8 @@ export function Header() {
   }, [sheet]);
 
   const cur = (href: string) => (path === href ? "page" : undefined);
-  /* every page is dark: light header text, turning into a dark glass bar on scroll */
-  const cls = ["hdr", scrolled && "scrolled", "ondk", "dkpage", sheet && "open"].filter(Boolean).join(" ");
+  /* every page starts light, so the header is always the white bar */
+  const cls = ["hdr", scrolled && "scrolled", sheet && "open"].filter(Boolean).join(" ");
 
   return (
     <header className={cls}>
