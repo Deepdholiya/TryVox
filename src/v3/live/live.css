@@ -43,10 +43,10 @@
 .lv .tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .lv .tag i{width:7px;height:7px;background:var(--green);display:inline-block;flex:none}
 .lv .sub{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:46ch;line-height:1.5}
-.lv .kbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9px;background:var(--key);color:#fff;font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--key-edge);box-shadow:var(--key-cast);transition:transform .15s cubic-bezier(.16,.84,.32,1),box-shadow .15s,filter .2s;white-space:nowrap}
+.lv .kbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:0;background:var(--key);color:#fff;font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--key-edge);box-shadow:var(--key-cast);transition:transform .15s cubic-bezier(.16,.84,.32,1),box-shadow .15s,filter .2s;white-space:nowrap}
 .lv .kbtn:hover{filter:brightness(1.06)}
 .lv .kbtn:active,.lv .kbtn.down{transform:translate(2px,3px);box-shadow:var(--key-cast-down)}
-.lv .obtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel);font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;transition:border-color .2s,transform .15s}
+.lv .obtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:0;border:1px solid var(--line-2);background:var(--panel);font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;transition:border-color .2s,transform .15s}
 .lv .obtn:hover{border-color:var(--ink)}
 .lv .obtn:active{transform:translate(1px,2px)}
 .lv .hero{padding-block:clamp(48px,7vw,88px) clamp(40px,6vw,64px)}
@@ -56,7 +56,7 @@
 .lv .hero .cta{margin-top:26px}
 .lv .hero h1 .ln{display:block}
 .lv .hero h1 em{color:var(--accent)}
-.lv .rig{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(40,20,90,.45),0 0 0 1px var(--line-2);min-height:440px}
+.lv .rig{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:1fr 1fr;border-radius:0;overflow:hidden;box-shadow:0 50px 90px -40px rgba(40,20,90,.45),0 0 0 1px var(--line-2);min-height:440px}
 .lv .glass{background:var(--glass);color:var(--glass-ink);padding:26px 26px 22px;display:flex;flex-direction:column;position:relative;min-width:0}
 .lv .glass::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.07),transparent 60%);pointer-events:none;z-index:0}
 .lv .glass::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9;
@@ -73,15 +73,15 @@
 .lv .g-lcd{font-family:var(--f-dot);font-weight:800;font-size:clamp(22px,2.6vw,30px);letter-spacing:.03em;color:#CDB0FF;text-shadow:0 0 14px rgba(180,140,255,.45);margin-top:18px}
 .lv .g-feed{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;margin:18px 0;min-height:150px;overflow:hidden}
 .lv .msg{max-width:84%;font-size:14px;line-height:1.45;animation:lv-pop .45s var(--ease) both}
-.lv .msg.c{align-self:flex-end;background:#F1EEF6;color:#17131F;padding:10px 14px;border-radius:10px}
+.lv .msg.c{align-self:flex-end;background:#F1EEF6;color:#17131F;padding:10px 14px;border-radius:0}
 .lv .msg.a{align-self:flex-start;color:var(--glass-ink)}
 .lv .msg.ev{font-family:var(--f-mono);font-size:12px;color:var(--glass-ink-2);border-left:1px solid var(--glass-ink-3);padding-left:10px}
 .lv .msg.ev.ok{color:var(--ok);border-left-color:var(--ok)}
 .lv .g-hint{font-size:15px;color:var(--glass-ink-2);max-width:36ch}
-.lv .g-form{display:flex;gap:6px;margin-top:16px;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:5px;background:rgba(255,255,255,.03)}
+.lv .g-form{display:flex;gap:6px;margin-top:16px;border:1px solid rgba(255,255,255,.14);border-radius:0;padding:5px;background:rgba(255,255,255,.03)}
 .lv .g-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0 10px;font-size:14px;color:var(--glass-ink)}
 .lv .g-form input::placeholder{color:var(--glass-ink-3)}
-.lv .g-form button{height:36px;padding:0 14px;border-radius:7px;background:#F1EEF6;color:#17131F;font-size:13.5px;font-weight:500}
+.lv .g-form button{height:36px;padding:0 14px;border-radius:0;background:#F1EEF6;color:#17131F;font-size:13.5px;font-weight:500}
 .lv .g-fine{font-size:11.5px;color:var(--glass-ink-3);margin-top:10px}
 .lv .g-done{margin-top:4px;font-size:14px;color:var(--glass-ink)}
 .lv .g-done a{color:#CDB0FF;text-decoration:underline;text-underline-offset:3px}
@@ -100,7 +100,7 @@
 .lv .grille i{width:3px;height:3px;border-radius:50%;background:rgba(40,36,48,.5)}
 .lv .dial{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;width:clamp(150px,15vw,210px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EDEBF0,#C9C5CF 70%);box-shadow:0 18px 30px rgba(40,30,60,.28),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(40,36,48,.12);display:grid;place-items:center;transition:transform .15s}
 .lv .dial-face{width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 32%,#FBFAFC,#E4E1E8 75%);box-shadow:0 6px 14px rgba(40,30,60,.22),inset 0 -3px 6px rgba(0,0,0,.06),inset 0 2px 2px #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--pad-ink);transition:box-shadow .15s}
-.lv .dial-face .dash{width:22px;height:3px;border-radius:2px;background:#8D8896;transition:background-color .3s,box-shadow .3s}
+.lv .dial-face .dash{width:22px;height:3px;border-radius:0;background:#8D8896;transition:background-color .3s,box-shadow .3s}
 .lv .dial.live .dash{background:#8B4CF6;box-shadow:0 0 10px 2px rgba(139,76,246,.6)}
 .lv .dial:hover .dial-face{box-shadow:0 8px 18px rgba(40,30,60,.26),inset 0 -3px 6px rgba(0,0,0,.06),inset 0 2px 2px #fff}
 .lv .dial.down{transform:scale(.97)}
@@ -132,16 +132,16 @@
 .lv .htitle p{margin:16px auto 0;font-size:clamp(16px,1.5vw,19px);color:rgba(245,241,255,.8);max-width:46ch;transition:opacity .45s .05s}
 .lv .htitle.swap h3{opacity:0;transform:translateY(10px)}
 .lv .htitle.swap p{opacity:0}
-.lv .seg{position:absolute;left:50%;bottom:28px;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(20,10,40,.06);box-shadow:0 22px 44px -16px rgba(30,10,70,.45);z-index:2;max-width:calc(100% - 32px)}
+.lv .seg{position:absolute;left:50%;bottom:28px;translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;border-radius:0;background:#FFFFFF;border:1px solid rgba(20,10,40,.06);box-shadow:0 22px 44px -16px rgba(30,10,70,.45);z-index:2;max-width:calc(100% - 32px)}
 .lv .seg .cnt{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:#8E889C;padding:0 10px 0 10px;white-space:nowrap}
 .lv .seg .cnt b{color:#6D2EE6;font-weight:500}
-.lv .seg .grp{display:flex;background:#F4F1FA;border-radius:11px;padding:3px}
-.lv .seg button{position:relative;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 11px;border-radius:9px;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6578;transition:color .2s,background-color .25s,box-shadow .25s}
+.lv .seg .grp{display:flex;background:#F4F1FA;border-radius:0;padding:3px}
+.lv .seg button{position:relative;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 11px;border-radius:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B6578;transition:color .2s,background-color .25s,box-shadow .25s}
 .lv .seg button:hover{color:#17131F}
 .lv .seg button.on{background:#FFFFFF;color:#17131F;box-shadow:0 1px 2px rgba(20,10,40,.12),0 0 0 1px rgba(20,10,40,.06)}
 .lv .seg button .pf{order:-1;--p:0;width:14px;height:14px;border-radius:50%;flex:none;background:conic-gradient(#7444CF calc(var(--p)*1turn),#DDD6EA 0);-webkit-mask:radial-gradient(circle,transparent 3.2px,#000 3.8px);mask:radial-gradient(circle,transparent 3.2px,#000 3.8px);transition:background .2s}
 .lv .seg button.done .pf{-webkit-mask:none;mask:none;background:#00B900 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.2' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.lv .seg a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;background:var(--key);color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--key-edge)}
+.lv .seg a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:0;background:var(--key);color:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--key-edge)}
 .lv .rv{transition:transform .9s var(--ease),opacity .9s var(--ease)}
 @media (max-width:1000px){.lv .rig{grid-template-columns:minmax(0,1fr)}.lv .hero-top h1,.lv .hero-side{grid-column:1/-1}.lv .hero-side{padding-top:20px}.lv .pad{min-height:340px}}
 @media (max-width:640px){.lv .seg a,.lv .seg .cnt{display:none}.lv .seg button{padding:0 10px}}
@@ -249,7 +249,7 @@
 @media (max-width:1000px){.lv .th>.th-3d-globe.th-3d{display:block!important;height:720px}.lv .th>.th-3d-globe.on{opacity:.24}}
 .lv .htrack{height:250vh!important}
 .lv .g-form input{font-family:var(--f-sans)!important}
-@media (max-width:640px){.lv .g-form{flex-direction:column;align-items:stretch;gap:10px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;max-width:none}.lv .g-form input{height:48px!important;min-height:48px;padding:0 16px!important;border-radius:10px;font-size:16px!important}.lv .g-form input{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.16)!important}.lv .g-form input:focus{border-color:var(--brand,#9D61FF)!important;outline:0}.lv .g-form button{width:100%;height:40px!important}}
+@media (max-width:640px){.lv .g-form{flex-direction:column;align-items:stretch;gap:10px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;max-width:none}.lv .g-form input{height:48px!important;min-height:48px;padding:0 16px!important;border-radius:0;font-size:16px!important}.lv .g-form input{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.16)!important}.lv .g-form input:focus{border-color:var(--brand,#9D61FF)!important;outline:0}.lv .g-form button{width:100%;height:40px!important}}
 .lv .htitle h3{font-size:var(--t-h2)!important;line-height:1.06!important;letter-spacing:-.04em!important}
 /* undo the redesign's own .hero and .tag styles, which share these class names */
 .lv .hero{background:none;color:inherit;padding-bottom:clamp(40px,6vw,64px)}

@@ -6,29 +6,36 @@
    - the live buttons: the violet key and the outline button, in Instrument Sans caps
    - the live night colour (deep violet-black) for every dark band, header to footer */
 
+/* margins (v17): the frame lines sit 60px from the screen edge, and content sits 24px inside them */
 :root{
-  --max:1160px;
-  --gut:40px;
+  --edge:60px;
+  --inset:24px;
+  --gut:calc(var(--edge) + var(--inset));
+  --max:100vw;
   --sec:104px;
-  --edge:max(var(--gut),calc((100% - var(--max)) / 2));
+  
   --night:#0B0716; --night-2:#150E26; --night-line:rgba(255,255,255,.1); --night-ink-2:#B3AAC8;
-  --accent:#6D2EE6; --accent-hi:#D9C8FF; --green:#00B900; --ok:#00A300;
-  --key:linear-gradient(155deg,#B583FF 12%,#8B4CF6 88%);
-  --key-edge:rgba(230,210,255,.7);
-  --key-cast:6px 9px 16px rgba(60,20,120,.28),3px 5px 7px rgba(60,20,120,.3),inset 1px 1px 0 rgba(255,255,255,.35);
-  --key-cast-down:1px 2px 3px rgba(60,20,120,.4),inset 1px 1px 0 rgba(255,255,255,.2);
+  --accent:#4E1FB3; --accent-hi:#D9C8FF; --green:#00B900; --ok:#00A300;
+  --key:linear-gradient(155deg,#5A27C4 10%,#3A1491 90%);
+  --key-edge:rgba(180,150,255,.35);
+  --key-cast:4px 6px 14px rgba(30,8,70,.32),inset 1px 1px 0 rgba(255,255,255,.18);
+  --key-cast-down:1px 2px 3px rgba(30,8,70,.4),inset 1px 1px 0 rgba(255,255,255,.12);
+  /* just the two margin lines, as a background layer */
+  --rails:linear-gradient(90deg,transparent calc(var(--edge) - 1px),rgba(15,13,20,.1) calc(var(--edge) - 1px),rgba(15,13,20,.1) var(--edge),transparent var(--edge),transparent calc(100% - var(--edge)),rgba(15,13,20,.1) calc(100% - var(--edge)),rgba(15,13,20,.1) calc(100% - var(--edge) + 1px),transparent calc(100% - var(--edge) + 1px));
+  --rails-dk:linear-gradient(90deg,transparent calc(var(--edge) - 1px),rgba(255,255,255,.1) calc(var(--edge) - 1px),rgba(255,255,255,.1) var(--edge),transparent var(--edge),transparent calc(100% - var(--edge)),rgba(255,255,255,.1) calc(100% - var(--edge)),rgba(255,255,255,.1) calc(100% - var(--edge) + 1px),transparent calc(100% - var(--edge) + 1px));
 }
-@media (max-width:1000px){:root{--gut:24px;--sec:88px}}
-@media (max-width:640px){:root{--gut:16px;--sec:64px}}
+@media (max-width:1000px){:root{--edge:32px;--inset:24px;--sec:88px}}
+@media (max-width:640px){:root{--edge:16px;--inset:16px;--sec:64px}}
 
-/* ---------- container: the same box for every section and the header ---------- */
-.wrap,main .lv .wrap{max-width:calc(var(--max) + var(--gut) * 2);margin-left:auto;margin-right:auto;padding-left:var(--gut)!important;padding-right:var(--gut)!important;box-sizing:border-box}
-main .lv .th::before,main .lv .th::after{width:min(var(--max),calc(100% - var(--gut) * 2))}
-.hdr .hdr-in,.hdr.scrolled .hdr-in{max-width:calc(var(--max) + var(--gut) * 2);padding:0 var(--gut)}
+/* ---------- container: full width between the margin lines, for every section and the header ---------- */
+.wrap,main .lv .wrap{max-width:none;margin-left:0;margin-right:0;padding-left:var(--gut)!important;padding-right:var(--gut)!important;box-sizing:border-box}
+.hdr .hdr-in,.hdr.scrolled .hdr-in{max-width:none;padding:0 var(--gut)}
 .annc{padding-left:var(--gut);padding-right:var(--gut)}
-/* nothing is inset inside the frame: headings, cells and inner pages all start on the frame line */
-@media (min-width:761px){main:not(.home) .wrap{padding-left:var(--gut)!important;padding-right:var(--gut)!important}}
 main.home .sec-h{padding:0}
+/* the hero and inner heroes keep only the two margin lines: no globe, no columns */
+main .lv .th::before,main .lv .th::after{width:calc(100% - var(--edge) * 2);background-image:none;border-left:1px solid var(--gl);border-right:1px solid var(--gl)}
+main .lv .th-f,main .lv .th-3d,main .lv .hsky-g{display:none}
+@media (max-width:1000px){main .lv .th::before{display:block!important}}
 
 /* ---------- rhythm: one space above and below every section ---------- */
 .sec,main.home .sec,main.home .sec.dark{padding-top:var(--sec);padding-bottom:var(--sec);margin-top:0}
@@ -57,7 +64,7 @@ main.home .st4{padding:0!important}
 
 /* ---------- buttons: the live key and outline ---------- */
 .btn,.hdr .btn,.hdr.ondk .btn,.hero .btn,.ph-dark .btn,.dk .btn,.dark .btn,.how .btn{
-  height:44px;padding:0 20px;border-radius:9px;border:1px solid var(--key-edge);background:var(--key);color:#fff;
+  height:44px;padding:0 20px;border-radius:0;border:1px solid var(--key-edge);background:var(--key);color:#fff;
   font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;box-shadow:var(--key-cast);
   transition:transform .18s cubic-bezier(.16,.84,.32,1),box-shadow .18s,filter .2s}
 .btn:hover,.hdr .btn:hover,.hdr.ondk .btn:hover,.ph-dark .btn:hover,.dk .btn:hover,.dark .btn:hover,.how .btn:hover{
@@ -71,12 +78,10 @@ main.home .st4{padding:0!important}
 .btn.sm,.hdr .btn{height:38px;padding:0 16px;font-size:11.5px}
 .btn:focus-visible{outline:2px solid #9D61FF;outline-offset:3px}
 
-/* ---------- dark bands: the live night, with the same six column lines as the hero ---------- */
-.sec.dark,.sec.how,.cta-band{background-color:var(--night);
-  background-image:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-  background-size:calc(min(var(--max),100% - 2 * var(--gut)) / 6) 100%;background-position:var(--edge) 0;background-repeat:repeat}
-.sec.dark{background-image:radial-gradient(60% 80% at 50% 0%,rgba(109,46,230,.28),transparent 70%),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-  background-size:100% 100%,calc(min(var(--max),100% - 2 * var(--gut)) / 6) 100%;background-position:0 0,var(--edge) 0;background-repeat:no-repeat,repeat}
+/* ---------- dark bands: the live night, with only the two margin lines ---------- */
+.sec.dark,.sec.how,.cta-band{background-color:var(--night);background-image:var(--rails-dk);background-size:auto;background-position:0 0;background-repeat:no-repeat}
+.sec.dark{background-image:var(--rails-dk),radial-gradient(60% 80% at 50% 0%,rgba(78,31,179,.3),transparent 70%)}
+.sec.dark::before,.sec.how::before{display:none}
 .ft{background:var(--night)}
 .annc{background:var(--night)}
 .annc .tg{background:rgba(157,97,255,.22);color:#E9DEFF}
@@ -90,8 +95,8 @@ main.home .st4{padding:0!important}
 .ph,.ph-light,.ph-dark{position:relative;color:#F3F0F9;border-bottom:0;
   padding-bottom:calc(var(--sec) + 32px);
   background:linear-gradient(180deg,#110724 0%,#1E0D44 20%,#3A1B8A 50%,#5B34C9 70%,#7E5AE6 82%,#CDBDFF 93%,#fff 100%)}
-.ph::before{content:"";position:absolute;inset:0 auto 0 50%;width:min(var(--max),calc(100% - var(--gut) * 2));transform:translateX(-50%);pointer-events:none;
-  background-image:linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:calc(100% / 6) 100%;border-right:1px solid rgba(255,255,255,.08);
+.ph::before{content:"";position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);pointer-events:none;
+  width:calc(100% - var(--edge) * 2);border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12);
   -webkit-mask-image:linear-gradient(#000 50%,transparent 85%);mask-image:linear-gradient(#000 50%,transparent 85%)}
 .ph>*{position:relative}
 .ph .h1,.ph-light .h1,.ph-dark .h1{color:#fff}
@@ -116,3 +121,25 @@ main.home .dark .hl{color:var(--accent-hi)}
 .nm-tab[aria-selected="true"]{box-shadow:inset 2px 0 0 var(--accent)}
 main.home .nm-buy.on{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (max-width:640px){main.home .st4-g>div{padding:var(--s4) 12px}main.home .st4-g dd{font-size:clamp(26px,7.6vw,34px)}}
+
+/* ---------- How it works: a dark segmented control at the bottom, square, with the docs link beside it ---------- */
+main .lv .how{position:relative}
+main .lv .hstage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--rails-dk)}
+main .lv .seg{gap:6px;padding:5px;background:#17131D;border:1px solid rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 24px 50px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+main .lv .seg .cnt{display:none}
+main .lv .seg .grp{gap:2px;padding:3px;background:#0E0B13;border:1px solid rgba(255,255,255,.07)}
+main .lv .seg button{height:34px;padding:0 18px;font-size:11.5px;letter-spacing:.08em;color:#8A8494;background:transparent;border:1px solid transparent;box-shadow:none}
+main .lv .seg button:hover{color:#E7E3EE}
+main .lv .seg button.on{color:#fff;background:#2A2532;border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* step progress: a thin violet line along the bottom of each step */
+main .lv .seg button .pf,main .lv .seg button.done .pf{position:absolute;left:10px;right:10px;bottom:4px;width:auto;height:1px;background:#8B5CF6;-webkit-mask:none;mask:none;transform-origin:left;transform:scaleX(var(--p,0));transition:none}
+main .lv .seg button.done .pf{transform:none;background:rgba(139,92,246,.55)}
+main .lv .seg a{height:40px;padding:0 16px;gap:10px;background:#1E1924;border:1px solid rgba(255,255,255,.14);color:#EDE9F3;font-size:11.5px;letter-spacing:.08em;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+main .lv .seg a::before{content:"";width:12px;height:2px;background:#8B5CF6}
+main .lv .seg a:hover{background:#29232F;border-color:rgba(255,255,255,.24)}
+
+/* the live hero's own buttons take the same darker violet */
+main .lv{--key:linear-gradient(155deg,#5A27C4 10%,#3A1491 90%);--key-edge:rgba(180,150,255,.35);--key-cast:4px 6px 14px rgba(30,8,70,.32),inset 1px 1px 0 rgba(255,255,255,.18);--key-cast-down:1px 2px 3px rgba(30,8,70,.4),inset 1px 1px 0 rgba(255,255,255,.12)}
+main .lv .kbtn:hover{box-shadow:6px 9px 18px rgba(30,8,70,.38),inset 1px 1px 0 rgba(255,255,255,.22)}
+.hdr .logo,.hdr .logo svg,.hdr .logo img{flex:none}
+@media (max-width:640px){.hdr .btn{height:36px;padding:0 12px;font-size:11px}main.home .st4-g dd{font-size:clamp(22px,6.4vw,30px)}main.home .st4-g>div{padding:var(--s4) 10px}}

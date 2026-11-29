@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-import { HeroFx, HeroRig } from "@/v3/live/HeroLive";
+import { HeroRig } from "@/v3/live/HeroLive";
 import { HowItWorks } from "@/v3/live/HowLive";
 import "@/v3/live/live.css";
 import { Numbers } from "@/v3/home/Numbers";
@@ -50,7 +50,6 @@ export default function Home() {
       {/* ---------- hero: the live site's hero, as it is ---------- */}
       <div className="lv">
         <div className="th hsky" id="hsky">
-          <HeroFx variant="globe" />
           <section className="hero wrap" aria-labelledby="hero-h">
             <p className="tag">
               <i />

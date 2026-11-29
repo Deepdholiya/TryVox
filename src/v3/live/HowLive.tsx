@@ -22,12 +22,15 @@ export function HowItWorks() {
     const cx = cv.getContext("2d")!;
     const ht = one(how, ".htrack"), hs = one(how, ".hstage");
     const railB = all(how, ".seg .grp button");
-    let hp = 0, W = 0, H = 0;
+    let hp = 0, W = 0, H = 0, L = 0;
     const t0 = performance.now();
     const size = () => {
       const d = Math.min(2, devicePixelRatio || 1);
       W = hs.clientWidth;
       H = hs.clientHeight;
+      /* strands start inside the page margin lines: margin + padding, as set in unify.css */
+      const cs = getComputedStyle(hs);
+      L = (parseFloat(cs.getPropertyValue("--edge")) || 0) + (parseFloat(cs.getPropertyValue("--inset")) || L);
       cv.width = Math.max(1, W * d);
       cv.height = Math.max(1, H * d);
       cx.setTransform(d, 0, 0, d, 0, 0);
@@ -49,7 +52,7 @@ export function HowItWorks() {
         const reach = gi === 0 ? clamp(0.35 + hp * 2.2, 0, 1) : clamp((hp - 0.2) * 2.6, 0, 1);
         const sp = H * (mob ? 0.007 : 0.009);
         for (let k = 0; k < g.n; k++) {
-          const sx = W * 0.03 + ((k * 37) % 11) * W * 0.004, sy = H * g.y + (k - g.n / 2) * sp + Math.sin(t * 0.6 + k) * 2;
+          const sx = L + ((k * 37) % 11) * W * 0.004, sy = H * g.y + (k - g.n / 2) * sp + Math.sin(t * 0.6 + k) * 2;
           const c1x = W * 0.28, c1y = sy + (k - g.n / 2) * 3, c2x = nx - W * 0.18, c2y = ny + (k - g.n / 2) * 1.2, steps = 60, lim = Math.floor(steps * reach);
           cx.beginPath();
           cx.moveTo(sx, sy);
@@ -74,7 +77,7 @@ export function HowItWorks() {
         }
         cx.fillStyle = `rgba(${col},${active ? 0.85 : 0.45})`;
         cx.font = "13px 'Instrument Sans', system-ui, sans-serif";
-        cx.fillText(g.label, W * 0.03, H * g.y - (sp * g.n) / 2 - 12);
+        cx.fillText(g.label, L, H * g.y - (sp * g.n) / 2 - 12);
       });
       const lbl = hp > 0.72 ? "Your agent, on every call" : hp > 0.48 ? "Your agent, live" : "Your agent";
       cx.font = "500 15px 'Instrument Sans', system-ui, sans-serif";
