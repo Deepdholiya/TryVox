@@ -88,17 +88,28 @@ export function SiteFx() {
         return n && name ? { el, n, name: name.trim().toLowerCase() } : null;
       })
       .filter((m): m is { el: HTMLElement; n: string; name: string } => !!m);
-    let chap: HTMLDivElement | null = null;
+    let chap: HTMLElement | null = null;
     let onChap = () => {};
     if (marks.length >= 3) {
-      chap = document.createElement("div");
+      /* a floating bar of chapter keys, like a segmented control: click to jump, the current one is pressed */
+      chap = document.createElement("nav");
       chap.className = "chap";
-      chap.setAttribute("aria-hidden", "true");
-      chap.innerHTML = '<span class="bar"><i></i></span><span><b></b> / ' + String(marks.length).padStart(2, "0") + ' · <span class="nm"></span></span>';
+      chap.setAttribute("aria-label", "Sections on this page");
+      const links = marks.map((m) => {
+        const a = document.createElement("a");
+        const sec = m.el.closest("section") || m.el;
+        if (!sec.id) sec.id = "ch-" + m.n;
+        a.href = "#" + sec.id;
+        a.innerHTML = "<b>" + m.n + "</b>";
+        a.append(m.name.length > 18 ? m.name.slice(0, 17) + "…" : m.name);
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        });
+        chap!.appendChild(a);
+        return a;
+      });
       document.body.appendChild(chap);
-      const b = chap.querySelector("b")!;
-      const nm = chap.querySelector<HTMLElement>(".nm")!;
-      const bar = chap.querySelector<HTMLElement>(".bar")!;
       let raf = 0;
       onChap = () => {
         if (raf) return;
@@ -106,12 +117,9 @@ export function SiteFx() {
           raf = 0;
           let cur = -1;
           marks.forEach((m, k) => m.el.getBoundingClientRect().top < innerHeight * 0.5 && (cur = k));
-          chap!.classList.toggle("on", cur >= 0 && scrollY > 300);
-          if (cur < 0) return;
-          b.textContent = String(cur + 1).padStart(2, "0");
-          nm.textContent = marks[cur].name;
-          const max = document.documentElement.scrollHeight - innerHeight;
-          bar.style.setProperty("--p", String(max > 0 ? scrollY / max : 0));
+          const nearEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 700;
+          chap!.classList.toggle("on", cur >= 0 && scrollY > 300 && !nearEnd);
+          links.forEach((a, k) => a.classList.toggle("cur", k === cur));
         });
       };
       addEventListener("scroll", onChap, { passive: true });

@@ -148,7 +148,7 @@ export function Keypad3D() {
       } catch {
         return setFlat(true);
       }
-      const BG = 0x07060b;
+      const BG = 0x0a0a0a;
       renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
       renderer.setClearColor(BG, 1);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -215,7 +215,7 @@ export function Keypad3D() {
       const zOf = (r: number) => (r - (rows - 1) / 2) * SZ;
       const base = new THREE.Mesh(
         keep(new RoundedBoxGeometry(SX * 3 + 0.42, 0.36, SZ * rows + 0.42, 5, 0.17)),
-        keep(new THREE.MeshPhysicalMaterial({ color: 0x110e17, roughness: 0.55, metalness: 0.35, clearcoat: 0.4, clearcoatRoughness: 0.5, envMapIntensity: 0.6 })),
+        keep(new THREE.MeshPhysicalMaterial({ color: 0x121212, roughness: 0.55, metalness: 0.35, clearcoat: 0.4, clearcoatRoughness: 0.5, envMapIntensity: 0.6 })),
       );
       base.position.y = -0.18;
       pad.add(base);
@@ -241,7 +241,7 @@ export function Keypad3D() {
           g.fillStyle = "#fff";
           g.textAlign = "center";
           g.textBaseline = "middle";
-          const font = '"Instrument Sans",ui-sans-serif,system-ui,sans-serif';
+          const font = getComputedStyle(document.body).fontFamily || "ui-sans-serif,system-ui,sans-serif";
           if (main === CALL) {
             g.font = `600 ${h * 0.34}px ${font}`;
             g.letterSpacing = `${h * 0.04}px`;
@@ -298,7 +298,7 @@ export function Keypad3D() {
       const callGeo = keep(new RoundedBoxGeometry(SX * 2 + KW, KH, KD, 5, 0.14));
       const labGeo = keep(new THREE.PlaneGeometry(KW * 0.86, KD * 0.86));
       const callLabGeo = keep(new THREE.PlaneGeometry((SX * 2 + KW) * 0.6, KD * 0.6));
-      const DIM = new THREE.Color(0x8f86a6);
+      const DIM = new THREE.Color(0x8c8c8c);
       const HOT = new THREE.Color(0xd9c8ff).multiplyScalar(2.4);
       const addKey = (id: string, small: string, x: number, z: number) => {
         const isCall = id === CALL;
@@ -306,7 +306,7 @@ export function Keypad3D() {
           new THREE.MeshPhysicalMaterial(
             isCall
               ? { color: 0x4c22c0, roughness: 0.32, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.2, emissive: 0x4b1fd0, emissiveIntensity: 0.12, envMapIntensity: 0.7 }
-              : { color: 0x1c1825, roughness: 0.42, metalness: 0.15, clearcoat: 0.7, clearcoatRoughness: 0.28, envMapIntensity: 0.7 },
+              : { color: 0x1d1d1d, roughness: 0.42, metalness: 0.15, clearcoat: 0.7, clearcoatRoughness: 0.28, envMapIntensity: 0.7 },
           ),
         );
         const mesh = new THREE.Mesh(isCall ? callGeo : capGeo, mat);

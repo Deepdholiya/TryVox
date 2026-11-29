@@ -5,6 +5,7 @@ import { ICONS } from "@/content/icons";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { Keypad3D } from "@/v3/home/Keypad3D";
+import { type Chapter, Story } from "@/v3/home/Story";
 import "@/v3/home/home.css";
 
 export const metadata: Metadata = pageMeta({
@@ -31,11 +32,122 @@ const FEATS: { k: string; t: string; p: string; href: string; icon: string }[] =
   { k: "One account", t: "Voice and messaging together", p: "Follow a call with WhatsApp or SMS from the same account, with one balance and one bill.", href: "/products/whatsapp/", icon: "chat" },
 ];
 
-const STEPS: [string, string, string][] = [
-  ["Number", "Pick a number, finish KYC once", "Search, buy and configure numbers with KYC done online."],
-  ["Connect", "Bind it to your agent", "Bind the number to your Vapi, Retell, LiveKit or Bolna agent in the dashboard."],
-  ["Stream", "Audio flows both ways", "Live audio flows both ways while your agent talks."],
-  ["Observe", "See every call", "Webhooks, recordings and call records for every call."],
+const row = (k: string, v: ReactNode) => (
+  <p className="sc-row" key={k}>
+    <span>{k}</span>
+    <span>{v}</span>
+  </p>
+);
+const CHAPTERS: Chapter[] = [
+  {
+    k: "the number",
+    t: "Pick a number, finish KYC once",
+    p: "Search, buy and configure local, national or toll-free numbers. Business KYC is done online, and the number goes live when the check clears.",
+    ui: (
+      <div className="sc">
+        <p className="sc-big">+91 80 4718 2290</p>
+        {row("Type", "Local · Bengaluru")}
+        {row("Rent", <span className="sc-tag">₹399/mo</span>)}
+        {row("Business KYC", <span className="sc-tag ok">Verified</span>)}
+        {row("Toll-free · National", "available")}
+      </div>
+    ),
+  },
+  {
+    k: "the binding",
+    t: "Bind it to your agent",
+    p: "Connect the number to your Vapi, Retell, ElevenLabs, LiveKit or Bolna agent from the dashboard. No SIP setup needed, and you can switch agents without changing the number.",
+    ui: (
+      <div className="sc">
+        <p className="sc-bind">
+          <span>+91 80 •••• 2290</span>
+          <i />
+          <span className="us">Vapi</span>
+        </p>
+        {row("Agent", "support-agent")}
+        {row("Binding", <span className="sc-tag ok">Live</span>)}
+        <div className="sc-logos">
+          {["vapi", "retell", "elevenlabs", "livekit", "bolna"].map((id) => (
+            <BrandLogo key={id} id={id} size={16} onDark />
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    k: "the ring",
+    t: "A caller dials, your agent answers",
+    p: "The call comes in from the carrier, TryVox routes it to the agent bound to that number, and the agent picks up.",
+    ui: (
+      <div className="sc sc-trace">
+        {[
+          ["00:00.000", "INVITE", "+91 98•• ••418 → +91 80 4718 2290"],
+          ["00:00.180", "180", "Ringing"],
+          ["00:02.410", "200 OK", "Answered · bound to your agent"],
+          ["00:02.430", "STREAM", "Audio open to your agent"],
+        ].map(([t, k, v]) => (
+          <p key={t}>
+            <span className="t">{t}</span>
+            <span className="k">{k}</span>
+            <span>{v}</span>
+          </p>
+        ))}
+      </div>
+    ),
+  },
+  {
+    k: "the conversation",
+    t: "Audio flows both ways",
+    p: "Live audio streams between the caller and your agent over SIP, WebRTC or WebSocket while it talks.",
+    ui: (
+      <div className="sc">
+        <div className="sc-wave">
+          {Array.from({ length: 32 }, (_, j) => (
+            <b key={j} style={{ ["--j" as string]: j }} />
+          ))}
+        </div>
+        <p className="sc-say a">Namaste! Calling from Kirana Box about your COD order. Shall we deliver tomorrow evening?</p>
+        <p className="sc-say c">Haan, kal shaam ko bhej do.</p>
+        <p className="sc-say a">Done. I&rsquo;ve sent the slot to your WhatsApp.</p>
+      </div>
+    ),
+  },
+  {
+    k: "the follow-up",
+    t: "Follow up on WhatsApp or SMS",
+    p: "Send a confirmation, summary or payment link after the call from the same account, with DLT-ready SMS and one bill.",
+    ui: (
+      <div className="sc">
+        <p className="sc-msg">
+          <b>Kirana Box</b>
+          Your order #48213 arrives tomorrow, 6–8 PM. Reply 1 to change the slot.
+          <small>WhatsApp · delivered</small>
+        </p>
+        {row("Channel", "WhatsApp")}
+        {row("Fallback", "DLT SMS")}
+      </div>
+    ),
+  },
+  {
+    k: "the record",
+    t: "See every call",
+    p: "Ring, answer and hangup webhooks, recordings on request, and a clear reason when a call didn't connect.",
+    ui: (
+      <div className="sc sc-log">
+        {[
+          ["ring_url", "200"],
+          ["answer_url", "VoxML"],
+          ["status_callback", "200"],
+          ["hangup_url", "200"],
+        ].map(([k, v]) => (
+          <p key={k}>
+            <span>{k}</span>
+            <b>{v}</b>
+          </p>
+        ))}
+      </div>
+    ),
+  },
 ];
 
 const RULES: [string, string, string, string][] = [
@@ -219,23 +331,12 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* ---------- how it works ---------- */}
+      {/* ---------- how it works: scroll story ---------- */}
       <section className="sx" aria-labelledby="how-h">
-        <Head n="03" k="How it works" id="how-h" hot="phone line." lead="Most teams go live the same day.">
+        <Head n="03" k="How it works" id="how-h" hot="phone line." lead="Most teams go live the same day. Scroll through one call, from the number to the record it leaves behind.">
           Turn any agent into a
         </Head>
-        <ol className="hstep" data-rv>
-          {STEPS.map(([k, t, p], n) => (
-            <li key={k} style={i(n)}>
-              <span className="st-key" aria-hidden="true">
-                {n + 1}
-              </span>
-              <span className="st-k">{k}</span>
-              <h3 className="st-t">{t}</h3>
-              <p className="st-p">{p}</p>
-            </li>
-          ))}
-        </ol>
+        <Story chapters={CHAPTERS} />
       </section>
 
       {/* ---------- compliance ---------- */}
