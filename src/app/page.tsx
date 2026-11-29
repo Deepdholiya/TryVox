@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
+import type { CSSProperties, ReactNode } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
-import { DOCS } from "@/content/site";
+import { ICONS } from "@/content/icons";
+import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-import { CallTrace, Code, ConnectWays, Estimator, HowTabs } from "@/v3/client";
-import {
-  ClientLogos,
-  CtaBand,
-  Faq,
-  Hero,
-  Panel,
-  Sec,
-  SecHead,
-} from "@/v3/ui";
+import { HomeFx } from "@/v3/home/fx";
+import { Keypad3D } from "@/v3/home/Keypad3D";
+import "@/v3/home/home.css";
 
 export const metadata: Metadata = pageMeta({
   title: "TryVox: Telephony Infrastructure for Voice AI in India",
@@ -21,555 +15,306 @@ export const metadata: Metadata = pageMeta({
   path: "/",
 });
 
-const AGENTS: [string, string, string][] = [
-  ["vapi", "Platform", "Bind a number to a Vapi assistant from the dashboard."],
-  [
-    "retell",
-    "Platform",
-    "Send inbound calls to a Retell agent with no SIP setup.",
-  ],
-  [
-    "elevenlabs",
-    "Platform",
-    "Answer calls with an ElevenLabs conversational agent.",
-  ],
-  [
-    "livekit",
-    "Framework",
-    "Give a LiveKit agent a phone number over a SIP trunk.",
-  ],
-  [
-    "bolna",
-    "Platform",
-    "Run Bolna agents on Indian numbers, KYC already done.",
-  ],
-  ["your-code", "Transport", "Stream live call audio to your own service."],
+const AGENT_LOGOS = ["vapi", "retell", "elevenlabs", "livekit", "bolna", "deepgram"];
+
+const WAYS: { k: string; t: string; p: string; href: string; icon: string }[] = [
+  { k: "No SIP setup", t: "Agent binding", p: "Connect a number to Vapi, Retell, ElevenLabs, LiveKit or Bolna from the dashboard.", href: "/products/ai-agents/", icon: "bot" },
+  { k: "Any SIP stack", t: "SIP trunk", p: "Point LiveKit, a PBX or your own SIP client at a TryVox trunk.", href: "/products/sip-trunking/", icon: "sip" },
+  { k: "Your own code", t: "Voice API", p: "Place and control calls with REST, VoxML and webhooks.", href: "/products/voice-api/", icon: "code" },
 ];
 
-const COMPARE: [string, string, string, string, string][] = [
-  [
-    "Infrastructure only, never sells its own agents",
-    "Yes",
-    "No",
-    "Yes",
-    "Yes",
-  ],
-  ["Bring any agent platform", "Yes", "Varies", "Yes", "SIP only"],
-  ["Indian numbers with KYC handled online", "Yes", "Yes", "Limited", "Yes"],
-  ["DLT-ready SMS on the same account", "Yes", "Yes", "Limited", "Varies"],
-  ["Self-serve setup", "Yes", "Varies", "Yes", "No"],
-  ["Voice, WhatsApp and SMS on one bill", "Yes", "Varies", "Yes", "No"],
+const FEATS: { k: string; t: string; p: string; href: string; icon: string }[] = [
+  { k: "Media path", t: "A short, direct audio path", p: "Calls go from the carrier through TryVox straight to your agent over SIP, WebRTC or WebSocket.", href: "/products/sip-trunking/", icon: "route" },
+  { k: "Agent binding", t: "Any agent, a few clicks", p: "Bind a number to Vapi, Retell, ElevenLabs, LiveKit or Bolna, and switch without changing the number.", href: "/products/ai-agents/", icon: "bot" },
+  { k: "Answer rates", t: "Calls people actually pick up", p: "Your verified business name on caller ID, health tracked per number, and tired numbers rested before they lose answers.", href: "/products/number-reputation/", icon: "eye" },
+  { k: "Compliance", t: "Compliance that's built in", p: "Business KYC during number setup, DLT-ready SMS and consent kept with every campaign, with a record of each.", href: "/products/compliance/", icon: "shield" },
+  { k: "Visibility", t: "A reason for every call", p: "Ring, answer and hangup webhooks, recordings on request, and a clear reason when a call didn't connect.", href: "/products/voice-api/", icon: "hook" },
+  { k: "One account", t: "Voice and messaging together", p: "Follow a call with WhatsApp or SMS from the same account, with one balance and one bill.", href: "/products/whatsapp/", icon: "chat" },
 ];
-const cell = (v: string) =>
-  v === "Yes" ? (
-    <span className="yes">Yes</span>
-  ) : v === "No" ? (
-    <span className="no">No</span>
-  ) : (
-    v
-  );
 
-/* Why TryVox cards. Line art only, so it reads on the dark glass panels. */
-const FEATS: { k: string; t: string; p: string; tags: string[]; href: string; art: React.ReactNode }[] = [
-  {
-    k: "Media path",
-    t: "A short, direct audio path",
-    p: "Calls go from the carrier through TryVox straight to your agent over SIP, WebRTC or WebSocket.",
-    tags: ["SIP", "WebRTC", "WebSocket"],
-    href: "/products/sip-trunking/",
-    art: (
-      <svg viewBox="0 0 320 140">
-        <rect x="16" y="52" width="64" height="36" rx="6" />
-        <rect x="128" y="44" width="64" height="52" rx="6" className="hot" />
-        <rect x="240" y="52" width="64" height="36" rx="6" />
-        <path d="M80 70H128M192 70H240" className="d" />
-        <circle r="4" className="pkt">
-          <animateMotion dur="2.4s" repeatCount="indefinite" path="M80 70H240" />
-        </circle>
-        <path d="M30 66h30M30 74h18M142 60h36M142 70h24M142 80h30M254 66h30M254 74h20" className="ln" />
-      </svg>
-    ),
-  },
-  {
-    k: "Agent binding",
-    t: "Any agent, a few clicks",
-    p: "Bind a number to Vapi, Retell, ElevenLabs, LiveKit or Bolna, and switch without changing the number.",
-    tags: ["Vapi", "Retell", "LiveKit", "Bolna"],
-    href: "/products/ai-agents/",
-    art: (
-      <svg viewBox="0 0 220 140">
-        {[34, 56, 78, 100].map((y) => (
-          <g key={y}>
-            <circle cx="30" cy={y} r="5" />
-            <path d={`M35 ${y} C 90 ${y}, 100 70, 140 70`} className="wire" />
-          </g>
-        ))}
-        <rect x="140" y="40" width="20" height="60" rx="10" className="hot" />
-        <path d="M160 70H200" />
-        <circle cx="200" cy="70" r="2.5" className="fill" />
-      </svg>
-    ),
-  },
-  {
-    k: "Answer rates",
-    t: "Calls people actually pick up",
-    p: "Your verified business name on caller ID, health tracked per number, and tired numbers rested before they lose answers.",
-    tags: ["Caller ID", "Number health", "Rotation"],
-    href: "/products/number-reputation/",
-    art: (
-      <svg viewBox="0 0 260 140">
-        <rect x="104" y="18" width="52" height="104" rx="10" />
-        <path d="M120 30h20" />
-        <rect x="112" y="48" width="36" height="22" rx="3" className="hot" />
-        <path d="M118 80h24M118 88h16" className="ln" />
-        <circle cx="130" cy="70" r="46" className="ring r1" />
-        <circle cx="130" cy="70" r="62" className="ring r2" />
-        <circle cx="130" cy="70" r="78" className="ring r3" />
-      </svg>
-    ),
-  },
-  {
-    k: "Compliance",
-    t: "Compliance that's built in",
-    p: "Business KYC during number setup, DLT-ready SMS and consent kept with every campaign, with a record of each.",
-    tags: ["KYC", "DLT", "Consent", "Verified ID"],
-    href: "/products/compliance/",
-    art: (
-      <svg viewBox="0 0 280 140">
-        <path d="M140 20 L230 52 L140 84 L50 52 Z" className="hot lay l1" />
-        <path d="M140 44 L230 76 L140 108 L50 76 Z" className="lay l2" />
-        <path d="M140 68 L230 100 L140 132 L50 100 Z" className="lay l3" />
-        <path d="M126 50l10 9 18-18" className="ck" />
-      </svg>
-    ),
-  },
-  {
-    k: "Visibility",
-    t: "A reason for every call",
-    p: "Ring, answer and hangup webhooks, recordings on request, and a clear reason when a call didn't connect.",
-    tags: ["Webhooks", "Recordings", "Call records"],
-    href: "/products/voice-api/",
-    art: (
-      <svg viewBox="0 0 280 140">
-        <path d="M20 110H260" className="d" />
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((j) => (
-          <rect key={j} x={30 + j * 23} y={110 - [40, 64, 30, 82, 54, 70, 26, 60, 46, 76][j]} width="12" height={[40, 64, 30, 82, 54, 70, 26, 60, 46, 76][j]} rx="2" className="bar" style={{ ["--j" as string]: j }} />
-        ))}
-      </svg>
-    ),
-  },
-  {
-    k: "One account",
-    t: "Voice and messaging together",
-    p: "Follow a call with WhatsApp or SMS from the same account, with one balance and one bill.",
-    tags: ["WhatsApp", "SMS", "RCS"],
-    href: "/products/whatsapp/",
-    art: (
-      <svg viewBox="0 0 260 140">
-        <rect x="40" y="24" width="130" height="44" rx="10" className="b1" />
-        <path d="M60 68v14l14-14" className="b1" />
-        <path d="M58 40h80M58 52h54" className="ln b1" />
-        <rect x="100" y="80" width="120" height="38" rx="10" className="hot b2" />
-        <path d="M200 118v12l-12-12" className="b2" />
-        <path d="M118 94h70M118 104h40" className="ln b2" />
-      </svg>
-    ),
-  },
+const STEPS: [string, string, string][] = [
+  ["Number", "Pick a number, finish KYC once", "Search, buy and configure numbers with KYC done online."],
+  ["Connect", "Bind it to your agent", "Bind the number to your Vapi, Retell, LiveKit or Bolna agent in the dashboard."],
+  ["Stream", "Audio flows both ways", "Live audio flows both ways while your agent talks."],
+  ["Observe", "See every call", "Webhooks, recordings and call records for every call."],
 ];
 
 const FAQ: [string, string][] = [
-  [
-    "What is TryVox?",
-    "TryVox is telephony infrastructure for voice AI. It gives your AI agent Indian phone numbers, SIP trunks, a Voice API, WebRTC and messaging, with KYC, consent and DLT handled on one account.",
-  ],
-  [
-    "Do you build AI voice agents?",
-    "No. You bring the agent you already run on Vapi, Retell, ElevenLabs, LiveKit, Bolna or your own code. TryVox connects it to the phone network and never competes with you.",
-  ],
-  [
-    "How do I connect a number to Vapi or Retell?",
-    "Open AI Agents in the dashboard, pick your provider, choose a TryVox number and an agent, and confirm. The agent answers calls on that number straight away. No SIP setup is needed.",
-  ],
-  [
-    "Can my agent make outbound calls?",
-    "Inbound calls through agent bindings work today. Outbound calls placed by agents through bindings are in progress. You can already place outbound calls with the Voice API or a SIP trunk.",
-  ],
-  [
-    "How is TryVox priced?",
-    "A one-time ₹100 setup fee, ₹399 a month for each number and calls billed per minute, with no lock-in. For larger volumes, ask for a rate card.",
-  ],
-  [
-    "Is TryVox an alternative to Exotel, Plivo or Twilio?",
-    "For teams running AI voice agents in India, yes. TryVox puts Indian numbers, SIP trunking, a Voice API, agent bindings and DLT-ready messaging on one account.",
-  ],
+  ["What is TryVox?", "TryVox is telephony infrastructure for voice AI. It gives your AI agent Indian phone numbers, SIP trunks, a Voice API, WebRTC and messaging, with KYC, consent and DLT handled on one account."],
+  ["Do you build AI voice agents?", "No. You bring the agent you already run on Vapi, Retell, ElevenLabs, LiveKit, Bolna or your own code. TryVox connects it to the phone network and never competes with you."],
+  ["How do I connect a number to Vapi or Retell?", "Open AI Agents in the dashboard, pick your provider, choose a TryVox number and an agent, and confirm. The agent answers calls on that number straight away. No SIP setup is needed."],
+  ["Can my agent make outbound calls?", "Inbound calls through agent bindings work today. Outbound calls placed by agents through bindings are in progress. You can already place outbound calls with the Voice API or a SIP trunk."],
+  ["How is TryVox priced?", "A one-time ₹100 setup fee, ₹399 a month for each number and calls billed per minute, with no lock-in. For larger volumes, ask for a rate card."],
+  ["Is TryVox an alternative to Exotel, Plivo or Twilio?", "For teams running AI voice agents in India, yes. TryVox puts Indian numbers, SIP trunking, a Voice API, agent bindings and DLT-ready messaging on one account."],
 ];
+
+const FAQ_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
+const i = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
+
+/** A heading whose words rise in one after another. Screen readers get the plain text. */
+function Words({ children, hot }: { children: string; hot?: string }) {
+  const words = children.split(" ");
+  const hotWords = hot ? hot.split(" ") : [];
+  return (
+    <>
+      <span className="sr-only">
+        {children}
+        {hot ? ` ${hot}` : ""}
+      </span>
+      <span aria-hidden="true">
+        {words.map((w, n) => (
+          <span className="w" style={i(n)} key={n}>
+            {w}{" "}
+          </span>
+        ))}
+        {hotWords.map((w, n) => (
+          <span className="w hgr" style={i(words.length + n)} key={`h${n}`}>
+            {w}
+            {n < hotWords.length - 1 ? " " : ""}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
+function Head({ k, id, children, hot, lead }: { k: string; id: string; children: string; hot?: string; lead?: ReactNode }) {
+  return (
+    <header className="hh" data-rv>
+      <p className="hh-k">{k}</p>
+      <h2 className="hh-t" id={id}>
+        <Words hot={hot}>{children}</Words>
+      </h2>
+      {lead && <p className="hh-l">{lead}</p>}
+    </header>
+  );
+}
 
 export default function Home() {
   return (
-    <main id="top">
-      <Hero
-        label="Telephony for voice AI"
-        meta="India · Inbound + outbound"
-        chip={
-          <>
-            <i className="dot" /> Indian numbers from <b>₹399/month</b>
-          </>
-        }
-        h1={
-          <>
-            Give your voice agent a{" "}
-            <span className="hl">real phone number</span>.
-          </>
-        }
-        lead="Numbers, SIP trunks and a Voice API for the AI agent you already built. KYC, consent and DLT are handled, so your agent can take its first call today."
-        note="₹100 one-time setup · per-minute billing · no lock-in"
-        stats={[
-          [
-            "Response time",
-            <>
-              &lt;200<small>ms</small>
-            </>,
-          ],
-          [
-            "Platform uptime",
-            <>
-              99.9<small>%</small>
-            </>,
-          ],
-          ["Support", <>24/7</>],
-        ]}
-        visual={<CallTrace />}
-      />
-      <ClientLogos />
+    <main id="top" className="h3d">
+      {/* hide reveal targets before first paint, only when scripts run */}
+      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('fx')" }} />
+      <HomeFx />
 
-      {/* 01 connect */}
-      <Sec id="connect-h">
-        <SecHead
-          n="01"
-          label="Bring your agent"
-          meta="3 ways in"
-          id="connect-h"
-          lead="Keep the agent you already built. Bind it to a number in a few clicks, point a SIP trunk at your stack, or place calls from your own code."
-        >
-          Any agent, any stack. One phone line.
-        </SecHead>
-        <ConnectWays
-          ways={[
-            {
-              k: "No SIP setup",
-              t: "Agent binding",
-              p: "Connect a number to Vapi, Retell, ElevenLabs, LiveKit or Bolna from the dashboard.",
-              panel: (
-                <Panel path="/ai-agents/connect-number" right="Bound" ok>
-                  <div className="bind dots">
-                    <div className="bind-num">
-                      <span className="cap">TryVox number</span>
-                      <b>+91 80 4718 2290</b>
-                      <span className="tag ok">KYC verified</span>
-                    </div>
-                    <div className="bind-line" aria-hidden="true" />
-                    <ul className="bind-pl">
-                      {["vapi", "retell", "elevenlabs", "livekit", "bolna"].map(
-                        (id, k) => (
-                          <li key={id} className={k === 0 ? "on" : undefined}>
-                            <BrandLogo id={id} size={20} />
-                            {k === 0 && <span className="tag ok">Bound</span>}
-                          </li>
-                        ),
-                      )}
-                    </ul>
-                  </div>
-                </Panel>
-              ),
-            },
-            {
-              k: "Any SIP stack",
-              t: "SIP trunk",
-              p: "Point LiveKit, a PBX or your own SIP client at a TryVox trunk.",
-              panel: (
-                <Panel
-                  path="/sip-trunking/trunks/livekit-prod"
-                  right="Active"
-                  ok
-                >
-                  <dl className="kv">
-                    {[
-                      ["Directions", "Inbound + outbound"],
-                      ["Authentication", "Credentials + IP ACL"],
-                      ["Channel limit", "Set per trunk"],
-                      ["Carrier", "TryVox or BYOC"],
-                      ["Numbers", "+91 80 4718 2290"],
-                      ["Events", "ring · answer · hangup"],
-                    ].map(([k, v]) => (
-                      <div key={k}>
-                        <dt className="k">{k}</dt>
-                        <dd className="v">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </Panel>
-              ),
-            },
-            {
-              k: "Your own code",
-              t: "Voice API",
-              p: "Place and control calls with REST, VoxML and webhooks.",
-              panel: (
-                <Code
-                  path="POST /v1/voice/accounts/{auth_id}/calls"
-                  tabs={[
-                    ["cURL", CALL_CURL],
-                    ["Node", CALL_NODE],
-                    ["Python", CALL_PY],
-                    ["SIP headers", SIP_HEADERS],
-                  ]}
-                />
-              ),
-            },
-          ]}
-        />
-      </Sec>
-
-      {/* 02 why */}
-      <section className="sec feats" aria-labelledby="why-h">
-        <div className="wrap">
-          <SecHead n="02" label="Why TryVox" meta="6 reasons" id="why-h" lead="The six things a phone line for an AI agent needs, built into one account. Hover a card to see how each one works.">
-            What a phone line for an <span className="grad">AI agent needs.</span>
-          </SecHead>
-          <ul className="bento">
-            {FEATS.map((f, i) => (
-              <li key={f.k} className={`bx bx${i + 1}`}>
-                <a href={f.href}>
-                  <span className="bx-k">
-                    0{i + 1} · {f.k}
-                  </span>
-                  <span className="bx-art" aria-hidden="true">
-                    {f.art}
-                  </span>
-                  <span className="bx-t">{f.t}</span>
-                  <span className="bx-more">
-                    <span className="bx-p">{f.p}</span>
-                    <span className="bx-tags">
-                      {f.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </span>
-                    <span className="bx-go">
-                      Learn more <span aria-hidden="true">→</span>
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      {/* ---------- hero ---------- */}
+      <section className="hx" aria-labelledby="hero-h">
+        <div className="hx-copy" data-rv>
+          <p className="pill">
+            <i aria-hidden="true" /> Telephony infrastructure for voice AI <span>India</span>
+          </p>
+          <h1 className="hx-t" id="hero-h">
+            <Words hot="real phone number.">Give your voice agent a</Words>
+          </h1>
+          <p className="hx-l">
+            Numbers, SIP trunks and a Voice API for the AI agent you already built. KYC, consent and DLT are handled, so your agent can take its first call today.
+          </p>
+          <div className="hx-cta">
+            <a className="b3 pri" href={APP}>
+              Start free <kbd aria-hidden="true">↵</kbd>
+            </a>
+            <a className="b3" href="/contact/">
+              Talk to sales
+            </a>
+          </div>
         </div>
+        <Keypad3D />
       </section>
 
-      {/* 03 how */}
-      <section className="sec how" aria-labelledby="how-h">
-        <div className="wrap">
-          <SecHead
-            n="03"
-            label="How it works"
-            meta="Most teams go live the same day"
-            id="how-h"
-            lead="Bring numbers, trunks and carriers together, connect your agent and watch every call it takes."
-          >
-            Turn any agent into a <span className="grad">phone line.</span>
-          </SecHead>
-          <HowTabs
-            docs={`${DOCS}/`}
-            steps={[
-              {
-                k: "Number",
-                t: "Pick a number, finish KYC once",
-                p: "Search, buy and configure numbers with KYC done online.",
-                ui: (
-                  <div className="fl-ui">
-                    <p className="fl-big">+91 80 4718 2290</p>
-                    <p className="fl-row">
-                      <span>Local · Bengaluru</span>
-                      <span className="tag acc">₹399/mo</span>
-                    </p>
-                    <p className="fl-row">
-                      <span>Business KYC</span>
-                      <span className="tag ok">Verified</span>
-                    </p>
-                    <p className="fl-row">
-                      <span>Toll-free · National</span>
-                      <span className="m">available</span>
-                    </p>
-                  </div>
-                ),
-              },
-              {
-                k: "Connect",
-                t: "Bind it to your agent",
-                p: "Bind the number to your Vapi, Retell, LiveKit or Bolna agent in the dashboard.",
-                ui: (
-                  <div className="fl-ui">
-                    <p className="fl-bind">
-                      <span>+91 80 •••• 2290</span>
-                      <i />
-                      <span className="us">Vapi</span>
-                    </p>
-                    <p className="fl-row">
-                      <span>Agent</span>
-                      <span className="m">support-agent</span>
-                    </p>
-                    <p className="fl-row">
-                      <span>Binding</span>
-                      <span className="tag ok">Live</span>
-                    </p>
-                  </div>
-                ),
-              },
-              {
-                k: "Stream",
-                t: "Audio flows both ways",
-                p: "Live audio flows both ways while your agent talks.",
-                ui: (
-                  <div className="fl-ui">
-                    <div className="wavev">
-                      {Array.from({ length: 28 }, (_, j) => (
-                        <i key={j} style={{ ["--j" as string]: j }} />
-                      ))}
-                    </div>
-                    <p className="fl-row">
-                      <span>Caller</span>
-                      <span className="m">Haan, kal shaam ko bhej do.</span>
-                    </p>
-                    <p className="fl-row">
-                      <span>Agent</span>
-                      <span className="m">Done. Slot sent to WhatsApp.</span>
-                    </p>
-                  </div>
-                ),
-              },
-              {
-                k: "Observe",
-                t: "See every call",
-                p: "Webhooks, recordings and call records for every call.",
-                ui: (
-                  <div className="fl-ui">
-                    <p className="fl-log">
-                      <span>ring_url</span>
-                      <b>200</b>
-                    </p>
-                    <p className="fl-log">
-                      <span>answer_url</span>
-                      <b>VoxML</b>
-                    </p>
-                    <p className="fl-log">
-                      <span>status_callback</span>
-                      <b>200</b>
-                    </p>
-                    <p className="fl-log">
-                      <span>hangup_url</span>
-                      <b>200</b>
-                    </p>
-                  </div>
-                ),
-              },
-            ]}
-          />
-        </div>
+      {/* ---------- works with ---------- */}
+      <section className="lg" aria-label="Works with" data-rv>
+        <p>Works with the agent platform you already use</p>
+        <ul>
+          {AGENT_LOGOS.map((id, n) => (
+            <li key={id} style={i(n)}>
+              <BrandLogo id={id} size={22} onDark />
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* 06 compare */}
-      <Sec id="vs-h" className="tint">
-        <SecHead
-          n="04"
-          label="Compare"
-          meta="Voice AI in India"
-          id="vs-h"
-          lead="Built for teams that already have an agent and need the phone side done properly."
-        >
-          How TryVox compares.
-        </SecHead>
-        <div
-          className="cmp-w"
-          tabIndex={0}
-          role="region"
-          aria-label="Comparison table, scrolls sideways on small screens"
-        >
-          <table className="cmp">
-            <caption className="sr-only">
-              TryVox compared with telephony providers that sell their own AI
-              agents, global CPaaS and local telcos
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col" className="us">
-                  TryVox
-                </th>
-                <th scope="col">Telephony + own agents</th>
-                <th scope="col">Global CPaaS</th>
-                <th scope="col">Local telcos</th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARE.map(([label, ...v]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  <td className="us">{cell(v[0])}</td>
-                  <td>{cell(v[1])}</td>
-                  <td>{cell(v[2])}</td>
-                  <td>{cell(v[3])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </Sec>
+      {/* ---------- bring your agent ---------- */}
+      <section className="sx" aria-labelledby="ways-h">
+        <Head k="Bring your agent" id="ways-h" hot="One phone line." lead="Keep the agent you already built. Bind it to a number in a few clicks, point a SIP trunk at your stack, or place calls from your own code.">
+          Any agent, any stack.
+        </Head>
+        <ul className="hway" data-rv>
+          {WAYS.map((w, n) => (
+            <li key={w.t} style={i(n)}>
+              <a className="spot hway-c" href={w.href}>
+                <span className="hway-i" aria-hidden="true">
+                  {ICONS[w.icon]}
+                </span>
+                <span className="hway-k">{w.k}</span>
+                <span className="hway-t">{w.t}</span>
+                <span className="hway-p">{w.p}</span>
+                <span className="hway-go" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* 07 pricing */}
-      <Sec id="price-h">
-        <SecHead
-          n="05"
-          label="Pricing"
-          meta="No lock-in"
-          id="price-h"
-          lead="Simple to start, with rate cards for volume. Voice and messaging land on the same bill."
-        >
-          Pay for the line, then pay per minute.
-        </SecHead>
-        <div className="price">
-          <div>
-            <span className="cap">Setup</span>
-            <span className="v">
-              ₹100<small>one time</small>
-            </span>
-            <p className="small">Business KYC and your first number.</p>
-          </div>
-          <div>
-            <span className="cap">Number rent</span>
-            <span className="v">
-              ₹399<small>/ month</small>
-            </span>
-            <p className="small">Local, national or toll-free.</p>
-          </div>
-          <div>
-            <span className="cap">Calls</span>
-            <span className="v">
-              Per min<small>on one bill</small>
-            </span>
-            <p className="small">
-              Billed on one account. Rate cards for volume.
-            </p>
-          </div>
-        </div>
-        <div style={{ marginTop: 24 }}>
-          <Estimator
-            cta={["See full pricing", "/pricing/"] as [string, string]}
-          />
-        </div>
-      </Sec>
+      {/* ---------- why: six keycaps ---------- */}
+      <section className="sx" aria-labelledby="why-h">
+        <Head k="Why TryVox" id="why-h" hot="AI agent needs." lead="The six things a phone line for an AI agent needs, built into one account.">
+          What a phone line for an
+        </Head>
+        <ul className="caps" data-rv>
+          {FEATS.map((f, n) => (
+            <li key={f.k} style={i(n)}>
+              <a className="cap3d" href={f.href}>
+                <span className="cap-face">
+                  <span className="cap-top">
+                    <span className="cap-i" aria-hidden="true">
+                      {ICONS[f.icon]}
+                    </span>
+                    <span className="cap-n">0{n + 1}</span>
+                  </span>
+                  <span className="cap-k">{f.k}</span>
+                  <span className="cap-t">{f.t}</span>
+                  <span className="cap-p">{f.p}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <Faq items={FAQ} n="06" />
-      <div style={{ height: "var(--sec)" }} />
-      <CtaBand />
+      {/* ---------- numbers ---------- */}
+      <section className="nums" aria-label="Platform figures" data-rv>
+        <dl>
+          <div style={i(0)}>
+            <dt>Response time</dt>
+            <dd>
+              &lt;<span data-count="200">200</span>
+              <small>ms</small>
+            </dd>
+          </div>
+          <div style={i(1)}>
+            <dt>Platform uptime</dt>
+            <dd>
+              <span data-count="99.9">99.9</span>
+              <small>%</small>
+            </dd>
+          </div>
+          <div style={i(2)}>
+            <dt>Support</dt>
+            <dd>
+              <span data-count="24">24</span>/7
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* ---------- how it works ---------- */}
+      <section className="sx" aria-labelledby="how-h">
+        <Head k="How it works" id="how-h" hot="phone line." lead="Most teams go live the same day.">
+          Turn any agent into a
+        </Head>
+        <ol className="hstep" data-rv>
+          {STEPS.map(([k, t, p], n) => (
+            <li key={k} style={i(n)}>
+              <span className="st-key" aria-hidden="true">
+                {n + 1}
+              </span>
+              <span className="st-k">{k}</span>
+              <h3 className="st-t">{t}</h3>
+              <p className="st-p">{p}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ---------- pricing ---------- */}
+      <section className="sx" aria-labelledby="price-h">
+        <Head k="Pricing" id="price-h" hot="pay per minute." lead="Simple to start, with rate cards for volume. Voice and messaging land on the same bill.">
+          Pay for the line, then
+        </Head>
+        <div className="px" data-rv>
+          {[
+            ["Setup", "₹100", "one time", "Business KYC and your first number."],
+            ["Number rent", "₹399", "/ month", "Local, national or toll-free."],
+            ["Calls", "Per min", "on one bill", "Rate cards for volume."],
+          ].map(([k, v, u, p], n) => (
+            <div className="spot px-c" key={k} style={i(n)}>
+              <span className="px-k">{k}</span>
+              <span className="px-v">
+                {v}
+                <small>{u}</small>
+              </span>
+              <span className="px-p">{p}</span>
+            </div>
+          ))}
+        </div>
+        <p className="px-more" data-rv>
+          <a className="tlk" href="/pricing/">
+            See full pricing <span aria-hidden="true">→</span>
+          </a>
+          <span>No lock-in</span>
+        </p>
+      </section>
+
+      {/* ---------- faq ---------- */}
+      <section className="sx fq" aria-labelledby="faq-h">
+        <Head k="FAQ" id="faq-h">
+          Questions teams ask before they switch.
+        </Head>
+        <div className="fq-l" data-rv>
+          {FAQ.map(([q, a], n) => (
+            <details key={q} style={i(n)}>
+              <summary>
+                {q}
+                <i aria-hidden="true" />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+          <p className="fq-m">
+            Something else? Write to <a href="mailto:team@tryvox.io">team@tryvox.io</a>
+          </p>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_LD).replace(/</g, "\\u003c") }} />
+      </section>
+
+      {/* ---------- closing ---------- */}
+      <section className="end" aria-labelledby="end-h">
+        <div className="end-glow" aria-hidden="true" />
+        <h2 className="end-t" id="end-h" data-rv>
+          <Words hot="phone line today.">Put your agent on a real</Words>
+        </h2>
+        <p className="end-l" data-rv>
+          Pick a number, finish KYC online and bind it to your agent. Most teams take their first call the same day.
+        </p>
+        <div className="end-cta" data-rv>
+          <a className="bigkey" href={APP}>
+            <span className="bigkey-face">
+              <span className="bigkey-k">Start free</span>
+              <kbd aria-hidden="true">↵</kbd>
+            </span>
+          </a>
+          <div className="end-links">
+            <a className="tlk" href="/contact/">
+              Talk to sales <span aria-hidden="true">→</span>
+            </a>
+            <a className="tlk" href={`${DOCS}/getting-started/quickstart`}>
+              Read the quickstart <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <ul className="end-ticks" data-rv>
+          <li>₹100 one-time setup</li>
+          <li>₹399 a month per number</li>
+          <li>No lock-in</li>
+        </ul>
+      </section>
     </main>
   );
 }
