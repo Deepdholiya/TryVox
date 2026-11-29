@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { HeroFlow } from "@/v3/home/HeroFlow";
 import { Numbers } from "@/v3/home/Numbers";
 import { SecHead } from "@/v3/ui";
-import { type Chapter, Story } from "@/v3/home/Story";
+import { CallDemo } from "@/v3/home/CallDemo";
+import { Converge } from "@/v3/home/Converge";
 import "@/v3/home/home.css";
 
 export const metadata: Metadata = pageMeta({
@@ -15,124 +16,6 @@ export const metadata: Metadata = pageMeta({
     "Give your AI voice agent a real Indian phone number. Numbers, SIP trunking, a Voice API, WebRTC, WhatsApp and SMS for Vapi, Retell, ElevenLabs, LiveKit, Bolna or your own code, with KYC and DLT handled.",
   path: "/",
 });
-
-const row = (k: string, v: ReactNode) => (
-  <p className="sc-row" key={k}>
-    <span>{k}</span>
-    <span>{v}</span>
-  </p>
-);
-const CHAPTERS: Chapter[] = [
-  {
-    k: "the number",
-    t: "Pick a number, finish KYC once",
-    p: "Search, buy and configure local, national or toll-free numbers. Business KYC is done online, and the number goes live when the check clears.",
-    ui: (
-      <div className="sc">
-        <p className="sc-big">+91 80 4718 2290</p>
-        {row("Type", "Local · Bengaluru")}
-        {row("Rent", <span className="sc-tag">₹399/mo</span>)}
-        {row("Business KYC", <span className="sc-tag ok">Verified</span>)}
-        {row("Toll-free · National", "available")}
-      </div>
-    ),
-  },
-  {
-    k: "the binding",
-    t: "Bind it to your agent",
-    p: "Connect the number to your Vapi, Retell, ElevenLabs, LiveKit or Bolna agent from the dashboard. No SIP setup needed, and you can switch agents without changing the number.",
-    ui: (
-      <div className="sc">
-        <p className="sc-bind">
-          <span>+91 80 •••• 2290</span>
-          <i />
-          <span className="us">Vapi</span>
-        </p>
-        {row("Agent", "support-agent")}
-        {row("Binding", <span className="sc-tag ok">Live</span>)}
-        <div className="sc-logos">
-          {["vapi", "retell", "elevenlabs", "livekit", "bolna"].map((id) => (
-            <BrandLogo key={id} id={id} size={16} onDark />
-          ))}
-        </div>
-      </div>
-    ),
-  },
-  {
-    k: "the ring",
-    t: "A caller dials, your agent answers",
-    p: "The call comes in from the carrier, TryVox routes it to the agent bound to that number, and the agent picks up.",
-    ui: (
-      <div className="sc sc-trace">
-        {[
-          ["00:00.000", "INVITE", "+91 98•• ••418 → +91 80 4718 2290"],
-          ["00:00.180", "180", "Ringing"],
-          ["00:02.410", "200 OK", "Answered · bound to your agent"],
-          ["00:02.430", "STREAM", "Audio open to your agent"],
-        ].map(([t, k, v]) => (
-          <p key={t}>
-            <span className="t">{t}</span>
-            <span className="k">{k}</span>
-            <span>{v}</span>
-          </p>
-        ))}
-      </div>
-    ),
-  },
-  {
-    k: "the conversation",
-    t: "Audio flows both ways",
-    p: "Live audio streams between the caller and your agent over SIP, WebRTC or WebSocket while it talks.",
-    ui: (
-      <div className="sc">
-        <div className="sc-wave">
-          {Array.from({ length: 32 }, (_, j) => (
-            <b key={j} style={{ ["--j" as string]: j }} />
-          ))}
-        </div>
-        <p className="sc-say a">Namaste! Calling from Kirana Box about your COD order. Shall we deliver tomorrow evening?</p>
-        <p className="sc-say c">Haan, kal shaam ko bhej do.</p>
-        <p className="sc-say a">Done. I&rsquo;ve sent the slot to your WhatsApp.</p>
-      </div>
-    ),
-  },
-  {
-    k: "the follow-up",
-    t: "Follow up on WhatsApp or SMS",
-    p: "Send a confirmation, summary or payment link after the call from the same account, with DLT-ready SMS and one bill.",
-    ui: (
-      <div className="sc">
-        <p className="sc-msg">
-          <b>Kirana Box</b>
-          Your order #48213 arrives tomorrow, 6–8 PM. Reply 1 to change the slot.
-          <small>WhatsApp · delivered</small>
-        </p>
-        {row("Channel", "WhatsApp")}
-        {row("Fallback", "DLT SMS")}
-      </div>
-    ),
-  },
-  {
-    k: "the record",
-    t: "See every call",
-    p: "Ring, answer and hangup webhooks, recordings on request, and a clear reason when a call didn't connect.",
-    ui: (
-      <div className="sc sc-log">
-        {[
-          ["ring_url", "200"],
-          ["answer_url", "VoxML"],
-          ["status_callback", "200"],
-          ["hangup_url", "200"],
-        ].map(([k, v]) => (
-          <p key={k}>
-            <span>{k}</span>
-            <b>{v}</b>
-          </p>
-        ))}
-      </div>
-    ),
-  },
-];
 
 const i = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
 
@@ -358,13 +241,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- how it works (dark) ---------- */}
+      {/* ---------- how it works (dark): a call played out, then what TryVox does around it ---------- */}
       <section className="sec dark hw2" aria-labelledby="how-h">
         <div className="wrap">
-          <SecHead n="03" label="how it works" id="how-h" lead="Most teams go live the same day. Scroll through one call, from the number to the record it leaves behind.">
-            Turn any agent <span className="hl">into a phone line.</span>
-          </SecHead>
-          <Story chapters={CHAPTERS} />
+          <div className="hw2-g">
+            <div className="hw2-h">
+              <p className="lbl">
+                <span className="lbl-n">03</span>
+                <span className="lbl-d" aria-hidden="true" />
+                <span>how it works</span>
+              </p>
+              <h2 className="h2 hw2-t" id="how-h">
+                Agents that pick up <span className="hl">real calls.</span>
+              </h2>
+              <p className="lead hw2-l">One call on a TryVox number, from the first ring to the record it leaves behind. Most teams go live the same day.</p>
+            </div>
+            <CallDemo />
+          </div>
+        </div>
+      </section>
+      <section className="sec dark cv-sec" aria-label="Connect, observe, improve">
+        <div className="wrap">
+          <Converge />
         </div>
       </section>
 

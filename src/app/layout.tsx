@@ -5,9 +5,6 @@ import "@/v3/light.css";
 import { JsonLd, LogoDefs } from "@/components/ui";
 import { ONE_LINER, SITE_NAME, SITE_URL } from "@/content/site";
 import { ORG_LD } from "@/lib/seo";
-import { GeistMono } from "geist/font/mono";
-import { GeistPixelLine } from "geist/font/pixel/line";
-import { GeistSans } from "geist/font/sans";
 import { Footer } from "@/v3/Footer";
 import { Header } from "@/v3/Header";
 import { SiteFx } from "@/v3/home/fx";
@@ -26,8 +23,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelLine.variable}`}>
+    <html lang="en-IN">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" />
         <JsonLd data={ORG_LD} />
         {/* hide reveal targets before first paint, only when scripts run */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('fx')" }} />
