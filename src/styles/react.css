@@ -36,37 +36,37 @@
 }
 
 /* display: every page title, plus the big step titles */
-main h1,main h1.hd,main .hd.h1,.htitle h3{font-size:var(--t-h1)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:500}
+main:not(.hx) h1,main:not(.hx) h1.hd,main:not(.hx) .hd.h1,.htitle h3{font-size:var(--t-h1)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:500}
 
 /* section headings */
-main h2,main h2.hd,main .hd.h2,footer .fcta h2.hd,.abp .ab-p h3.hd{font-size:var(--t-h2)!important;line-height:1.06!important;letter-spacing:-.04em!important;font-weight:500}
+main:not(.hx) h2,main:not(.hx) h2.hd,main:not(.hx) .hd.h2,footer .fcta h2.hd,.abp .ab-p h3.hd{font-size:var(--t-h2)!important;line-height:1.06!important;letter-spacing:-.04em!important;font-weight:500}
 
 /* sub-section headings: headings that sit beside a visual, inside a section */
-main .ppn-c h2.hd,main .r3 h2.hd,main .ind-copy h3,main .ab-st.hd,main .revp p{font-size:var(--t-h3)!important;line-height:1.16!important;letter-spacing:-.03em!important}
-main .revp p{font-weight:400}
+main:not(.hx) .ppn-c h2.hd,main:not(.hx) .r3 h2.hd,main:not(.hx) .ind-copy h3,main:not(.hx) .ab-st.hd,main:not(.hx) .revp p{font-size:var(--t-h3)!important;line-height:1.16!important;letter-spacing:-.03em!important}
+main:not(.hx) .revp p{font-weight:400}
 
 /* card titles: every other h3 */
-main h3:not(.hd):not(.ind-copy h3):not(.htitle h3){font-size:var(--t-h4)!important;line-height:1.3!important;letter-spacing:-.015em!important;font-weight:500!important}
+main:not(.hx) h3:not(.hd):not(.ind-copy h3):not(.htitle h3){font-size:var(--t-h4)!important;line-height:1.3!important;letter-spacing:-.015em!important;font-weight:500!important}
 
 /* lead text */
-main .sub,main .quote,main .ab-d,.htitle p,main .r3-copy>p:not(.tag),main .hc p,footer .fcta .sub{font-size:var(--t-lead)!important;line-height:1.55!important;letter-spacing:0!important}
+main:not(.hx) .sub,main:not(.hx) .quote,main:not(.hx) .ab-d,.htitle p,main:not(.hx) .r3-copy>p:not(.tag),main:not(.hx) .hc p,footer .fcta .sub{font-size:var(--t-lead)!important;line-height:1.55!important;letter-spacing:0!important}
 
 /* body copy: paragraphs and lists outside the product mock-ups */
-main :is(p,li):not(.sub,.tag,.quote,.ab-d,.note,.fine,.gnote,.gmsg,.est-msg,.c7-pill,.lbl,.lg-lbl,.hd):not(:is(.pm,.lv,.glass,.mfeed,.pv,.lcap,.htitle,.c6-i,.revp,.ah-r,.ah-l,.layers,.ig-cats,.c7-cs,.lv-steps,.cmp,.ind-flow,.isob) *){font-size:var(--t-body);line-height:1.6;letter-spacing:0}
-main .lcap p,main .c6-i p,main .gmsg,main .est-msg,main small:not(.pm small):not(.glass small),main .c7-pill,main .gnote,main .tile small{font-size:var(--t-small)!important;line-height:1.5}
-main .note,main .fine{font-size:var(--t-cap)!important;line-height:1.5}
-main details summary{font-size:var(--t-h4);line-height:1.35;letter-spacing:-.01em}
+main:not(.hx) :is(p,li):not(.sub,.tag,.quote,.ab-d,.note,.fine,.gnote,.gmsg,.est-msg,.c7-pill,.lbl,.lg-lbl,.hd):not(:is(.pm,.lv,.glass,.mfeed,.pv,.lcap,.htitle,.c6-i,.revp,.ah-r,.ah-l,.layers,.ig-cats,.c7-cs,.lv-steps,.cmp,.ind-flow,.isob) *){font-size:var(--t-body);line-height:1.6;letter-spacing:0}
+main:not(.hx) .lcap p,main:not(.hx) .c6-i p,main:not(.hx) .gmsg,main:not(.hx) .est-msg,main:not(.hx) small:not(.pm small):not(.glass small),main:not(.hx) .c7-pill,main:not(.hx) .gnote,main:not(.hx) .tile small{font-size:var(--t-small)!important;line-height:1.5}
+main:not(.hx) .note,main:not(.hx) .fine{font-size:var(--t-cap)!important;line-height:1.5}
+main:not(.hx) details summary{font-size:var(--t-h4);line-height:1.35;letter-spacing:-.01em}
 
 /* labels: eyebrow tags and mono captions */
-main .tag,footer .tag,main .ppn-c .tag{font-size:var(--t-label)!important;letter-spacing:.07em!important;line-height:1.5!important}
-main .lbl,main .lg-lbl,main .ah-r li,main .ah-r li b,main .layers li,main .ahp-cap,main .hx-c,main .c6-n,main .cl-t{font-size:var(--t-label)!important;letter-spacing:.07em}
-main .ah-r li small{font-size:var(--t-small)!important;letter-spacing:0;text-transform:none}
+main:not(.hx) .tag,footer .tag,main:not(.hx) .ppn-c .tag{font-size:var(--t-label)!important;letter-spacing:.07em!important;line-height:1.5!important}
+main:not(.hx) .lbl,main:not(.hx) .lg-lbl,main:not(.hx) .ah-r li,main:not(.hx) .ah-r li b,main:not(.hx) .layers li,main:not(.hx) .ahp-cap,main:not(.hx) .hx-c,main:not(.hx) .c6-n,main:not(.hx) .cl-t{font-size:var(--t-label)!important;letter-spacing:.07em}
+main:not(.hx) .ah-r li small{font-size:var(--t-small)!important;letter-spacing:0;text-transform:none}
 
 /* rhythm inside text blocks */
-main .tag+h1,main .tag+h2,main .tag+.hd,main .tag+.split,main div>.tag+h2{margin-top:var(--gap-tag)!important}
-main :is(h1,h2,.hd)+.sub{margin-top:var(--gap-sub)!important}
-main .sub+.cta,main .sub+.devlinks,main .hero-side .sub+.cta{margin-top:var(--gap-cta)!important}
-main .cta+.micro{margin-top:18px}
+main:not(.hx) .tag+h1,main:not(.hx) .tag+h2,main:not(.hx) .tag+.hd,main:not(.hx) .tag+.split,main:not(.hx) div>.tag+h2{margin-top:var(--gap-tag)!important}
+main:not(.hx) :is(h1,h2,.hd)+.sub{margin-top:var(--gap-sub)!important}
+main:not(.hx) .sub+.cta,main:not(.hx) .sub+.devlinks,main:not(.hx) .hero-side .sub+.cta{margin-top:var(--gap-cta)!important}
+main:not(.hx) .cta+.micro{margin-top:18px}
 
 /* ---------- heroes: same eyebrow position and bottom space on every page ---------- */
 .hsky.th .hero{padding-top:var(--hero-top)!important}
