@@ -1,8 +1,9 @@
 import "@/styles/home.css";
 import type { ReactNode } from "react";
-import { Icon, LogoMark } from "@/components";
+import { Icon } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
-import { CallClock, CodeTabs, XFaq } from "@/components/home-x";
+import { CodeTabs, XFaq } from "@/components/home-x";
+import { HeroRig } from "@/components/HeroRig";
 import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
 import { APP, DOCS } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -15,13 +16,6 @@ export const metadata = pageMeta({
 });
 
 const LOGOS = ["vapi", "retell", "livekit", "bolna", "elevenlabs", "deepgram"];
-
-const CALLS: [string, string, string, boolean][] = [
-  ["+91 98123 45678", "Vapi · Collections", "", true],
-  ["+91 99001 22334", "Retell · Support", "Ringing", false],
-  ["+91 90080 77661", "LiveKit · Bookings", "02:14", false],
-  ["+91 98450 11209", "Bolna · COD confirm", "00:58", false],
-];
 
 const PRODUCTS: { icon: string; h: string; p: string; href: string }[] = [
   { icon: "phone", h: "Phone numbers", p: "Local, national and toll-free Indian numbers, with business KYC handled during setup.", href: "/products/phone-numbers/" },
@@ -83,78 +77,30 @@ export default function Home() {
     <main id="top" className="hx">
       {/* hero */}
       <section className="x-hero" aria-labelledby="x-hero-h">
-        <div className="x-glow" aria-hidden="true" />
-        <div className="x-wrap">
-          <a className="x-chip" href="/products/ai-agents/">
-            <i />
-            Telephony infrastructure for voice AI
-          </a>
+        <div className="x-haze" aria-hidden="true" />
+        <div className="x-wrap x-hero-text">
           <h1 className="x-h1" id="x-hero-h">
             Give your agent a phone line.
           </h1>
           <p className="x-lead">Indian phone numbers, SIP trunking and calling APIs that connect any AI voice agent to real phone networks. We don&rsquo;t build agents, so we never compete with yours.</p>
           <div className="x-cta">
-            <a className="x-btn" href={APP}>
-              Start free
+            <a className="x-btn x-btn-glow" href={APP}>
+              Start free <span aria-hidden="true">→</span>
             </a>
             <a className="x-btn x-btn-2" href="/contact/">
               Book a demo
             </a>
           </div>
+        </div>
 
-          <div className="x-shot" role="img" aria-label="TryVox dashboard showing live calls routed to AI agents">
-            <div className="x-shot-bar" aria-hidden="true">
-              <span className="x-shot-logo">
-                <LogoMark />
-              </span>
-              <span className="x-shot-crumb">
-                AI Agents <b>/</b> Live calls
-              </span>
-              <span className="x-tagp">4 channels active</span>
+        <div className="x-wrap">
+          <div className="x-stage">
+            <div className="x-beam" aria-hidden="true">
+              <i className="core" />
+              <i className="cone" />
             </div>
-            <div className="x-shot-body" aria-hidden="true">
-              <div className="x-shot-list">
-                {CALLS.map(([n, a, s, live]) => (
-                  <div className={`x-row${live ? " on" : ""}`} key={n}>
-                    <span className="x-dot" />
-                    <span className="x-row-t">
-                      {n}
-                      <small>{a}</small>
-                    </span>
-                    <span className="x-row-s">{live ? <CallClock /> : s}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="x-shot-detail">
-                <div className="x-kv">
-                  <span>Number</span>
-                  <b>+91 80 4718 2290</b>
-                </div>
-                <div className="x-kv">
-                  <span>Agent</span>
-                  <b>Vapi · Collections</b>
-                </div>
-                <div className="x-kv">
-                  <span>Duration</span>
-                  <b>
-                    <CallClock />
-                  </b>
-                </div>
-                <div className="x-events">
-                  {[
-                    ["call.initiated", "0.000s"],
-                    ["call.answered", "0.412s"],
-                    ["agent.connected", "0.561s"],
-                    ["stream.started", "0.604s"],
-                  ].map(([e, t]) => (
-                    <span key={e}>
-                      {e}
-                      <em>{t}</em>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <div className="x-flare" aria-hidden="true" />
+            <HeroRig />
           </div>
 
           <div className="x-logos">
@@ -351,8 +297,8 @@ export default function Home() {
             </h2>
             <p className="x-lead">Get a number, connect your agent and take your first call today. No lock-in, pay per minute.</p>
             <div className="x-cta">
-              <a className="x-btn" href={APP}>
-                Start free
+              <a className="x-btn x-btn-glow" href={APP}>
+                Start free <span aria-hidden="true">→</span>
               </a>
               <a className="x-btn x-btn-2" href="/contact/">
                 Talk to us
