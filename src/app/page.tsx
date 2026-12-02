@@ -1,4 +1,4 @@
-import { Estimator, Faq, HeroFx } from "@/components";
+import { Faq, HeroFx } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 import { HeroRig } from "@/components/home";
 import { HowItWorks } from "@/components/how";
@@ -17,12 +17,7 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-const HERO_LINES = [
-  "Buy Indian numbers in minutes.",
-  "Connect any voice agent in a click.",
-  "Get KYC, consent and DLT built in.",
-  "Give your agent a phone line.",
-];
+const HERO_LINES = ["Indian numbers for any voice agent.", "Give your agent a phone line."];
 
 const METRICS: [string, string, string][] = [
   ["<200ms", "Response time", "Audio reaches your agent fast enough for natural turn-taking."],
@@ -41,7 +36,7 @@ const COMPARE: [string, string, string, string, string][] = [
   ["Self-serve setup in minutes", "y", "Varies", "y", "n"],
   ["Voice, WhatsApp and SMS on one account", "y", "Varies", "y", "n"],
 ];
-const cellOf = (v: string) => (v === "y" ? <span className="cy">Yes</span> : v === "n" ? <span className="cn" aria-label="No" /> : v);
+const cellOf = (v: string) => (v === "y" ? <span className="cy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Yes</span> : v === "n" ? <span className="cn" aria-label="No" /> : v);
 
 const FAQ: QA[] = [
   ["What is TryVox?", "TryVox is telephony infrastructure for voice AI. We provide phone numbers, SIP trunking, programmable voice APIs, call routing and real-time call events that connect any AI voice agent to the phone network."],
@@ -49,7 +44,7 @@ const FAQ: QA[] = [
   ["Can I get Indian phone numbers for my AI agent?", "Yes. Local, national and toll-free numbers, with business KYC and India's telecom requirements handled during setup."],
   ["How do I connect TryVox to Vapi or Retell?", "Open AI Agents in the dashboard, pick your provider and click Connect number. Choose a TryVox number and an agent, confirm, and the agent answers calls on that number straight away. No SIP setup needed."],
   ["Is TryVox only for voice AI?", "No. The same account covers SIP, programmable voice, WhatsApp, SMS and alerts."],
-  ["How is TryVox priced?", "A one-time ₹100 setup fee, ₹399 monthly rent and calls billed per minute, with no lock-in. Use the estimator above and ask for a rate card for your volume."],
+  ["How is TryVox priced?", "A one-time ₹100 setup fee, ₹399 monthly rent and calls billed per minute, with no lock-in. The pricing page has an estimator, and you can ask for a rate card for your volume."],
   ["Is TryVox an alternative to Exotel, Plivo or Twilio for voice AI?", "Yes, for teams running AI voice agents in India. TryVox puts Indian numbers, SIP trunking, a Voice API, agent bindings and DLT-ready messaging on one account, and never sells its own agents."],
 ];
 
@@ -163,7 +158,6 @@ export default function Home() {
 
       <IntegrationHub />
 
-      <Estimator />
       <Faq items={FAQ} />
     </main>
   );
