@@ -7,13 +7,12 @@ import { LogoMark } from "./ui";
 /* ---------- home: Indian phone numbers (copy + tabs on the left, a numbers console over an India dot map on the right) ---------- */
 
 type Line = ["q" | "u" | "r", string];
-type Tab = { id: string; label: string; body: [string, string]; brief: [string, string, string]; chat: Line[]; num: [string, string, "live" | "kyc"] };
+type Tab = { id: string; label: string; body: [string, string]; chat: Line[]; num: [string, string, "live" | "kyc"] };
 const TABS: Tab[] = [
   {
     id: "local",
     label: "Local",
     body: ["A city number your callers recognise.", " Pick a local line in the city you call most, so outbound calls from your agent look familiar and get answered."],
-    brief: ["Number request", "Local · Bengaluru", "Outbound collections, routed to a Vapi agent"],
     chat: [
       ["q", "Which city should your agent call from?"],
       ["u", "Bengaluru. We call customers across Karnataka."],
@@ -25,7 +24,6 @@ const TABS: Tab[] = [
     id: "national",
     label: "National",
     body: ["One number for the whole country.", " Run campaigns and support lines across every state from a single national number, routed to the same agent."],
-    brief: ["Number request", "National · All India", "One support line for every state"],
     chat: [
       ["q", "Do you need one number for all of India?"],
       ["u", "Yes, one line for our national support campaign."],
@@ -37,7 +35,6 @@ const TABS: Tab[] = [
     id: "tollfree",
     label: "Toll-free",
     body: ["Free to call, from anywhere in India.", " Give customers an 1800 line for support and bookings, and let your agent pick up on the first ring."],
-    brief: ["Number request", "Toll-free · Inbound", "Order support, answered by a Retell agent"],
     chat: [
       ["q", "Should customers reach you for free?"],
       ["u", "Yes, a toll-free line for order support."],
@@ -49,34 +46,54 @@ const TABS: Tab[] = [
 
 export function PhoneNumbers() {
   const [k, setK] = useState(0);
-  const hold = useRef(false);
   const box = useRef<HTMLElement>(null);
   const tab = TABS[k];
 
+  const track = useRef<HTMLDivElement>(null);
+  const pinned = useRef(false);
+
+  /* on wide screens the section pins while you scroll, and the scroll steps through Local, National and Toll-free */
   useEffect(() => {
-    if (prefersReduced()) return;
-    let seen = false;
-    const io = new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.3 });
-    if (box.current) io.observe(box.current);
-    const id = setInterval(() => {
-      if (seen && !hold.current) setK((v) => (v + 1) % TABS.length);
-    }, 7000);
+    const mq = matchMedia("(min-width:1001px) and (min-height:640px)");
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const el = track.current;
+      if (!el || !pinned.current) return;
+      const r = el.getBoundingClientRect();
+      const span = el.offsetHeight - innerHeight;
+      const p = span > 0 ? Math.min(0.999, Math.max(0, -r.top / span)) : 0;
+      setK(Math.floor(p * TABS.length));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    const sync = () => {
+      pinned.current = mq.matches;
+      track.current?.classList.toggle("pin", mq.matches);
+      read();
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      clearInterval(id);
-      io.disconnect();
+      mq.removeEventListener("change", sync);
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
+  const pick = (i: number) => {
+    const el = track.current;
+    if (!el || !pinned.current) return setK(i);
+    const span = el.offsetHeight - innerHeight;
+    const top = el.getBoundingClientRect().top + scrollY + span * ((i + 0.5) / TABS.length);
+    scrollTo({ top, behavior: prefersReduced() ? "auto" : "smooth" });
+  };
+
   return (
-    <section
-      className="pn wrap"
-      id="numbers"
-      aria-labelledby="pn-h"
-      ref={box}
-      onMouseEnter={() => (hold.current = true)}
-      onMouseLeave={() => (hold.current = false)}
-      onFocus={() => (hold.current = true)}
-    >
+    <div className="pn-track" ref={track}>
+    <section className="pn wrap" id="numbers" aria-labelledby="pn-h" ref={box}>
       <div className="pn-copy">
         <p className="tag">
           <i />
@@ -103,7 +120,7 @@ export function PhoneNumbers() {
                 aria-selected={i === k}
                 aria-controls="pn-panel"
                 className={i === k ? "on" : undefined}
-                onClick={() => setK(i)}
+                onClick={() => pick(i)}
                 key={t.id}
               >
                 {t.label}
@@ -118,11 +135,6 @@ export function PhoneNumbers() {
       </div>
 
       <div className="pn-vis" aria-hidden="true">
-        <div className="pn-brief" key={`b-${tab.id}`}>
-          {tab.brief.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
         <div className="pn-who">
           <span className="pn-av">
             <LogoMark />
@@ -131,6 +143,9 @@ export function PhoneNumbers() {
           <span>Phone numbers</span>
         </div>
         <div className="pn-card">
+          {["tl", "tr", "bl", "br"].map((c) => (
+            <i className={`bolt ${c}`} key={c} />
+          ))}
           <div className="pn-chat" key={tab.id}>
             {tab.chat.map(([w, t], i) => (
               <p className={`pn-b ${w}`} style={{ "--d": `${i * 0.55}s` } as CSSProperties} key={i}>
@@ -157,5 +172,6 @@ export function PhoneNumbers() {
         </div>
       </div>
     </section>
+    </div>
   );
 }

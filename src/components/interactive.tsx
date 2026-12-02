@@ -352,7 +352,7 @@ export function SiteEffects() {
     all(document, ".rv:not(.in)").forEach((n) => (n.getBoundingClientRect().top < innerHeight ? n.classList.add("in") : io.observe(n)));
     c.cleanup(() => io.disconnect());
     // header goes dark over dark bands and the top half of purple heroes
-    const DK = ".cl,.c6,.how,.ahp";
+    const DK = ".cl,.c6,.how,.ahp,.ft4";
     let was: boolean | null = null;
     c.frame(() => {
       const hd = document.getElementById("hdr");

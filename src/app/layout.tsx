@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Doto:wght@800&display=swap"
         />
         <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,401,501&display=swap" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" />
         <JsonLd data={ORG_LD} />
       </head>
       <body>

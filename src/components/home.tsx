@@ -72,17 +72,19 @@ function lineNoise(): () => void {
   }
 }
 
-/* two distinct voices from the browser's speech engine, Indian English first */
+/* the agent always speaks with a female voice and the caller with a male one; Indian English first */
+const FEM = /female|woman|heera|neerja|swara|kalpana|veena|lekha|priya|aditi|raveena|kajal|isha|aria|jenny|zira|samantha|karen|moira|tessa|fiona|victoria|susan|hazel|sonia|libby|natasha|serena|allison|ava|joanna|kendra|salli|google us english|google हिन्दी/i;
+const MAL = /\bmale|\bman\b|ravi|prabhat|hemant|rishi|madhur|aarav|guy|david|mark|daniel|alex|fred|arthur|oliver|ryan|thomas|aaron|gordon|lee|george|james|matthew|joey|justin|brian|google uk english male/i;
 function pickVoices(): [SpeechSynthesisVoice | null, SpeechSynthesisVoice | null] {
   if (typeof speechSynthesis === "undefined") return [null, null];
-  const all = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  const all = speechSynthesis.getVoices().filter((v) => /^en|^hi/i.test(v.lang));
   if (!all.length) return [null, null];
-  const rank = (v: SpeechSynthesisVoice) => (/en[-_]IN/i.test(v.lang) ? 0 : /en[-_](GB|US)/i.test(v.lang) ? 1 : 2);
+  const rank = (v: SpeechSynthesisVoice) => (/en[-_]IN/i.test(v.lang) ? 0 : /en[-_](GB|US)/i.test(v.lang) ? 1 : /^en/i.test(v.lang) ? 2 : 3) + (v.localService ? 0 : 0.5);
   const sorted = [...all].sort((x, y) => rank(x) - rank(y));
-  const fem = /female|veena|heera|neerja|priya|lekha|kajal|samantha|zira|aria|jenny|karen|moira|tessa|fiona|serena/i;
-  const mal = /\bmale|rishi|ravi|prabhat|hemant|daniel|david|guy|alex|fred|oliver|thomas|arthur/i;
-  const a = sorted.find((v) => fem.test(v.name)) || sorted[0];
-  const c = sorted.find((v) => v !== a && mal.test(v.name)) || sorted.find((v) => v !== a) || a;
+  const fem = sorted.filter((v) => FEM.test(v.name) && !/male/i.test(v.name.replace(/female/i, "")));
+  const mal = sorted.filter((v) => MAL.test(v.name) && !/female/i.test(v.name));
+  const a = fem.find((v) => /^en/i.test(v.lang)) || fem[0] || sorted.find((v) => !mal.includes(v)) || sorted[0];
+  const c = mal.find((v) => /^en/i.test(v.lang)) || mal[0] || null;
   return [a, c];
 }
 
@@ -109,10 +111,14 @@ export function HeroRig() {
   const run = useRef(0);
   const hiss = useRef<() => void>(() => {});
   const voices = useRef<[SpeechSynthesisVoice | null, SpeechSynthesisVoice | null]>([null, null]);
+  const idle = useRef(0);
+  const callVoices = useRef<[SpeechSynthesisVoice | null, SpeechSynthesisVoice | null]>([null, null]);
 
   useEffect(() => {
     if (typeof speechSynthesis === "undefined") return;
-    const load = () => (voices.current = pickVoices());
+    const load = () => {
+      if (run.current === idle.current) voices.current = pickVoices();
+    };
     load();
     speechSynthesis.addEventListener?.("voiceschanged", load);
     return () => speechSynthesis.removeEventListener?.("voiceschanged", load);
@@ -134,16 +140,15 @@ export function HeroRig() {
     new Promise<void>((done) => {
       const est = 900 + text.length * 55;
       const synth = typeof speechSynthesis !== "undefined" ? speechSynthesis : null;
-      const [va, vc] = voices.current;
-      if (!synth || !(va || vc)) return void later(done, est);
+      const [va, vc] = callVoices.current;
+      if (!synth || !va) return void later(done, est);
       const u = new SpeechSynthesisUtterance(text);
-      const v = who === "a" ? va : vc;
-      if (v) {
-        u.voice = v;
-        u.lang = v.lang;
-      } else u.lang = "en-IN";
-      u.rate = who === "a" ? 1.02 : 0.96;
-      u.pitch = who === "a" ? 1.12 : va === vc ? 0.7 : 0.9;
+      // no male voice on this device: the caller uses the same engine pitched well down
+      const v = who === "a" ? va : vc || va;
+      u.voice = v;
+      u.lang = v.lang;
+      u.rate = who === "a" ? 1.02 : 0.95;
+      u.pitch = who === "a" ? 1.05 : vc ? 0.95 : 0.55;
       let fin = false;
       const end = () => {
         if (fin) return;
@@ -168,12 +173,14 @@ export function HeroRig() {
   };
   const end = (finished: boolean) => {
     stopAll();
+    idle.current = run.current;
     setLive(false);
     type(finished ? "call ended" : "ready");
   };
   const start = async () => {
     stopAll();
     const id = run.current;
+    idle.current = -1;
     const alive = () => id === run.current;
     // unlock speech on mobile browsers while we are still inside the tap
     try {
@@ -181,6 +188,8 @@ export function HeroRig() {
       speechSynthesis.speak(new SpeechSynthesisUtterance(""));
       if (!voices.current[0]) voices.current = pickVoices();
     } catch {}
+    // the two voices are fixed for the whole call, even if the browser loads more voices mid-call
+    callVoices.current = voices.current;
     setFeed([]);
     setLive(true);
     setLed([false, false]);

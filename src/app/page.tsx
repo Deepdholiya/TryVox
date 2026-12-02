@@ -3,6 +3,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { CodePanel } from "@/components/interactive";
 import { HeroRig, HowItWorks, Industries } from "@/components/home";
 import { PhoneNumbers } from "@/components/numbers";
+import { Features } from "@/components/features";
 import type { CSSProperties } from "react";
 import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
 import { APP, DOCS, PRODUCTS, type QA } from "@/content/site";
@@ -111,6 +112,7 @@ export default function Home() {
       </section>
 
       <PhoneNumbers />
+      <Features />
 
       <Industries />
       <HowItWorks />
