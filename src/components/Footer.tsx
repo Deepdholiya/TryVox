@@ -10,6 +10,17 @@ const COLS: [string, [string, string][]][] = [
   ["Company", [["About", "/about/"], ["Contact", "/contact/"], ["Pricing", "/pricing/"], ["Sign in", APP]]],
 ];
 
+/* three sine waves, each two periods wide of the panel so a half-width shift loops seamlessly */
+const WAVES = [
+  [36, 3, 0],
+  [24, 4, 1.2],
+  [16, 6, 2.4],
+].map(([a, n, ph]) => {
+  let d = "";
+  for (let x = 0; x <= 2400; x += 20) d += `${x ? "L" : "M"}${x} ${(80 + a * Math.sin((x / 1200) * n * Math.PI * 2 + ph)).toFixed(1)}`;
+  return d;
+});
+
 const L = ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) =>
   href.startsWith("/") ? (
     <Link href={href} className={className}>
@@ -45,13 +56,22 @@ export function Footer() {
         <div className="fdial" aria-hidden="true">
           <span className="stt">Ringing your agent</span>
           <span className="lcd">+91 80 4718 2290</span>
-          <span className="bars">
-            {Array.from({ length: 16 }, (_, i) => (
-              <i key={i} />
+          <svg className="fwave" viewBox="0 0 1200 160" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="fwg" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#7B3FF2" stopOpacity="0" />
+                <stop offset=".3" stopColor="#9B6BFF" />
+                <stop offset=".7" stopColor="#CDB0FF" />
+                <stop offset="1" stopColor="#3EDB5A" stopOpacity=".7" />
+              </linearGradient>
+            </defs>
+            {[0, 1, 2].map((k) => (
+              <path key={k} className={`w${k}`} d={WAVES[k]} stroke="url(#fwg)" fill="none" />
             ))}
-          </span>
+          </svg>
         </div>
       </div>
+      <div className="fdark">
       <div className="ft">
         <div className="about">
           <Link className="logo" href="/" aria-label="TryVox home">
@@ -106,6 +126,7 @@ export function Footer() {
           <a href="https://tryvox.io/terms">Terms</a>
           <a href="#top">Back to top ↑</a>
         </nav>
+      </div>
       </div>
     </FooterMotion>
   );

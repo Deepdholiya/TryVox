@@ -61,7 +61,7 @@ export function PhoneNumbers() {
       const el = track.current;
       if (!el || !pinned.current) return;
       const r = el.getBoundingClientRect();
-      const span = el.offsetHeight - innerHeight;
+      const span = el.offsetHeight - innerHeight * 2; /* the last screen is where the platform section slides over */
       const p = span > 0 ? Math.min(0.999, Math.max(0, -r.top / span)) : 0;
       setK(Math.floor(p * TABS.length));
     };
@@ -86,7 +86,7 @@ export function PhoneNumbers() {
   const pick = (i: number) => {
     const el = track.current;
     if (!el || !pinned.current) return setK(i);
-    const span = el.offsetHeight - innerHeight;
+    const span = el.offsetHeight - innerHeight * 2; /* the last screen is where the platform section slides over */
     const top = el.getBoundingClientRect().top + scrollY + span * ((i + 0.5) / TABS.length);
     scrollTo({ top, behavior: prefersReduced() ? "auto" : "smooth" });
   };

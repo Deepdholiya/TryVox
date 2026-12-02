@@ -263,6 +263,7 @@ export function Estimator() {
           <input type="range" id="eHrs" min={4} max={24} step={1} value={hrs} style={pct(hrs, 4, 24)} onChange={(e) => setHrs(+e.target.value)} />
         </div>
       </div>
+      <div className="est-r">
       <div className="readout rv" aria-live="polite">
         {["tl", "tr", "bl", "br"].map((k) => (
           <i className={`bolt ${k}`} aria-hidden="true" key={k} />
@@ -293,6 +294,7 @@ export function Estimator() {
       <p className="est-msg" aria-live="polite">
         {msg}
       </p>
+      </div>
       <p className="fine">Assumes 22 calling days a month, a 2.5× peak over the hourly average and about 10 concurrent calls per number.</p>
     </section>
   );
@@ -355,7 +357,7 @@ export function SiteEffects() {
     all(document, ".rv:not(.in)").forEach((n) => (n.getBoundingClientRect().top < innerHeight ? n.classList.add("in") : io.observe(n)));
     c.cleanup(() => io.disconnect());
     // header goes dark over dark bands and the top half of purple heroes
-    const DK = ".cl,.c6,.how,.ahp,.ft4,.hw,footer";
+    const DK = ".cl,.c6,.how,.ahp,.ft4,.hw,footer .fdark";
     let was: boolean | null = null;
     c.frame(() => {
       const hd = document.getElementById("hdr");

@@ -761,7 +761,7 @@ footer .ft .logo,footer .ft .logo .lgf{color:#fff}
 .est .readout span{color:var(--ink-3)!important}
 
 /* faq: more room before the next block */
-.faq{padding-bottom:clamp(48px,7vw,110px)}
+.faq{padding-bottom:0}
 
 /* call to action: the earlier two-part banner, now a brushed-steel plate with bolts and a dark glass inset */
 .fcta.fcs{border-radius:6px;overflow:visible;padding:18px;gap:18px;color:#17131F;
@@ -782,3 +782,49 @@ footer .fcta.fcs{margin-top:0}
 /* footer wordmark: a grey that sits back into the dark */
 .giant .w{-webkit-text-stroke:1px rgba(255,255,255,.06);background:linear-gradient(90deg,#1C1A22 var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text}
 .giant .w svg{filter:grayscale(1) brightness(.22);opacity:.85}
+
+/* =====================================================================
+   v22 · round eight
+   ===================================================================== */
+/* section rhythm: 50px on each side, so about 100px between any two sections */
+main>section,main>.pn-track{padding-top:50px!important;padding-bottom:50px!important}
+main>section.how.hw2{padding-top:0!important;padding-bottom:40px!important}
+main>section.logos{padding-top:40px!important}
+@media (max-width:640px){main>section,main>.pn-track{padding-top:36px!important;padding-bottom:36px!important}}
+
+/* integrations: a very light grey band */
+main>section.hb2{padding-top:90px!important;padding-bottom:90px!important;margin-block:0;background:#F5F5F7;box-shadow:0 0 0 100vmax #F5F5F7;clip-path:inset(0 -100vmax)}
+.hb2-t{background:#fff}
+:root[data-theme="dark"] main>section.hb2{background:#111017;box-shadow:0 0 0 100vmax #111017}
+:root[data-theme="dark"] .hb2-t{background:#17151F}
+@media (max-width:640px){main>section.hb2{padding-top:56px!important;padding-bottom:56px!important;margin-block:0}}
+
+/* size your line: results and form sit together in the vertical middle of the left column */
+.est{grid-template-areas:"tag out" "h out" "sub out" "sl out" "fine fine"}
+.est .est-r{grid-area:out;align-self:center}
+.est .est-r .est-cta,.est .est-r .est-msg{grid-area:auto}
+@media (max-width:1000px){.est{grid-template-areas:"tag" "h" "sub" "sl" "out" "fine"}.est .est-r{margin-top:32px}}
+
+/* call to action sits on the page background; the dark band starts below it */
+footer{background:transparent!important;box-shadow:none!important;clip-path:none!important;color:inherit;padding-top:50px!important}
+footer .fdark{margin-top:50px;padding-top:100px;background:#07060B;color:#F3F0F9;box-shadow:0 0 0 100vmax #07060B;clip-path:inset(0 -100vmax -100vmax)}
+footer .fdark .ft{margin-top:0!important}
+footer .fcta.fcs{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(40,44,52,.22),0 30px 60px -36px rgba(30,15,70,.45)}
+
+/* the number in the brand mono, with soft gradient waves under it */
+.fcta.fcs .fdial{overflow:hidden;position:relative}
+.fdial .lcd{font-family:var(--f-mono)!important;font-weight:500!important;font-size:clamp(24px,2.5vw,34px)!important;letter-spacing:.02em!important;color:#F3F0F9!important;text-shadow:0 0 18px rgba(185,139,255,.35)!important;font-variant-numeric:tabular-nums}
+.fwave{display:block;width:100%;height:90px;margin-top:6px;overflow:visible}
+.fwave path{stroke-width:2;transform-box:view-box;animation:fwv 9s linear infinite}
+.fwave .w1{stroke-width:1.5;opacity:.6;animation-duration:13s;animation-direction:reverse}
+.fwave .w2{stroke-width:1;opacity:.35;animation-duration:17s}
+@keyframes fwv{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.fwave path{animation:none}}
+.est .est-msg:empty{display:none}
+/* phone numbers: the pinned stage starts near its top instead of centring in a full screen */
+main>.pn-track{padding-top:0!important}
+.pn-track>.pn{align-items:start!important;padding-top:70px!important}
+@media (max-width:1000px){.pn-track>.pn{padding-top:36px!important}}
+/* the platform section slides up over the pinned phone numbers stage */
+.pn-track.pin{height:400vh;padding-bottom:0!important}
+.pn-track.pin+.ft4{margin-top:-100vh;z-index:3;border-radius:28px 28px 0 0;box-shadow:0 -24px 70px -10px rgba(20,8,50,.35)}
