@@ -838,3 +838,16 @@ footer{padding-top:72px!important}
 footer .fdark{margin-top:72px}
 @media (max-width:640px){main>section,main>.pn-track{padding-top:48px!important;padding-bottom:48px!important}main>section.hb2{padding-top:64px!important;padding-bottom:64px!important}}
 .giant .w{padding-right:.03em}
+/* round 9: 20% more air between sections, roomier hero, numbers stage centred so the space below it is shorter */
+main>section,main>.pn-track{padding-top:86px!important;padding-bottom:86px!important}
+main>section.how.hw2{padding-top:0!important;padding-bottom:48px!important}
+main>section.logos{padding-top:58px!important}
+main>.pn-track.pin{padding-top:0!important;padding-bottom:0!important}
+main>section.hb2{padding-top:132px!important;padding-bottom:132px!important}
+footer{padding-top:86px!important}
+footer .fdark{margin-top:86px;padding-top:120px}
+@media (max-width:640px){main>section,main>.pn-track{padding-top:58px!important;padding-bottom:58px!important}main>section.hb2{padding-top:76px!important;padding-bottom:76px!important}}
+.hsky.th.hv .hero{padding-top:calc(var(--hdr) + clamp(56px,9vh,112px))!important}
+.hv .rig{margin-top:clamp(56px,6vw,88px)}
+.pn-track.pin>.pn{align-items:center!important;padding-top:calc(var(--hdr) + 16px)!important;padding-bottom:16px!important}
+.pn-track.pin+.ft4{border-radius:0!important}
