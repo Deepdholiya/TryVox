@@ -148,7 +148,7 @@ export function Faq({ items, heading }: { items: QA[]; heading?: ReactNode }) {
         </div>
         <div className="rv">
           {items.map(([q, a], i) => (
-            <details key={q} open={i === 0}>
+            <details key={q} name="faq" open={i === 0}>
               <summary>
                 {q}
                 <i aria-hidden="true">+</i>

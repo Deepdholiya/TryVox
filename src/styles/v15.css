@@ -727,3 +727,58 @@ footer .legal a:hover{color:#fff}
 .giant{margin-top:64px}
 .giant .w{width:max-content;margin:0 auto;gap:.08em;font-size:100px;-webkit-text-stroke:1px rgba(255,255,255,.16);background:linear-gradient(90deg,#F3F0F9 var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text;line-height:.84}
 footer .ft .logo,footer .ft .logo .lgf{color:#fff}
+
+/* =====================================================================
+   v21 · round seven
+   ===================================================================== */
+/* how it works: room under the step bar */
+.hw2 .seg{bottom:clamp(40px,6vh,64px)}
+.how.hw2{padding-bottom:clamp(24px,3vw,40px)}
+
+/* integrations: drifting logo wall on the left, copy on the right */
+.hb2{padding-block:var(--sp);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hb2-wall{display:flex;flex-direction:column;gap:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.hb2-row{overflow:hidden}
+.hb2-track{display:flex;gap:14px;width:max-content;animation:hbw var(--d,50s) linear infinite}
+.hb2-row.rev .hb2-track{animation-direction:reverse}
+.hb2-wall:hover .hb2-track{animation-play-state:paused}
+@keyframes hbw{from{transform:translateX(0)}to{transform:translateX(calc(-100% / 3))}}
+.hb2-t{flex:none;display:flex;align-items:center;justify-content:center;min-width:150px;height:84px;padding:0 20px;background:var(--bg);border:1px solid var(--line-2);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 24px -18px rgba(30,15,70,.35)}
+.hb2-copy .hd{margin-top:var(--gap-tag)}
+.hb2-copy .cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.hb2-cats{list-style:none;margin:32px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.hb2-cats b{font-weight:500;color:var(--ink)}
+@media (max-width:1000px){.hb2{grid-template-columns:minmax(0,1fr)}.hb2-copy{order:-1}.hb2-t{min-width:124px;height:70px}}
+@media (prefers-reduced-motion:reduce){.hb2-track{animation:none}}
+
+/* size your line: a simple light results box */
+.est .readout{background:var(--bg)!important;box-shadow:none!important;border:1px solid var(--line-2)!important;border-radius:0!important;padding:0!important;gap:0!important}
+.est .readout .bolt{display:none}
+.est .readout div{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:26px 24px!important;border-bottom:1px solid var(--line)!important}
+.est .readout div:nth-of-type(odd){border-right:1px solid var(--line)!important}
+.est .readout div:nth-last-of-type(-n+2){border-bottom:0!important}
+.est .readout b{color:var(--ink)!important}
+.est .readout span{color:var(--ink-3)!important}
+
+/* faq: more room before the next block */
+.faq{padding-bottom:clamp(48px,7vw,110px)}
+
+/* call to action: the earlier two-part banner, now a brushed-steel plate with bolts and a dark glass inset */
+.fcta.fcs{border-radius:6px;overflow:visible;padding:18px;gap:18px;color:#17131F;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.035) 1px 2px,transparent 2px 4px),linear-gradient(180deg,#E9EBEE 0%,#C9CCD2 38%,#DADDE2 62%,#B5B9C0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 1px rgba(40,44,52,.28),0 40px 90px -40px rgba(0,0,0,.7)}
+.fcta.fcs::before{display:none}
+.fcta.fcs>div{padding:clamp(24px,3.4vw,44px)}
+.fcta.fcs>div:first-of-type{background:#F7F7F9;border-radius:4px;box-shadow:inset 0 1px 2px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.7)}
+.fcta.fcs .tag{color:#17131F!important}
+.fcta.fcs .hd{color:#17131F}
+.fcta.fcs .hd em{color:var(--hl)}
+.fcta.fcs .sub{color:rgba(23,19,31,.66)}
+.fcta.fcs .cta .obtn{color:#17131F;border-color:rgba(23,19,31,.2);background:#fff}
+.fcta.fcs .fdial{border-left:0;border-radius:4px;background:var(--glass);box-shadow:inset 0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.6)}
+footer .fcta.fcs{margin-top:0}
+@media (max-width:1000px){.fcta.fcs{padding:12px;gap:12px}}
+
+/* footer wordmark: a grey that sits back into the dark */
+.giant .w{-webkit-text-stroke:1px rgba(255,255,255,.06);background:linear-gradient(90deg,#1C1A22 var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text}
+.giant .w svg{filter:grayscale(1) brightness(.22);opacity:.85}

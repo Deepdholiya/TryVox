@@ -1,30 +1,31 @@
-/* ---------- home: integrations as a hub. Your agent platforms and voice stack on the left, a steel
-   TryVox phone layer in the middle, channels and developer tools on the right; signals run along the rails. ---------- */
+/* ---------- home: integrations. Drifting rows of logo tiles on the left (faded at the edges),
+   heading, copy and two actions on the right. ---------- */
 import Link from "next/link";
-import { IG } from "@/content/site";
+import type { CSSProperties } from "react";
+import { DOCS, IG } from "@/content/site";
 import { BrandLogo } from "./BrandLogo";
-import { LogoMark } from "./ui";
-
-function Group({ name, ids, side }: { name: string; ids: string[]; side: "l" | "r" }) {
-  return (
-    <div className={`hb-g ${side}`}>
-      <span className="hb-k">{name}</span>
-      <ul>
-        {ids.map((id) => (
-          <li key={id}>
-            <BrandLogo id={id} size={20} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 export function IntegrationHub() {
-  const [a, b, c, d] = IG;
+  /* one row per category, each drifting the opposite way to the one above */
+  const rows = IG.map(([name, ids]) => ({ name, ids }));
   return (
-    <section className="hb wrap" id="integrations" aria-labelledby="hb-h">
-      <div className="hb-hd">
+    <section className="hb2 wrap" id="integrations" aria-labelledby="hb-h">
+      <div className="hb2-wall" aria-hidden="true">
+        {rows.map((r, i) => (
+          <div className={`hb2-row${i % 2 ? " rev" : ""}`} style={{ "--d": `${46 + i * 6}s` } as CSSProperties} key={r.name}>
+            <div className="hb2-track">
+              {[0, 1, 2].map((k) =>
+                r.ids.map((id) => (
+                  <span className="hb2-t" key={`${k}${id}`}>
+                    <BrandLogo id={id} size={22} />
+                  </span>
+                )),
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="hb2-copy">
         <p className="tag">
           <i />
           Integrations
@@ -32,47 +33,23 @@ export function IntegrationHub() {
         <h2 className="hd h2" id="hb-h">
           Connect with everything <em>you already run.</em>
         </h2>
-        <p className="sub">Your agent platform, your voice stack and your channels meet on one phone layer.</p>
+        <p className="sub">Your agent platform, your voice stack and your channels meet on one phone layer, with no SIP setup for the agents you already use.</p>
+        <div className="cta">
+          <Link className="kbtn" href="/integrations/">
+            See all integrations
+          </Link>
+          <a className="obtn" href={`${DOCS}/ai-agents`}>
+            Read the docs
+          </a>
+        </div>
+        <ul className="hb2-cats">
+          {rows.map((r) => (
+            <li key={r.name}>
+              <b>{r.ids.length}</b> {r.name}
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="hb-map">
-        <div className="hb-side">
-          <Group name={a[0]} ids={a[1]} side="l" />
-          <Group name={b[0]} ids={b[1]} side="l" />
-        </div>
-        <div className="hb-mid" aria-hidden="true">
-          <span className="rail l">
-            <i />
-            <i />
-            <i />
-          </span>
-          <div className="hb-core">
-            {["tl", "tr", "bl", "br"].map((k) => (
-              <i className={`bolt ${k}`} key={k} />
-            ))}
-            <span className="hb-mark">
-              <LogoMark />
-            </span>
-            <b>TryVox</b>
-            <small>Phone layer</small>
-            <span className="hb-led">
-              <i />
-              Live
-            </span>
-          </div>
-          <span className="rail r">
-            <i />
-            <i />
-            <i />
-          </span>
-        </div>
-        <div className="hb-side">
-          <Group name={c[0]} ids={c[1]} side="r" />
-          <Group name={d[0]} ids={d[1]} side="r" />
-        </div>
-      </div>
-      <Link className="hb-go" href="/integrations/">
-        See all integrations <span aria-hidden="true">→</span>
-      </Link>
     </section>
   );
 }
