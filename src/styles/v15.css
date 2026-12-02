@@ -1130,6 +1130,7 @@ main .ihv.short h1.hv-h{max-width:none}
   .uc2 .slab.on .vert{opacity:1}
   .uc2 .slab.on{box-shadow:inset 0 -3px 0 #3EDB5A}
   .uc2 .ind-head{gap:20px}
+  .uc2 .acc{order:-1}
 
   /* home · compare: first column sticks while the rest scrolls */
   .cmp2 .cmp th[scope=row]{position:sticky;left:0;z-index:1;background:var(--bg);min-width:150px;font-size:14.5px}
