@@ -2,6 +2,8 @@ import { Estimator, Faq, HeroFx, Icon, Integrations, LogoMark } from "@/componen
 import { BrandLogo } from "@/components/BrandLogo";
 import { CodePanel } from "@/components/interactive";
 import { HeroRig, HowItWorks, Industries, LayerStack } from "@/components/home";
+import { PhoneNumbers } from "@/components/numbers";
+import type { CSSProperties } from "react";
 import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
 import { APP, DOCS, PRODUCTS, type QA } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -12,6 +14,13 @@ export const metadata = pageMeta({
     "Indian phone numbers, SIP trunking and a programmable Voice API for AI voice agents. Bind Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks. KYC, consent and DLT built in. Pay per minute.",
   path: "/",
 });
+
+const HERO_LINES = [
+  "Buy Indian numbers in minutes.",
+  "Connect any voice agent in a click.",
+  "Get KYC, consent and DLT built in.",
+  "Give your agent a phone line.",
+];
 
 const MQ = ["vapi", "retell", "livekit", "bolna", "elevenlabs", "deepgram", "amazon-polly", "whatsapp", "webhooks"];
 
@@ -57,35 +66,30 @@ export default function Home() {
   return (
     <main id="top">
       {/* ---------- hero ---------- */}
-      <div className="th hsky" id="hsky">
-        <HeroFx variant="globe" />
+      <div className="th hsky hv" id="hsky">
+        <HeroFx variant="globe" three={false} />
         <section className="hero wrap" aria-labelledby="hero-h">
-          <p className="tag">
-            <i />
-            Telephony infrastructure for voice AI
-          </p>
-          <div className="hero-top">
-            <h1 className="hd h1" id="hero-h">
-              <span className="ln">Give your agent</span> <span className="ln">a <em>phone line.</em></span>
-            </h1>
-            <div className="hero-side">
-              <p className="sub">
-                Indian phone numbers, SIP trunking and carrier-grade calling APIs that connect any AI voice agent to real phone networks. We don&rsquo;t build agents, so we never compete with yours.
-              </p>
-              <div className="cta">
-                <a className="kbtn" href={APP}>Start free</a>
-                <a className="obtn" href="/contact/">Book a demo</a>
-              </div>
-              <div className="micro">
-                <span>No lock-in</span>
-                <span>Pay per minute</span>
-                <span>Live in minutes</span>
-              </div>
-            </div>
+          <h1 className="hd h1 hv-h" id="hero-h">
+            {HERO_LINES.map((l, i) => (
+              <span className={`ln${i < HERO_LINES.length - 1 ? " dim" : ""}`} style={{ "--i": i } as CSSProperties} key={l}>
+                {l}
+              </span>
+            ))}
+          </h1>
+          <div className="hv-cta">
+            <a className="hvb w" href={APP}>Start free</a>
+            <a className="hvb g" href="/contact/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />
+              </svg>
+              Book a demo
+            </a>
           </div>
           <HeroRig />
         </section>
       </div>
+
+      <PhoneNumbers />
 
       {/* ---------- partners ---------- */}
       <section className="logos wrap" id="works" aria-label="Works with">

@@ -71,7 +71,16 @@ export function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const [acc, setAcc] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
+
+  // full-width and transparent at the top of the page; a contained, bracket-framed bar once the page scrolls
+  useEffect(() => {
+    const on = () => setScrolled(scrollY > 24);
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
 
   useEffect(() => {
     setOpen(null);
@@ -94,7 +103,7 @@ export function Header() {
 
   return (
     <>
-      <header className="hdr" id="hdr">
+      <header className={`hdr${scrolled ? " is-s" : ""}`} id="hdr">
         <div className="hdr-in">
           <Link className="logo" href="/" aria-label="TryVox home">
             <LogoFull />
