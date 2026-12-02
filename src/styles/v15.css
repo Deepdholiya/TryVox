@@ -523,3 +523,77 @@ main .uc-m small{font-size:10px!important;line-height:1.3!important;letter-spaci
 @media (max-width:640px){.hw-log{font-size:10.5px}.hw-bind{grid-template-columns:1fr 28px 1fr}.hw-ui{font-size:11px}}
 .hw-track:not(.pin) .hw-in{display:block}
 .hw-in{box-sizing:border-box}
+
+/* =====================================================================
+   v19 · round five
+   ===================================================================== */
+/* phone numbers: 18px body, no green in body copy */
+main .pn .sub,main .pn-tp{font-size:18px!important;line-height:1.55!important}
+main .pn :is(.sub,.pn-tp) :is(b,strong){color:var(--ink)!important}
+/* metrics: no green */
+.mx-row b{color:var(--ink-3)}
+
+/* platform: each widget moves a little, on a slow loop */
+@keyframes ftIn{0%{opacity:0;transform:translateY(6px)}6%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes ftChip{0%,100%{background:transparent;border-color:rgba(195,162,255,.25);color:rgba(243,240,249,.7)}10%,30%{background:rgba(157,97,255,.3);border-color:rgba(195,162,255,.6);color:#fff}}
+@keyframes ftPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ftSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.c-num .chips i{animation:ftChip 7s ease-in-out infinite}
+.c-num .chips i:nth-child(1){animation-delay:0s}.c-num .chips i:nth-child(2){animation-delay:.8s}.c-num .chips i:nth-child(3){animation-delay:1.6s}.c-num .chips i:nth-child(4){animation-delay:2.4s}
+.c-num .chips i:nth-child(5){animation-delay:3.2s}.c-num .chips i:nth-child(6){animation-delay:4s}.c-num .chips i:nth-child(7){animation-delay:4.8s}.c-num .chips i:nth-child(8){animation-delay:5.6s}
+.mk-r b.ok::before{display:inline-block;animation:ftPulse 1.8s ease-in-out infinite}
+.c-num .mk .pill.on{position:relative;overflow:hidden}
+.c-num .mk .pill.on::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:ftSweep 3.2s ease-in-out infinite}
+.term .tl{display:block;opacity:0;animation:ftIn 9s var(--ease) infinite;animation-delay:calc(var(--k) * .45s)}
+.cfg{animation:ftCfg 4s ease-in-out infinite}
+@keyframes ftCfg{0%,100%{border-color:rgba(195,162,255,.3)}50%{border-color:rgba(195,162,255,.7)}}
+.mk.sms .mk-r{animation:ftIn 8s var(--ease) infinite both}
+.mk.sms .mk-r:nth-child(2){animation-delay:.6s}.mk.sms .mk-r:nth-child(3){animation-delay:1.2s}
+.c-sms .step{animation:ftStep 6s ease-in-out infinite}
+@keyframes ftStep{0%,100%{opacity:.55}50%{opacity:1}}
+.wa .wa-m,.wa .wa-s{animation:ftIn 10s var(--ease) infinite both}
+.wa .wa-m:nth-of-type(2){animation-delay:.9s}.wa .wa-m:nth-of-type(3){animation-delay:1.8s}.wa .wa-s{animation-delay:2.4s}
+.rtc-h .live::before{display:inline-block;animation:ftPulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){
+  .c-num .chips i,.mk-r b.ok::before,.c-num .mk .pill.on::after,.term .tl,.cfg,.mk.sms .mk-r,.c-sms .step,.wa .wa-m,.wa .wa-s,.rtc-h .live::before{animation:none;opacity:1}
+}
+
+/* use cases: the earlier card + slab accordion, in the current design language (square, steel bolts, mono labels) */
+.uc2 .ind-head .hd{margin-top:var(--gap-tag)}
+.uc2 .arrows button{border-radius:0!important}
+.uc2 .ind-card{position:relative;border-radius:0;min-height:520px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:visible}
+.uc2 .acc{overflow:hidden}
+.uc2 .ind-copy{padding:clamp(24px,3vw,40px);gap:0}
+.uc2 .uc-k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+main .uc2 .ind-copy h3{margin-top:14px;font-size:clamp(24px,2.3vw,32px)!important;font-weight:500!important;line-height:1.18!important;max-width:24ch;animation:pop .45s var(--ease) both}
+.uc2 .ind-flow{font-family:var(--f-sans);font-size:15.5px;margin-top:22px}
+.uc2 .ind-flow div{grid-template-columns:120px 1fr;padding:12px 0;line-height:1.5}
+.uc2 .ind-flow b{font-family:var(--f-mono);font-size:11px;padding-top:3px}
+.uc2 .ind-flow span{color:var(--ink-2)}
+.uc2 .uc-call{margin-top:20px;display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--bg-2);border:1px solid var(--line)}
+main .uc2 .uc-m{margin:0;max-width:86%;padding:9px 11px;font-size:14px!important;line-height:1.45!important;background:var(--bg);border:1px solid var(--line);animation:pop .45s var(--ease) both}
+main .uc2 .uc-m:nth-child(2){animation-delay:.12s}main .uc2 .uc-m:nth-child(3){animation-delay:.24s}
+main .uc2 .uc-m.c{align-self:flex-end;background:var(--accent-soft);border-color:transparent}
+main .uc2 .uc-m small{display:block;margin-bottom:2px;font-family:var(--f-mono);font-size:10px!important;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.uc2 .ind-copy .row a:first-child{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.uc2 .slab .big{font-size:clamp(26px,2.6vw,40px)}
+.uc2 .slab{border-left:1px solid rgba(255,255,255,.06)}
+@media (max-width:1000px){.uc2 .ind-card{grid-template-columns:minmax(0,1fr)}.uc2 .acc{min-height:300px}}
+@media (max-width:640px){.uc2 .ind-flow div{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* how it works: the earlier stage, near-black, with giga-style morphing lines and a shorter scroll */
+.how.hw2{background:#050408!important}
+.hw2 .how-intro{padding-top:var(--sp)}
+.hw2 .how-intro .hd{margin-top:var(--gap-tag)}
+.hw2 .htrack{height:300vh}
+.hw2 .htitle{top:10%}
+main .hw2 .htitle h3{font-size:clamp(56px,8vw,120px)!important;color:#fff}
+.hw2 .htitle p{color:rgba(243,240,249,.62)}
+.hw2 .seg{background:#141119;border:1px solid rgba(255,255,255,.1);border-radius:0;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.hw2 .seg .grp{background:#0B0910;border-radius:0}
+.hw2 .seg button{border-radius:0;color:rgba(243,240,249,.5)}
+.hw2 .seg button:hover{color:#fff}
+.hw2 .seg button.on{background:#2A2533;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hw2 .seg button .pf{background:conic-gradient(#9D61FF calc(var(--p)*1turn),rgba(255,255,255,.15) 0)}
+.hw2 .seg .cnt b{color:#CDB0FF}
+.hw2 .seg a{border-radius:0}

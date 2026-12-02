@@ -1,6 +1,6 @@
 "use client";
-/* ---------- home: use cases, as a list of industries beside one real call story ---------- */
-import { useState } from "react";
+/* ---------- home: use cases. A call story on the left, the industries as an accordion of slabs on the right ---------- */
+import { useState, type CSSProperties } from "react";
 import { APP } from "@/content/site";
 
 type Case = {
@@ -109,80 +109,119 @@ const CASES: Case[] = [
   },
 ];
 
-export function UseCases() {
-  const [k, setK] = useState(0);
-  const c = CASES[k];
+/* slab tints: one family of deep purples and steels, so the accordion reads as one object */
+const TINT = ["#3B2A6E", "#2E3550", "#4A2A63", "#33304A", "#2B3A48", "#3A2F5C"];
+
+function SlabArt({ i }: { i: number }) {
   return (
-    <section className="uc wrap" id="industries" aria-labelledby="uc-h">
-      <div className="uc-hd">
-        <p className="tag">
-          <i />
-          Use cases
-        </p>
-        <h2 className="hd h2" id="uc-h">
-          Real calls your agent can take <em>today.</em>
-        </h2>
-        <p className="sub">Pick an industry to see one call from start to finish: who calls, what the agent does and what happens next.</p>
-      </div>
+    <svg className="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id={`ig${i}`} cx={`${30 + i * 9}%`} cy={`${70 - i * 6}%`} r="80%">
+          <stop offset="0" stopColor="#B98BFF" stopOpacity=".5" />
+          <stop offset=".55" stopColor="#B98BFF" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="400" fill={`url(#ig${i})`} />
+      {Array.from({ length: 14 }, (_, k) => (
+        <path key={k} d={`M${-20 + k * 4} ${80 + k * 18} C 140 ${40 + k * 20}, 260 ${200 + k * 6}, 420 ${120 + k * 16}`} stroke="#fff" strokeOpacity={(0.05 + k * 0.012).toFixed(3)} fill="none" />
+      ))}
+    </svg>
+  );
+}
 
-      <div className="uc-box">
-        <div className="uc-list" role="tablist" aria-label="Industries">
-          {CASES.map((x, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`uc-t-${x.slug}`}
-              aria-selected={i === k}
-              aria-controls="uc-panel"
-              className={i === k ? "on" : undefined}
-              onClick={() => setK(i)}
-              key={x.slug}
-            >
-              <span className="no">{String(i + 1).padStart(2, "0")}</span>
-              <span className="nm">
-                <b>{x.n}</b>
-                <small>{x.line}</small>
-              </span>
-              <span className="ar" aria-hidden="true">→</span>
-            </button>
-          ))}
+export function UseCases() {
+  const [cur, setCur] = useState(0);
+  const set = (i: number) => setCur((i + CASES.length) % CASES.length);
+  const d = CASES[cur];
+  return (
+    <section className="ind uc2 wrap" id="industries" aria-labelledby="ind-h">
+      <div className="ind-head">
+        <div>
+          <p className="tag">
+            <i />
+            Use cases
+          </p>
+          <h2 className="hd h2" id="ind-h">
+            Built for AI calling in <em>every industry.</em>
+          </h2>
+          <p className="sub">Swap call-centre queues for agents that pick up on the first ring. Pick an industry to see one real call, start to finish.</p>
         </div>
-
-        <div className="uc-panel" id="uc-panel" role="tabpanel" aria-labelledby={`uc-t-${c.slug}`} key={c.slug}>
-          <div className="uc-top">
-            <span className="uc-k">{c.n}</span>
-            <span className="uc-out">{c.out}</span>
+        <div className="arrows">
+          <button type="button" aria-label="Previous industry" onClick={() => set(cur - 1)}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M10 3L5 8l5 5" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Next industry" onClick={() => set(cur + 1)}>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <path d="M6 3l5 5-5 5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div className="ind-card">
+        {["tl", "tr", "bl", "br"].map((c) => (
+          <i className={`bolt ${c}`} aria-hidden="true" key={c} />
+        ))}
+        <div className="ind-copy" aria-live="polite" key={d.slug}>
+          <span className="uc-k">
+            {String(cur + 1).padStart(2, "0")} / 06 · {d.n}
+          </span>
+          <h3>{d.story}</h3>
+          <div className="ind-flow">
+            {(
+              [
+                ["Who calls", d.who],
+                ["Agent does", d.does],
+                ["What next", d.next],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <b>{k}</b>
+                <span>{v}</span>
+              </div>
+            ))}
           </div>
-          <p className="uc-story">{c.story}</p>
-          <div className="uc-cols">
-            <ol className="uc-steps">
-              <li>
-                <b>Who calls</b>
-                <span>{c.who}</span>
-              </li>
-              <li>
-                <b>What the agent does</b>
-                <span>{c.does}</span>
-              </li>
-              <li>
-                <b>What happens next</b>
-                <span>{c.next}</span>
-              </li>
-            </ol>
-            <div className="uc-call" aria-label="Sample call">
-              <span className="uc-cl">Sample call</span>
-              {c.call.map(([w, t], i) => (
-                <p className={`uc-m ${w}`} key={i}>
-                  <small>{w === "a" ? "Agent" : "Caller"}</small>
-                  {t}
-                </p>
-              ))}
-            </div>
+          <div className="uc-call" aria-label="Sample call">
+            {d.call.map(([w, t], i) => (
+              <p className={`uc-m ${w}`} key={i}>
+                <small>{w === "a" ? "Agent" : "Caller"}</small>
+                {t}
+              </p>
+            ))}
           </div>
-          <div className="uc-ft">
-            <a href={`/solutions/${c.slug}/`}>See {c.n.toLowerCase()} →</a>
+          <div className="row">
+            <a href={`/solutions/${d.slug}/`}>See {d.n.toLowerCase()} →</a>
             <a className="kbtn" href={APP}>Start free</a>
           </div>
+        </div>
+        <div className="acc" role="tablist" aria-label="Industries">
+          {CASES.map((x, i) => (
+            <div
+              key={x.slug}
+              className={`slab${i === cur ? " on" : ""}`}
+              style={{ "--bgc": TINT[i] } as CSSProperties}
+              role="tab"
+              tabIndex={0}
+              aria-selected={i === cur}
+              aria-label={x.n}
+              onClick={() => set(i)}
+              onMouseEnter={() => matchMedia("(hover:hover)").matches && set(i)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  set(i);
+                }
+              }}
+            >
+              <SlabArt i={i} />
+              <span className="vert">{x.n}</span>
+              <span className="big">{x.out}</span>
+              <span className="lbl">
+                {String(i + 1).padStart(2, "0")} · {x.n}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 /* ---------- home: the four main products, as a dark bento of mini product views ---------- */
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 const Arrow = () => <span aria-hidden="true">→</span>;
 
@@ -74,13 +75,11 @@ export function Features() {
                   <i />
                   <i />
                 </span>
-                {`trunk.created    agents-prod
-credentials      set
-ip_acl           2 ranges
-channels         30
-REGISTER         200 OK
-
-test call        connected`}
+                {["trunk.created    agents-prod", "credentials      set", "ip_acl           2 ranges", "channels         30", "REGISTER         200 OK", " ", "test call        connected"].map((l, i) => (
+                  <span className="tl" style={{ "--k": i } as CSSProperties} key={i}>
+                    {l}
+                  </span>
+                ))}
                 <span className="cur" />
               </pre>
               <pre className="cfg">{`trunk "agents-prod" {
