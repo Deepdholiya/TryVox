@@ -5,12 +5,16 @@ import { APP } from "@/content/site";
 import { all, clamp, mmss, one, prefersReduced, useDom } from "@/lib/dom";
 
 /* ================================================================ hero call rig */
-const SCRIPT: [string, string][] = [
-  ["a", "Hi, this is Riya calling from Acme Finance. Is this a good time?"],
-  ["c", "Yes, go ahead."],
-  ["a", "Your EMI of ₹4,250 is due on Friday. Shall I send a payment link on WhatsApp?"],
-  ["c", "Yes please."],
-  ["ev ok", "Call completed · 6 events sent to your webhook"],
+/* [kind, transcript, spoken text]: a for the agent, c for the caller, ev for call events */
+const SCRIPT: [string, string, string?][] = [
+  ["a", "Hi, this is Riya calling from Acme Finance. Am I speaking with Rahul?"],
+  ["c", "Yes, this is Rahul."],
+  ["a", "Thanks, Rahul. Your EMI of ₹4,250 is due this Friday. Shall I send you a payment link on WhatsApp?", "Thanks, Rahul. Your E M I of four thousand two hundred and fifty rupees is due this Friday. Shall I send you a payment link on WhatsApp?"],
+  ["c", "Yes, please send it."],
+  ["ev", "WhatsApp · payment link delivered"],
+  ["a", "Done. The link is on your WhatsApp now. Is there anything else I can help with?"],
+  ["c", "No, that's all. Thank you."],
+  ["a", "Thank you, Rahul. Have a great day."],
 ];
 
 let audio: AudioContext | null = null;
@@ -34,6 +38,54 @@ function tone(fs: number[], dur: number, vol: number) {
   } catch {}
 }
 
+/* faint line hiss under the call, so it sounds like a phone line rather than a speaker */
+function lineNoise(): () => void {
+  try {
+    audio = audio || new (window.AudioContext || (window as any).webkitAudioContext)();
+    const ctx = audio;
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < d.length; i++) {
+      last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+      d[i] = last * 3.5;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    const f = ctx.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 1200;
+    f.Q.value = 0.6;
+    const g = ctx.createGain();
+    g.gain.value = 0.035;
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start();
+    return () => {
+      try {
+        g.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.2);
+        src.stop(ctx.currentTime + 0.25);
+      } catch {}
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+/* two distinct voices from the browser's speech engine, Indian English first */
+function pickVoices(): [SpeechSynthesisVoice | null, SpeechSynthesisVoice | null] {
+  if (typeof speechSynthesis === "undefined") return [null, null];
+  const all = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+  if (!all.length) return [null, null];
+  const rank = (v: SpeechSynthesisVoice) => (/en[-_]IN/i.test(v.lang) ? 0 : /en[-_](GB|US)/i.test(v.lang) ? 1 : 2);
+  const sorted = [...all].sort((x, y) => rank(x) - rank(y));
+  const fem = /female|veena|heera|neerja|priya|lekha|kajal|samantha|zira|aria|jenny|karen|moira|tessa|fiona|serena/i;
+  const mal = /\bmale|rishi|ravi|prabhat|hemant|daniel|david|guy|alex|fred|oliver|thomas|arthur/i;
+  const a = sorted.find((v) => fem.test(v.name)) || sorted[0];
+  const c = sorted.find((v) => v !== a && mal.test(v.name)) || sorted.find((v) => v !== a) || a;
+  return [a, c];
+}
+
 export function HeroRig() {
   const [status, setStatus] = useState("ready");
   const [secs, setSecs] = useState(0);
@@ -54,6 +106,18 @@ export function HeroRig() {
 
   const later = (f: () => void, ms: number) => timers.current.push(setTimeout(f, ms));
   const add = (k: string, t: string) => setFeed((f) => [...f, { id: uid.current++, k, t }].slice(-6));
+  const run = useRef(0);
+  const hiss = useRef<() => void>(() => {});
+  const voices = useRef<[SpeechSynthesisVoice | null, SpeechSynthesisVoice | null]>([null, null]);
+
+  useEffect(() => {
+    if (typeof speechSynthesis === "undefined") return;
+    const load = () => (voices.current = pickVoices());
+    load();
+    speechSynthesis.addEventListener?.("voiceschanged", load);
+    return () => speechSynthesis.removeEventListener?.("voiceschanged", load);
+  }, []);
+
   const type = (word: string) => {
     clearInterval(typer.current);
     if (prefersReduced()) return setStatus(word);
@@ -64,46 +128,108 @@ export function HeroRig() {
       if (i >= word.length) clearInterval(typer.current);
     }, 45);
   };
+  const wait = (ms: number) => new Promise<void>((r) => later(r, ms));
+  /* speaks one line and resolves when it ends; falls back to a reading-time pause without speech */
+  const say = (text: string, who: "a" | "c") =>
+    new Promise<void>((done) => {
+      const est = 900 + text.length * 55;
+      const synth = typeof speechSynthesis !== "undefined" ? speechSynthesis : null;
+      const [va, vc] = voices.current;
+      if (!synth || !(va || vc)) return void later(done, est);
+      const u = new SpeechSynthesisUtterance(text);
+      const v = who === "a" ? va : vc;
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang;
+      } else u.lang = "en-IN";
+      u.rate = who === "a" ? 1.02 : 0.96;
+      u.pitch = who === "a" ? 1.12 : va === vc ? 0.7 : 0.9;
+      let fin = false;
+      const end = () => {
+        if (fin) return;
+        fin = true;
+        done();
+      };
+      u.onend = end;
+      u.onerror = end;
+      later(end, est * 2.2);
+      synth.speak(u);
+    });
   const stopAll = () => {
+    run.current++;
     timers.current.forEach(clearTimeout);
     timers.current = [];
     clearInterval(clock.current);
+    hiss.current();
+    hiss.current = () => {};
+    try {
+      speechSynthesis.cancel();
+    } catch {}
   };
   const end = (finished: boolean) => {
     stopAll();
     setLive(false);
     type(finished ? "call ended" : "ready");
   };
-  const start = () => {
+  const start = async () => {
     stopAll();
+    const id = run.current;
+    const alive = () => id === run.current;
+    // unlock speech on mobile browsers while we are still inside the tap
+    try {
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+      if (!voices.current[0]) voices.current = pickVoices();
+    } catch {}
     setFeed([]);
     setLive(true);
     setLed([false, false]);
     setSecs(0);
     type("dialing");
-    tone([350, 440], 0.25, 0.03);
-    later(() => {
-      setLed([true, false]);
-      add("ev", "Outbound from +91 80 4718 2290");
-    }, 400);
-    later(() => {
-      type("ringing");
-      add("ev", "Routed · carrier primary · in-south");
-      tone([440, 480], 1, 0.025);
-    }, 1000);
-    later(() => {
-      setLed([true, true]);
-      type("connected");
-      add("ev ok", "Answered · audio streaming to your agent");
-      clock.current = setInterval(() => setSecs((s) => s + 1), 1000);
-      SCRIPT.forEach(([k, t], i) => later(() => add(k, t), 900 + i * 1700));
-      later(() => end(true), 900 + SCRIPT.length * 1700);
-    }, 2600);
+    tone([350, 440], 0.6, 0.03);
+    await wait(700);
+    if (!alive()) return;
+    setLed([true, false]);
+    add("ev", "Outbound from +91 80 4718 2290");
+    type("ringing");
+    await wait(300);
+    if (!alive()) return;
+    add("ev", "Routed · carrier primary · in-south");
+    // Indian ringback: two short bursts, then a pause
+    for (let r = 0; r < 2; r++) {
+      tone([400, 450], 0.4, 0.025);
+      await wait(600);
+      if (!alive()) return;
+      tone([400, 450], 0.4, 0.025);
+      await wait(r ? 900 : 2000);
+      if (!alive()) return;
+    }
+    setLed([true, true]);
+    type("connected");
+    add("ev ok", "Answered · audio streaming to your agent");
+    hiss.current = lineNoise();
+    clock.current = setInterval(() => setSecs((s) => s + 1), 1000);
+    await wait(500);
+    for (const [k, t, spoken] of SCRIPT) {
+      if (!alive()) return;
+      add(k, t);
+      if (k === "a" || k === "c") {
+        await say(spoken || t, k);
+        await wait(k === "a" ? 380 : 520);
+      } else await wait(900);
+    }
+    if (!alive()) return;
+    add("ev ok", "Call completed · 6 events sent to your webhook");
+    await wait(600);
+    if (alive()) end(true);
   };
-  useEffect(() => () => {
-    stopAll();
-    clearInterval(typer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      stopAll();
+      clearInterval(typer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const el = rig.current;
@@ -138,6 +264,9 @@ export function HeroRig() {
 
   return (
     <div className="rig" id="rig" ref={rig}>
+      {["tl", "tr", "bl", "br"].map((c) => (
+        <i className={`bolt ${c}`} aria-hidden="true" key={c} />
+      ))}
       <div className="glass">
         <div className="g-status">
           <span>{status}</span>

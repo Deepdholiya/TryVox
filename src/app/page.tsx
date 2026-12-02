@@ -1,7 +1,7 @@
 import { Estimator, Faq, HeroFx, Icon, Integrations, LogoMark } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CodePanel } from "@/components/interactive";
-import { HeroRig, HowItWorks, Industries, LayerStack } from "@/components/home";
+import { HeroRig, HowItWorks, Industries } from "@/components/home";
 import { PhoneNumbers } from "@/components/numbers";
 import type { CSSProperties } from "react";
 import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
@@ -69,6 +69,10 @@ export default function Home() {
       <div className="th hsky hv" id="hsky">
         <HeroFx variant="globe" three={false} />
         <section className="hero wrap" aria-labelledby="hero-h">
+          <p className="tag hv-tag">
+            <i />
+            Telephony infrastructure for Voice AI
+          </p>
           <h1 className="hd h1 hv-h" id="hero-h">
             {HERO_LINES.map((l, i) => (
               <span className={`ln${i < HERO_LINES.length - 1 ? " dim" : ""}`} style={{ "--i": i } as CSSProperties} key={l}>
@@ -89,12 +93,9 @@ export default function Home() {
         </section>
       </div>
 
-      <PhoneNumbers />
-
       {/* ---------- partners ---------- */}
-      <section className="logos wrap" id="works" aria-label="Works with">
+      <section className="logos wrap" id="works" aria-label="Works with the voice stack you already trust">
         <div className="row">
-          <p className="lbl">Works with the voice stack you already trust</p>
           <div className="marquee">
             <div className="mq">
               {[0, 1].map((r) =>
@@ -109,8 +110,9 @@ export default function Home() {
         </div>
       </section>
 
+      <PhoneNumbers />
+
       <Industries />
-      <LayerStack />
       <HowItWorks />
 
       {/* ---------- infrastructure only ---------- */}
