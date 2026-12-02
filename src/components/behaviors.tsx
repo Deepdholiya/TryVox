@@ -222,7 +222,7 @@ export const FooterMotion = behavior("FooterMotion", (f, c) => {
     giant.style.fontSize = "100px";
     const box = giant.parentElement!.clientWidth;
     const w = giant.scrollWidth;
-    if (w > 0) giant.style.fontSize = (97 * box) / w + "px";
+    if (w > 0) giant.style.fontSize = (93 * box) / w + "px";
   };
   fit();
   c.on(window, "resize", fit);

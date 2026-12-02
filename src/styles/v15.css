@@ -781,7 +781,7 @@ footer .fcta.fcs{margin-top:0}
 
 /* footer wordmark: a grey that sits back into the dark */
 .giant .w{-webkit-text-stroke:1px rgba(255,255,255,.06);background:linear-gradient(90deg,#1C1A22 var(--fill,0%),transparent var(--fill,0%));-webkit-background-clip:text;background-clip:text}
-.giant .w svg{filter:grayscale(1) brightness(.22);opacity:.85}
+.giant .w svg{filter:none;opacity:1}
 
 /* =====================================================================
    v22 · round eight
@@ -828,3 +828,13 @@ main>.pn-track{padding-top:0!important}
 /* the platform section slides up over the pinned phone numbers stage */
 .pn-track.pin{height:400vh;padding-bottom:0!important}
 .pn-track.pin+.ft4{margin-top:-100vh;z-index:3;border-radius:28px 28px 0 0;box-shadow:0 -24px 70px -10px rgba(20,8,50,.35)}
+/* round 8b: a little more air between sections, and the footer wordmark keeps its right edge */
+main>section,main>.pn-track{padding-top:72px!important;padding-bottom:72px!important}
+main>section.how.hw2{padding-top:0!important;padding-bottom:40px!important}
+main>section.logos{padding-top:48px!important}
+main>.pn-track.pin{padding-top:0!important;padding-bottom:0!important}
+main>section.hb2{padding-top:110px!important;padding-bottom:110px!important}
+footer{padding-top:72px!important}
+footer .fdark{margin-top:72px}
+@media (max-width:640px){main>section,main>.pn-track{padding-top:48px!important;padding-bottom:48px!important}main>section.hb2{padding-top:64px!important;padding-bottom:64px!important}}
+.giant .w{padding-right:.03em}
