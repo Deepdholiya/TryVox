@@ -1,5 +1,7 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { Breadcrumb, CodePanel, Faq, HeroFx, Integrations } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { PageHero, Steel, Tick } from "@/components/kit";
+import { Breadcrumb, CodePanel, Faq } from "@/components";
 import { CALL_RESP } from "@/content/code";
 
 export const meta = { title: "Voice API Docs and Quickstart for Developers | TryVox", description: "Build on TryVox: REST API with HTTP Basic auth, VoxML call flows and webhooks for every call event. Place your first call in minutes." };
@@ -8,36 +10,11 @@ export function Body() {
   return (
     <>
       <Breadcrumb items={[["Developers", null]]} path="/developers/" />
-      <section className="th h3t">
-        <HeroFx />
-        <div className="h3 wrap">
-          <div className="h3-grid">
-            <div className="h3-copy">
-              <p className="tag">
-                <i />
-                Developers
-              </p>
-              <h1 className="hd">
-                Build on
+      <PageHero tag="Developers" h1={<>Build on
                 {" "}
-                <em>TryVox.</em>
-              </h1>
-              <p className="sub">
-                A REST API at api.tryvox.io with HTTP Basic auth, VoxML for call flows and webhooks for every call event. Your first call takes minutes.
-              </p>
-              <div className="cta">
-                <a className="kbtn" href="https://docs.tryvox.io/getting-started/quickstart">
-                  Read the quickstart
-                </a>
-                <a className="obtn" href="https://app.tryvox.io/">Get API keys</a>
-              </div>
-              <div className="micro">
-                <span>REST + JSON</span>
-                <span>Signed webhooks</span>
-                <span>VoxML</span>
-              </div>
-            </div>
-            <div className="h3-vis rv">
+                <em>TryVox.</em></>} sub={<>A REST API at api.tryvox.io with HTTP Basic auth, VoxML for call flows and webhooks for every call event. Your first call takes minutes.</>} cta={[["Read the quickstart", "https://docs.tryvox.io/getting-started/quickstart"], ["Get API keys", "https://app.tryvox.io/"]]}>
+        <Steel className="ihp ihx">
+          <div className="ihx-v">
               <div style={{ minWidth: "0" } as React.CSSProperties}>
                 <CodePanel code={{"curl": ["cURL", "# Place an outbound call\ncurl -X POST https://api.tryvox.io/v1/voice/accounts/$TRYVOX_AUTH_ID/calls \\\n  -u $TRYVOX_AUTH_ID:$TRYVOX_AUTH_TOKEN \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"from\": \"+918047182290\",\n    \"to\": \"+919812345678\",\n    \"answer_url\": \"https://example.com/answer\",\n    \"hangup_url\": \"https://example.com/hangup\",\n    \"status_callback_url\": \"https://example.com/status\",\n    \"ring_timeout\": 30,\n    \"time_limit\": 3600\n  }'"], "node": ["Node", "// Place an outbound call\nconst { TRYVOX_AUTH_ID: id, TRYVOX_AUTH_TOKEN: token } = process.env;\n\nconst res = await fetch(`https://api.tryvox.io/v1/voice/accounts/${id}/calls`, {\n  method: \"POST\",\n  headers: {\n    Authorization: \"Basic \" + Buffer.from(`${id}:${token}`).toString(\"base64\"),\n    \"Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify({\n    from: \"+918047182290\",\n    to: \"+919812345678\",\n    answer_url: \"https://example.com/answer\",\n    hangup_url: \"https://example.com/hangup\",\n  }),\n});\nconst { data } = await res.json(); // data.status === \"queued\""], "py": ["Python", "# Place an outbound call\nimport os, requests\n\nauth_id = os.environ[\"TRYVOX_AUTH_ID\"]\ncall = requests.post(\n    f\"https://api.tryvox.io/v1/voice/accounts/{auth_id}/calls\",\n    auth=(auth_id, os.environ[\"TRYVOX_AUTH_TOKEN\"]),\n    json={\n        \"from\": \"+918047182290\",\n        \"to\": \"+919812345678\",\n        \"answer_url\": \"https://example.com/answer\",\n        \"hangup_url\": \"https://example.com/hangup\",\n    },\n).json()[\"data\"]"], "auth": ["Auth", "# Every request uses HTTP Basic auth:\n# username = Auth ID, password = Auth Token (both from the dashboard)\n\ncurl -u $TRYVOX_AUTH_ID:$TRYVOX_AUTH_TOKEN \\\n  https://api.tryvox.io/v1/account/$TRYVOX_AUTH_ID/numbers"]}}>
                   Based on
@@ -47,10 +24,14 @@ export function Body() {
                   in the TryVox docs.
                 </CodePanel>
               </div>
-            </div>
           </div>
-        </div>
-      </section>
+          <ul className="ihx-p">
+            <li><Tick />REST + JSON</li>
+            <li><Tick />Signed webhooks</li>
+            <li><Tick />VoxML</li>
+          </ul>
+        </Steel>
+      </PageHero>
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">
@@ -420,7 +401,7 @@ export function Body() {
           </div>
         </div>
       </section>
-      <Integrations />
+      <IntegrationHub />
       <Faq items={[["How does authentication work?", "HTTP Basic auth. Your Auth ID is the username and your Auth Token is the password."], ["Where do callbacks go?", "To the URLs you set on each call, such as answer_url, ring_url, hangup_url and status_callback_url."], ["Are webhooks signed?", "Yes. Set a webhook secret and TryVox signs callback requests with it."], ["Where is the full reference?", "At docs.tryvox.io."]]} />
     </>
   );

@@ -1,5 +1,7 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { AboutProblems, Breadcrumb, HeroFx, Integrations, Split } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { PageHero } from "@/components/kit";
+import { AboutProblems, Breadcrumb } from "@/components";
 
 export const meta = { title: "About TryVox: Telephony Infrastructure for Voice AI | TryVox", description: "TryVox builds telephony infrastructure for voice AI: numbers, SIP, voice APIs and messaging. Built in India by Tryjolt Solutions." };
 
@@ -8,27 +10,9 @@ export function Body() {
     <>
       <Breadcrumb items={[["About", null]]} path="/about/" />
       <div className="abx">
-        <section className="th ab-h">
-          <HeroFx />
-          <div className="wrap">
-            <p className="tag">
-              <i />
-              Why TryVox
-            </p>
-            <Split as="h1" className="hd split">
-              Voice AI moved fast.
+        <PageHero className="short" tag="Why TryVox" h1={<>Voice AI moved fast.
               {" "}
-              <em>The phone network didn’t.</em>
-            </Split>
-            <p className="sub rv">
-              Teams can build a great voice agent in a week, then spend months on carriers, KYC and SIP. TryVox exists to close that gap for every agent, in India and beyond.
-            </p>
-            <div className="cta rv">
-              <a className="kbtn" href="https://app.tryvox.io/">Start free</a>
-              <a className="obtn" href="/contact/">Contact us</a>
-            </div>
-          </div>
-        </section>
+              <em>The phone network didn’t.</em></>} sub={<>Teams can build a great voice agent in a week, then spend months on carriers, KYC and SIP. TryVox exists to close that gap for every agent, in India and beyond.</>} cta={[["Start free", "https://app.tryvox.io/"], ["Contact us", "/contact/"]]} />
         <AboutProblems as="section" className="abp" style={{ "--n": "4" } as React.CSSProperties}>
           <div className="abp-st">
             <div className="wrap">
@@ -393,7 +377,7 @@ export function Body() {
           </div>
         </section>
       </div>
-      <Integrations />
+      <IntegrationHub />
       <div className="abx">
         <section className="ab-cta">
           <svg className="ab-orb" viewBox="0 0 1000 440" aria-hidden="true">

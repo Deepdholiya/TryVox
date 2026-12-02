@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumb, Faq, Integrations, JsonLd } from "@/components";
-import { Compliance, DevSection, ProductHero, ProductPanels, ProductStory } from "@/components/product";
+import { Breadcrumb, Faq, JsonLd } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { FeatureRows, PageHero } from "@/components/kit";
+import { DevPlate, ProductPlate } from "@/components/product";
 import { PRODUCT_PAGES } from "@/content/products";
 import { pageMeta, serviceLd } from "@/lib/seo";
 
@@ -19,15 +21,16 @@ export default async function ProductPage({ params }: Params) {
   const d = PRODUCT_PAGES[slug];
   if (!d) notFound();
   const path = `/products/${slug}/`;
+  const rows = d.panels.filter((p) => p.tag !== "Results");
   return (
     <main id="top">
       <Breadcrumb items={[["Products", null], [d.name, null]]} path={path} />
-      <ProductHero d={d} />
-      <ProductStory lines={d.story} />
-      <ProductPanels d={d} />
-      <Compliance />
-      {d.code && <DevSection code={d.code} note={d.note} />}
-      <Integrations />
+      <PageHero tag={d.name} h1={d.h1} sub={d.sub}>
+        <ProductPlate d={d} />
+      </PageHero>
+      <FeatureRows rows={rows} />
+      {d.code && <DevPlate code={d.code} note={d.note} />}
+      <IntegrationHub />
       <Faq items={d.faq} />
       <JsonLd data={serviceLd({ name: `TryVox ${d.name}`, description: d.description, path, category: "Telephony infrastructure for AI voice agents" })} />
     </main>

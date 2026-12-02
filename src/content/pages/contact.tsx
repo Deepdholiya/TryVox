@@ -1,5 +1,7 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { Breadcrumb, HeroFx, Integrations } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { PageHero, Steel, Tick } from "@/components/kit";
+import { Breadcrumb } from "@/components";
 
 export const meta = { title: "Contact TryVox Sales and Support | TryVox", description: "Talk to the TryVox team about Indian phone numbers, SIP trunking, AI agents and rate cards. Email team@tryvox.io." };
 
@@ -7,34 +9,11 @@ export function Body() {
   return (
     <>
       <Breadcrumb items={[["Contact", null]]} path="/contact/" />
-      <section className="th h3t">
-        <HeroFx />
-        <div className="h3 wrap">
-          <div className="h3-grid">
-            <div className="h3-copy">
-              <p className="tag">
-                <i />
-                Contact
-              </p>
-              <h1 className="hd">
-                Talk to
+      <PageHero tag="Contact" h1={<>Talk to
                 {" "}
-                <em>the team.</em>
-              </h1>
-              <p className="sub">
-                Tell us what you're building and how many calls you run. We'll help you get your agent on the phone and share rates for your volume.
-              </p>
-              <div className="cta">
-                <a className="kbtn" href="mailto:team@tryvox.io">Email team@tryvox.io</a>
-                <a className="obtn" href="https://app.tryvox.io/">Start free</a>
-              </div>
-              <div className="micro">
-                <span>Built in India</span>
-                <span>Replies by email</span>
-                <span>No sales pressure</span>
-              </div>
-            </div>
-            <div className="h3-vis rv">
+                <em>the team.</em></>} sub={<>Tell us what you're building and how many calls you run. We'll help you get your agent on the phone and share rates for your volume.</>} cta={[["Email team@tryvox.io", "mailto:team@tryvox.io"], ["Start free", "https://app.tryvox.io/"]]}>
+        <Steel className="ihp ihx">
+          <div className="ihx-v">
               <div className="pm">
                 <div className="pm-h">
                   <span className="pm-c">
@@ -57,10 +36,14 @@ export function Body() {
                   </p>
                 </div>
               </div>
-            </div>
           </div>
-        </div>
-      </section>
+          <ul className="ihx-p">
+            <li><Tick />Built in India</li>
+            <li><Tick />Replies by email</li>
+            <li><Tick />No sales pressure</li>
+          </ul>
+        </Steel>
+      </PageHero>
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">
@@ -145,7 +128,7 @@ export function Body() {
           </a>
         </div>
       </section>
-      <Integrations />
+      <IntegrationHub />
     </>
   );
 }

@@ -5,6 +5,7 @@ import type { Solution } from "@/content/solutions";
 import { HorizontalCards, LiveConsole, ScrollFlow } from "./behaviors";
 import { HeroFx, IndustrySelect } from "./interactive";
 import { Bracket, Feed, Icon, SectionHead, Split } from "./ui";
+import { FeatureRows, Head, Steel, SteelCards, type Row } from "./kit";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -165,5 +166,92 @@ export function CallFlow({ d }: { d: Solution }) {
         </div>
       </div>
     </ScrollFlow>
+  );
+}
+
+/* ---------- home-style solution layout ---------- */
+export function SolutionPlate({ d }: { d: Solution }) {
+  return (
+    <Steel className="ihp sp">
+      <div className="ihp-g">
+        <div className="ihp-hd">
+          <span>{d.name} voice agent</span>
+          <small>
+            <i /> Live
+          </small>
+        </div>
+        <Feed lines={d.call} className="mfeed sp-feed" />
+      </div>
+      <div className="ihp-p">
+        {d.flow.map(([k, v], i) => (
+          <div className="ihp-r sp-r" key={k}>
+            <span>
+              {pad(i + 1)} · {k}
+            </span>
+            <b>{v}</b>
+          </div>
+        ))}
+      </div>
+    </Steel>
+  );
+}
+
+export function SolutionChallenge({ d }: { d: Solution }) {
+  return (
+    <section className="wrap sch">
+      <Head tag="The challenge" sub="What gets in the way today, before every call runs on TryVox.">
+        {d.challenge}
+      </Head>
+      <SteelCards items={d.pains} />
+    </section>
+  );
+}
+
+export function SolutionUses({ d }: { d: Solution }) {
+  const rows: Row[] = d.uses.map((u) => ({
+    tag: u.tag,
+    heading: u.heading,
+    body: u.body,
+    visual: (
+      <div className="pm">
+        <div className="pm-h">
+          <span className="pm-c">
+            <span>{d.name}</span>
+            <span className="sep">›</span>
+            <span>{u.tag}</span>
+          </span>
+        </div>
+        <div className="pm-body">
+          <Feed lines={u.lines} />
+        </div>
+      </div>
+    ),
+  }));
+  return <FeatureRows rows={rows} tag="Use cases" heading={<>Where your agent <em>does the work.</em></>} />;
+}
+
+export function SolutionFlow({ d }: { d: Solution }) {
+  return (
+    <section className="wrap sfl">
+      <Head tag="Call flow" sub="One call, from the trigger to the follow-up.">
+        From first call <em>to follow-up.</em>
+      </Head>
+      <Steel className="sfl-s">
+        <ol className="sfl-l">
+          {d.flow.map(([k, v], i) => (
+            <li key={k}>
+              <span className="n">{pad(i + 1)}</span>
+              <b>{k}</b>
+              <strong>{v}</strong>
+              <p>{d.did[i]}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="sfl-ft">
+          <span>Outcome</span>
+          <p>{d.result}</p>
+        </div>
+      </Steel>
+    </section>
   );
 }

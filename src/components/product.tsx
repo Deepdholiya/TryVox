@@ -5,6 +5,7 @@ import type { Product } from "@/content/products";
 import { ComplianceChecks, Panels, StackPin, Story } from "./behaviors";
 import { CodePanel, HeroFx } from "./interactive";
 import { Bracket, Icon, Split } from "./ui";
+import { Steel, pad2 } from "./kit";
 
 /* ---------- isometric layer stack (SVG) ---------- */
 function IsoStack({ n = 5 }: { n?: number }) {
@@ -286,6 +287,70 @@ export function DevSection({ code, note }: { code: Record<string, [string, strin
           <CodePanel code={code}>{note}</CodePanel>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------- home-style product layout ---------- */
+export function ProductPlate({ d }: { d: Product }) {
+  const n = d.layers.length;
+  return (
+    <Steel className="ihp">
+      <div className="ihp-g">
+        <div className="ihp-hd">
+          <span>{d.name}</span>
+          <small>
+            <i /> Live
+          </small>
+        </div>
+        <ol className="ihp-l">
+          {d.layers.map((l, i) => (
+            <li key={l} style={{ "--i": i } as CSSProperties}>
+              <span className="n">{pad2(i + 1)}</span>
+              <b>{l}</b>
+              <small>{d.layerNotes[i]}</small>
+            </li>
+          ))}
+        </ol>
+        <p className="ihp-ft">
+          {pad2(n)} layers · one account
+        </p>
+      </div>
+      <div className="ihp-p">
+        {d.results.map(([l, v, ds]) => (
+          <div className="ihp-r" key={l}>
+            <span>{l}</span>
+            <b>{v}</b>
+            <p>{ds}</p>
+          </div>
+        ))}
+      </div>
+    </Steel>
+  );
+}
+
+export function DevPlate({ code, note }: { code: Record<string, [string, string]>; note: React.ReactNode }) {
+  return (
+    <section className="wrap dvp">
+      <Steel className="dvp-s">
+        <div className="dvp-c">
+          <p className="tag">
+            <i />
+            For developers
+          </p>
+          <h2 className="hd h2">
+            Straight from <em>the docs.</em>
+          </h2>
+          <p className="sub">A REST API at api.tryvox.io with HTTP Basic auth. Every example on this page matches the documentation.</p>
+          <div className="cta">
+            <a className="kbtn" href="/developers/">Developer hub</a>
+            <a className="obtn" href={`${DOCS}/`}>Read the docs ↗</a>
+          </div>
+        </div>
+        <div className="dvp-k">
+          <CodePanel code={code}>{note}</CodePanel>
+        </div>
+      </Steel>
     </section>
   );
 }

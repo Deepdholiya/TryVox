@@ -1,5 +1,7 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { Breadcrumb, Estimator, Icon, Faq, HeroFx, Integrations, Split, VolumeTiles } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { PageHero } from "@/components/kit";
+import { Breadcrumb, Estimator, Icon, Faq, VolumeTiles } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export const meta = { title: "Pricing: Pay-Per-Minute Telephony for AI Voice Agents | TryVox", description: "Telephony for AI voice agents in India: ₹100 setup fee, ₹399 monthly rent and per-minute calls. No lock-in. Volume rate cards on request." };
@@ -8,27 +10,9 @@ export function Body() {
   return (
     <>
       <Breadcrumb items={[["Pricing", null]]} path="/pricing/" />
-      <section className="th gxh">
-        <HeroFx />
-        <div className="wrap gx-in">
-          <p className="tag">
-            <i />
-            Pricing
-          </p>
-          <Split as="h1" className="hd split">
-            Pricing for every stage.
+      <PageHero className="short" tag="Pricing" h1={<>Pricing for every stage.
             {" "}
-            <em>Pay per minute, scale with volume.</em>
-          </Split>
-          <p className="sub rv">
-            See how TryVox pricing works below. Get in touch for a rate card that fits your volume.
-          </p>
-          <div className="cta rv">
-            <a className="kbtn" href="/contact/">Let’s chat</a>
-            <a className="obtn" href="https://app.tryvox.io/">Start free</a>
-          </div>
-        </div>
-      </section>
+            <em>Pay per minute, scale with volume.</em></>} sub={<>See how TryVox pricing works below. Get in touch for a rate card that fits your volume.</>} cta={[["Let’s chat", "/contact/"], ["Start free", "https://app.tryvox.io/"]]} />
       <section className="gx">
         <p className="lg-lbl mono">Works with your voice stack</p>
         <div className="lgrid rv">
@@ -200,7 +184,7 @@ export function Body() {
         </div>
       </section>
       <Estimator />
-      <Integrations />
+      <IntegrationHub />
       <Faq items={[["What does TryVox cost?", "A one-time ₹100 setup fee, ₹399 monthly rent, and calls billed per minute on one account. Volume rate cards are available on request."], ["Is there a contract or lock-in?", "No. There is no lock-in, so you can stop any time."], ["How do I get volume rates?", "Use the estimator, then ask for a rate card from the contact page."], ["Is messaging billed separately?", "Voice and messaging run on one account and one bill."]]} />
     </>
   );

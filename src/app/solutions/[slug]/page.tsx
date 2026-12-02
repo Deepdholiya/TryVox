@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumb, Faq, Integrations, JsonLd } from "@/components";
-import { CallFlow, Challenge, SolutionHero } from "@/components/solution";
+import { Breadcrumb, Faq, JsonLd } from "@/components";
+import { IntegrationHub } from "@/components/hub";
+import { PageHero } from "@/components/kit";
+import { SolutionChallenge, SolutionFlow, SolutionPlate, SolutionUses } from "@/components/solution";
 import { SOLUTION_PAGES } from "@/content/solutions";
 import { pageMeta, serviceLd } from "@/lib/seo";
 
@@ -23,10 +25,13 @@ export default async function SolutionPage({ params }: Params) {
   return (
     <main id="top">
       <Breadcrumb items={[["Solutions", null], [d.name, null]]} path={path} />
-      <SolutionHero d={d} />
-      <Challenge d={d} />
-      <CallFlow d={d} />
-      <Integrations />
+      <PageHero tag={d.name} h1={d.h1} sub={d.sub}>
+        <SolutionPlate d={d} />
+      </PageHero>
+      <SolutionChallenge d={d} />
+      <SolutionUses d={d} />
+      <SolutionFlow d={d} />
+      <IntegrationHub />
       <Faq items={d.faq} />
       <JsonLd data={serviceLd({ name: `AI voice calling for ${d.name.toLowerCase()}`, description: d.description, path, category: "AI voice calling infrastructure" })} />
     </main>

@@ -1,5 +1,6 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { Breadcrumb, Faq, HeroFx, Integrations } from "@/components";
+import { PageHero, Steel, Tick } from "@/components/kit";
+import { Breadcrumb, Faq } from "@/components";
 import { SIP_HEADERS } from "@/content/code";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -9,34 +10,11 @@ export function Body() {
   return (
     <>
       <Breadcrumb items={[["Integrations", null]]} path="/integrations/" />
-      <section className="th h3t">
-        <HeroFx />
-        <div className="h3 wrap">
-          <div className="h3-grid">
-            <div className="h3-copy">
-              <p className="tag">
-                <i />
-                Integrations
-              </p>
-              <h1 className="hd">
-                Connect any agent to
+      <PageHero tag="Integrations" h1={<>Connect any agent to
                 {" "}
-                <em>a real phone line.</em>
-              </h1>
-              <p className="sub">
-                Bind a TryVox number to Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks, or connect any SIP stack. No deployment, no SIP configuration.
-              </p>
-              <div className="cta">
-                <a className="kbtn" href="https://app.tryvox.io/">Start free</a>
-                <a className="obtn" href="https://docs.tryvox.io/ai-agents">Read the docs</a>
-              </div>
-              <div className="micro">
-                <span>No lock-in</span>
-                <span>Pay per minute</span>
-                <span>Live in minutes</span>
-              </div>
-            </div>
-            <div className="h3-vis rv">
+                <em>a real phone line.</em></>} sub={<>Bind a TryVox number to Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks, or connect any SIP stack. No deployment, no SIP configuration.</>} cta={[["Start free", "https://app.tryvox.io/"], ["Read the docs", "https://docs.tryvox.io/ai-agents"]]}>
+        <Steel className="ihp ihx">
+          <div className="ihx-v">
               <div className="pm">
                 <div className="pm-h">
                   <span className="pm-c">
@@ -72,10 +50,14 @@ export function Body() {
                   </div>
                 </div>
               </div>
-            </div>
           </div>
-        </div>
-      </section>
+          <ul className="ihx-p">
+            <li><Tick />No lock-in</li>
+            <li><Tick />Pay per minute</li>
+            <li><Tick />Live in minutes</li>
+          </ul>
+        </Steel>
+      </PageHero>
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">
@@ -232,7 +214,6 @@ export function Body() {
           </div>
         </div>
       </section>
-      <Integrations />
       <Faq items={[["Which agent platforms work with TryVox?", "Vapi, Retell, ElevenLabs, LiveKit and Bolna, plus any standards-based SIP stack."], ["Do I need to configure SIP for agent platforms?", "No. Binding a number to an agent needs no deployment or SIP configuration."], ["Can agents call out through TryVox?", "Outbound calls from agents are still in progress. Inbound calls work today."]]} />
     </>
   );
