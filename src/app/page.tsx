@@ -1,14 +1,13 @@
-import { Estimator, Faq, HeroFx, Icon, Integrations, LogoMark } from "@/components";
+import { Estimator, Faq, HeroFx } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
-import { CodePanel } from "@/components/interactive";
 import { HeroRig } from "@/components/home";
 import { HowItWorks } from "@/components/how";
 import { UseCases } from "@/components/usecases";
 import { PhoneNumbers } from "@/components/numbers";
 import { Features } from "@/components/features";
 import type { CSSProperties } from "react";
-import { CALL_CURL, CALL_NODE, CALL_PY, SIP_HEADERS } from "@/content/code";
-import { APP, DOCS, PRODUCTS, type QA } from "@/content/site";
+import { APP, type QA } from "@/content/site";
+import { IntegrationHub } from "@/components/hub";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -34,15 +33,6 @@ const METRICS: [string, string, string][] = [
 
 const MQ = ["vapi", "retell", "livekit", "bolna", "elevenlabs", "deepgram", "amazon-polly", "whatsapp", "webhooks"];
 
-const STACK: { slug: string; k: string; h: string; p: string; go: string }[] = [
-  { slug: "phone-numbers", k: "Numbers", h: "Phone numbers callers pick up", p: "Search, buy and configure local, national and toll-free numbers. Verified caller IDs for every campaign.", go: "Get a number" },
-  { slug: "sip-trunking", k: "SIP", h: "SIP trunking, set up for you", p: "Create trunks, manage credentials and IP ACLs, and set channel limits. Or bring your own carrier.", go: "Create a trunk" },
-  { slug: "voice-api", k: "Voice API", h: "Voice API & VoxML", p: "Place calls, run conferences and build call flows with Say, Gather, Dial and Stream.", go: "See the API" },
-  { slug: "ai-agents", k: "AI Agents", h: "Connect any AI agent", p: "Bind a number to a Vapi, Retell, ElevenLabs, LiveKit or Bolna agent. No SIP setup needed.", go: "Connect an agent" },
-  { slug: "messaging", k: "Messaging", h: "WhatsApp and SMS", p: "Follow up every AI call with a confirmation, summary or payment link, including WhatsApp calling.", go: "Explore messaging" },
-  { slug: "compliance", k: "Compliance", h: "Consent and DLT, built in", p: "Consent records, DLT registration and verified caller IDs, so India's rules are handled.", go: "See compliance" },
-];
-
 const COMPARE: [string, string, string, string, string][] = [
   ["Infrastructure only, never competes with you", "y", "n", "y", "y"],
   ["Bring any agent platform", "y", "Varies", "y", "SIP only"],
@@ -62,15 +52,6 @@ const FAQ: QA[] = [
   ["How is TryVox priced?", "A one-time ₹100 setup fee, ₹399 monthly rent and calls billed per minute, with no lock-in. Use the estimator above and ask for a rate card for your volume."],
   ["Is TryVox an alternative to Exotel, Plivo or Twilio for voice AI?", "Yes, for teams running AI voice agents in India. TryVox puts Indian numbers, SIP trunking, a Voice API, agent bindings and DLT-ready messaging on one account, and never sells its own agents."],
 ];
-
-const ORBIT: [string, string, string][] = [
-  ["50%", "4%", "vapi"],
-  ["93.7%", "35.8%", "retell"],
-  ["77%", "87.2%", "livekit"],
-  ["23%", "87.2%", "bolna"],
-  ["6.3%", "35.8%", "your-code"],
-];
-const SPOKES = [[50, 4], [93.7, 35.8], [77, 87.2], [23, 87.2], [6.3, 35.8]];
 
 export default function Home() {
   return (
@@ -139,56 +120,19 @@ export default function Home() {
       <UseCases />
       <HowItWorks />
 
-      {/* ---------- infrastructure only ---------- */}
-      <section className="wrap story" aria-labelledby="story-h">
-        <div className="rv">
+      {/* ---------- comparison ---------- */}
+      <section className="wrap cmp2" id="compare" aria-labelledby="cmp-h">
+        <div className="cmp2-hd">
           <p className="tag">
             <i />
-            Infrastructure only
+            How we compare
           </p>
-          <h2 className="hd h2" id="story-h" style={{ marginTop: 20 }}>
-            We don&rsquo;t build agents. We <em>connect</em> them.
+          <h2 className="hd h2" id="cmp-h">
+            Only the phone layer, <em>never your competitor.</em>
           </h2>
-          <p className="quote">
-            Some telephony providers now sell their own AI agents. TryVox is <b>only the phone layer</b>, so <b>agent platforms</b> and <b>builders</b> can run on us{" "}
-            <b>without feeding a competitor</b>. Keep the voice stack you already trust, with <b>no lock-in</b>.
-          </p>
-          <a className="obtn" href="#compare">See how we compare</a>
+          <p className="sub">Some telephony providers now sell their own AI agents. TryVox only connects yours, so you keep the voice stack you trust, with no lock-in.</p>
         </div>
-        <div className="orb rv" role="img" aria-label="Works with Vapi, Retell, LiveKit, Bolna and your own code">
-          <span className="ring" />
-          <span className="ring r2" />
-          <span className="ring r3" />
-          <span className="pulse" />
-          <span className="pulse p2" />
-          <span className="core">
-            <LogoMark />
-          </span>
-          <svg className="spokes" viewBox="0 0 100 100" aria-hidden="true">
-            {SPOKES.map(([x, y]) => (
-              <line x1="50" y1="50" x2={x} y2={y} key={`l${x}`} />
-            ))}
-            {SPOKES.map(([x, y], i) => (
-              <circle r=".9" key={`c${x}`}>
-                <animateMotion dur={`${2.6 + i * 0.3}s`} repeatCount="indefinite" path={`M${x} ${y} L50 50`} />
-              </circle>
-            ))}
-          </svg>
-          <div className="orbit" aria-hidden="true">
-            {ORBIT.map(([l, t, id]) => (
-              <span className="pt" style={{ left: l, top: t }} key={id}>
-                <span className="chip">
-                  <BrandLogo id={id} size={20} />
-                </span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- comparison ---------- */}
-      <section className="wrap" id="compare" aria-label="How TryVox compares">
-        <div className="cmpw rv">
+        <div className="cmpw">
           <table className="cmp">
             <caption className="sr-only">TryVox compared with telephony providers that sell their own AI agents, global CPaaS and local telcos</caption>
             <thead>
@@ -217,64 +161,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Integrations id="integrations" />
-
-      {/* ---------- the stack ---------- */}
-      <section className="wrap sect" id="stack" aria-labelledby="stack-h">
-        <div className="rv">
-          <p className="tag">
-            <i />
-            The stack
-          </p>
-          <h2 className="hd h2" id="stack-h" style={{ marginTop: 20 }}>
-            Everything your agent needs to <em>reach a phone.</em>
-          </h2>
-          <p className="sub">Six building blocks on one account and one bill.</p>
-        </div>
-        <div className="grid3">
-          {STACK.map((s) => (
-            <a className="cell rv" href={`/products/${s.slug}/`} key={s.slug}>
-              <span className="k">
-                <Icon name={PRODUCTS.find((p) => p.slug === s.slug)!.icon} />
-                <span>{s.k}</span>
-              </span>
-              <h3>{s.h}</h3>
-              <p>{s.p}</p>
-              <span className="go">
-                {s.go} <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- developers ---------- */}
-      <section className="wrap sect" id="developers" aria-labelledby="dev-h">
-        <div className="devgrid">
-          <div className="rv">
-            <p className="tag">
-              <i />
-              Developers
-            </p>
-            <h2 className="hd h2" id="dev-h" style={{ marginTop: 20 }}>
-              Your first call is a <em>few lines</em> away.
-            </h2>
-            <p className="sub">A REST API at api.tryvox.io with Auth ID and Auth Token, VoxML for call flows, and webhooks for every call event.</p>
-            <div className="devlinks">
-              {[["Quickstart", "/getting-started/quickstart"], ["Make a call", "/voice/make-call"], ["VoxML reference", "/voxml"], ["SIP trunking", "/sip-trunking"], ["AI agents", "/ai-agents"], ["Webhooks", "/getting-started/webhooks"]].map(([t, h]) => (
-                <a href={DOCS + h} key={h}>
-                  {t} <span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="rv" style={{ minWidth: 0 }}>
-            <CodePanel code={{ curl: ["cURL", CALL_CURL], node: ["Node", CALL_NODE], py: ["Python", CALL_PY], sip: ["Agent SIP headers", SIP_HEADERS] }}>
-              Based on <a href={`${DOCS}/voice/make-call`}>Make a call</a> and <a href={`${DOCS}/ai-agents/connect-number`}>Connect a number</a> in the TryVox docs.
-            </CodePanel>
-          </div>
-        </div>
-      </section>
+      <IntegrationHub />
 
       <Estimator />
       <Faq items={FAQ} />

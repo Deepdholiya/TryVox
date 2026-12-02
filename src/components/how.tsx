@@ -210,6 +210,7 @@ export function HowItWorks() {
       const r = ht.getBoundingClientRect();
       const stick = parseFloat(getComputedStyle(hs).top) || 0;
       hp = clamp((stick - r.top) / Math.max(1, ht.offsetHeight - hs.offsetHeight), 0, 1);
+      how.style.setProperty("--hd", hp.toFixed(3));
       const s = Math.min(N - 1, Math.floor(hp * N));
       railB.forEach((b, k) => {
         const v = clamp(hp * N - k, 0, 1);

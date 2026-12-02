@@ -13,6 +13,7 @@ type Case = {
   next: string;
   call: ["a" | "c", string][];
   out: string;
+  brief: string;
 };
 
 /* the people and companies in these stories are examples */
@@ -31,6 +32,7 @@ const CASES: Case[] = [
       ["a", "Noted. I’ve sent the payment link to your WhatsApp."],
     ],
     out: "Promise to pay recorded",
+    brief: "Calls before an EMI is due and sends a payment link.",
   },
   {
     slug: "healthcare",
@@ -46,6 +48,7 @@ const CASES: Case[] = [
       ["c", "Yes, please."],
     ],
     out: "Appointment moved to Saturday",
+    brief: "Answers the clinic line after hours and rebooks visits.",
   },
   {
     slug: "ecommerce",
@@ -61,6 +64,7 @@ const CASES: Case[] = [
       ["a", "Thanks. Your order ships today."],
     ],
     out: "COD order confirmed",
+    brief: "Calls every cash-on-delivery order to confirm it.",
   },
   {
     slug: "logistics",
@@ -76,6 +80,7 @@ const CASES: Case[] = [
       ["a", "Done. It’s now set for 6 PM today."],
     ],
     out: "Delivery moved to 6 PM",
+    brief: "Confirms delivery slots before the driver arrives.",
   },
   {
     slug: "real-estate",
@@ -91,6 +96,7 @@ const CASES: Case[] = [
       ["a", "Sunday at 11 AM is free. I’ve booked your visit."],
     ],
     out: "Site visit booked for Sunday",
+    brief: "Calls new leads back within a minute and books visits.",
   },
   {
     slug: "travel-hospitality",
@@ -106,6 +112,7 @@ const CASES: Case[] = [
       ["c", "Perfect, thanks."],
     ],
     out: "Late check-out added",
+    brief: "Handles guest calls on a toll-free line at any hour.",
   },
 ];
 
@@ -174,20 +181,13 @@ export function UseCases() {
                 ["Who calls", d.who],
                 ["Agent does", d.does],
                 ["What next", d.next],
+                ["Result", d.out],
               ] as const
             ).map(([k, v]) => (
               <div key={k}>
                 <b>{k}</b>
                 <span>{v}</span>
               </div>
-            ))}
-          </div>
-          <div className="uc-call" aria-label="Sample call">
-            {d.call.map(([w, t], i) => (
-              <p className={`uc-m ${w}`} key={i}>
-                <small>{w === "a" ? "Agent" : "Caller"}</small>
-                {t}
-              </p>
             ))}
           </div>
           <div className="row">
@@ -216,7 +216,14 @@ export function UseCases() {
             >
               <SlabArt i={i} />
               <span className="vert">{x.n}</span>
-              <span className="big">{x.out}</span>
+              <span className="big">
+                <small>What the agent does</small>
+                {x.brief}
+              </span>
+              <span className="sl-out">
+                <i>Result</i>
+                {x.out}
+              </span>
               <span className="lbl">
                 {String(i + 1).padStart(2, "0")} · {x.n}
               </span>

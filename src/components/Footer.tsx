@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { APP, COMPANY, DOCS, EMAIL, PRODUCTS, SOLUTIONS } from "@/content/site";
 import { FooterMotion } from "./behaviors";
+import { FootCta } from "./footcta";
 import { LogoFull, LogoMark } from "./ui";
 
 const COLS: [string, [string, string][]][] = [
@@ -24,42 +25,13 @@ const L = ({ href, children, className }: { href: string; children: React.ReactN
 export function Footer() {
   return (
     <FooterMotion as="footer" className="wrap">
-      <div className="fcta rv">
-        <div>
-          <p className="tag" style={{ color: "#F3F0F9" }}>
-            <i />
-            Start in minutes
-          </p>
-          <h2 className="hd" style={{ marginTop: 18 }}>
-            Your agent is ready. Give it a <em>line.</em>
-          </h2>
-          <p className="sub">Get a number, connect your agent and take your first call today. Live in minutes, no lock-in.</p>
-          <div className="cta">
-            <a className="kbtn" href={APP}>Start free</a>
-            <Link className="obtn" href="/contact/">Talk to us</Link>
-          </div>
-        </div>
-        <div className="fdial" aria-hidden="true">
-          <span className="stt">Ringing your agent</span>
-          <span className="lcd">+91 80 4718 2290</span>
-          <span className="bars">
-            {Array.from({ length: 16 }, (_, i) => (
-              <i key={i} />
-            ))}
-          </span>
-        </div>
-      </div>
+      <FootCta />
       <div className="ft">
         <div className="about">
           <Link className="logo" href="/" aria-label="TryVox home">
             <LogoFull />
           </Link>
           <p>Telephony infrastructure that connects AI voice agents to real phone networks. Built in India.</p>
-          <div className="badges">
-            <span>KYC</span>
-            <span>DLT</span>
-            <span>Consent</span>
-          </div>
           <p className="mail">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>

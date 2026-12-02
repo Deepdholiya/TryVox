@@ -264,6 +264,9 @@ export function Estimator() {
         </div>
       </div>
       <div className="readout rv" aria-live="polite">
+        {["tl", "tr", "bl", "br"].map((k) => (
+          <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+        ))}
         <div>
           <b>{nf(calls * mins)}</b>
           <span>Minutes per month</span>
@@ -352,7 +355,7 @@ export function SiteEffects() {
     all(document, ".rv:not(.in)").forEach((n) => (n.getBoundingClientRect().top < innerHeight ? n.classList.add("in") : io.observe(n)));
     c.cleanup(() => io.disconnect());
     // header goes dark over dark bands and the top half of purple heroes
-    const DK = ".cl,.c6,.how,.ahp,.ft4,.hw";
+    const DK = ".cl,.c6,.how,.ahp,.ft4,.hw,footer";
     let was: boolean | null = null;
     c.frame(() => {
       const hd = document.getElementById("hdr");
