@@ -1061,3 +1061,86 @@ main .r3-copy .sub,main .r3-copy>p,main .ctr .sub{font-size:18px!important;line-
 .ihv.short .hero{padding-bottom:clamp(150px,15vw,210px)}
 main .ihv.short h1.hv-h{max-width:none}
 .gsec .shd .sub,.gsec .gnote{color:var(--ink-2)!important}
+
+/* =====================================================================
+   v26 · phone and tablet layer (checked at 360, 390 and 430px wide)
+   ===================================================================== */
+/* mobile menu: same groups as the desktop menus */
+.sheet .sh-grp+.sh-grp{margin-top:6px}
+.sheet .sh-gh{margin:14px 0 4px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.menu-open.hdr-dk .hdr .kbtn,.menu-open .hdr-dk .hdr .kbtn{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+/* dark sections: brand green bright enough to read on purple */
+.how .hd em,.hw .hd em,.ft4 .hd em{color:#3EDB5A!important}
+
+@media (max-width:1000px){
+  /* sticky header stays readable over any section */
+  .hdr.is-s .hdr-in{background:rgba(255,255,255,.92)}
+  .hdr-dk .hdr.is-s .hdr-in{background:rgba(17,7,36,.88)}
+  .frs-l{gap:72px}
+  .fr-c .hd{font-size:clamp(28px,7vw,40px)}
+}
+
+@media (max-width:640px){
+  /* rhythm: 64px between sections on phones */
+  main>section:not(.how):not(.logos):not(.faq),main>.pn-track:not(.pin){padding-top:64px!important;padding-bottom:64px!important}
+  main>section.faq{padding-top:64px!important;padding-bottom:0!important}
+  main>section.logos{padding-top:32px!important;padding-bottom:0!important}
+  main>section.hb2{padding-top:72px!important;padding-bottom:72px!important}
+  footer{padding-top:64px}
+  footer .fdark{margin-top:64px;padding-top:72px}
+  /* hero */
+  .ihv .hero{padding-bottom:56px}
+  .ihv.short .hero{padding-bottom:130px}
+  .ihv-sub{font-size:17px}
+  .hv-cta{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .hv-cta .hvb{padding:0 12px;min-width:0}
+  .ihp{margin-top:40px;gap:12px}
+  .ihp-g{padding:20px 18px}
+  .ihp-l li{padding:12px 0;gap:4px 12px}
+  .ihp-p{padding:4px 18px}
+  .ihp-r{padding:18px 0}
+  .ihx-p{padding:4px 18px}
+  .ihx-p li{padding:16px 0;font-size:19px}
+  .sp .msg{font-size:15px;max-width:92%}
+  /* feature rows: visual first reads better on a phone */
+  .fr .fr-v{order:-1}
+  .frs .khd{margin-bottom:48px}
+  .fr-b{font-size:17px}
+  .stl{padding:10px}
+  .fr-v .pm{font-size:13px}
+  .dvp-c{padding:24px 20px}
+  .stcs{gap:14px;margin-top:40px}
+  .stc{padding:10px}
+  .stc-in{padding:22px 20px 24px}
+  .stc h3{margin-top:18px}
+  .sfl-s{padding:10px}
+  .sfl-l{gap:10px}
+  .sfl-l li{padding:20px}
+  .sfl-l b{margin-top:14px}
+  .sfl-ft{margin-top:10px;padding:18px 20px}
+  .khd .sub{font-size:17px}
+  .ccard,.dgrp,.tile,.gcard,.ab-c{border-width:10px!important}
+  .ab-cs{gap:14px}
+
+  /* home · use cases: industry picker becomes a 3 x 2 grid of tabs under the story card */
+  .uc2 .acc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));min-height:0!important;gap:2px}
+  .uc2 .slab,.uc2 .slab.on{flex:none!important;height:52px;display:flex;align-items:center;justify-content:center}
+  .uc2 .slab .art,.uc2 .slab .big,.uc2 .slab .sl-out,.uc2 .slab .lbl{display:none!important}
+  .uc2 .slab .vert{position:static;writing-mode:horizontal-tb;translate:none;font-size:10px;letter-spacing:.05em;white-space:normal;text-align:center;line-height:1.25;padding:0 6px;opacity:.7}
+  .uc2 .slab.on .vert{opacity:1}
+  .uc2 .slab.on{box-shadow:inset 0 -3px 0 #3EDB5A}
+  .uc2 .ind-head{gap:20px}
+
+  /* home · compare: first column sticks while the rest scrolls */
+  .cmp2 .cmp th[scope=row]{position:sticky;left:0;z-index:1;background:var(--bg);min-width:150px;font-size:14.5px}
+  .cmp2 .cmp td,.cmp2 .cmp th{padding:14px 14px!important}
+  .cmp2 .cmp thead th{font-size:11px}
+
+  /* pricing estimator and metrics */
+  .mx-row li{padding:0!important}
+  .mx-row strong{font-size:52px}
+}
+@media (max-width:380px){
+  .hv-cta{grid-template-columns:minmax(0,1fr)}
+  main .ihv h1.hv-h{font-size:27px!important}
+}

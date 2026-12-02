@@ -221,32 +221,44 @@ export function Header() {
         </div>
       </header>
       <nav className="sheet" id="sheet" aria-label="Mobile" aria-hidden={!sheet}>
-        {([["p", "Products", PRODUCTS, "products"], ["s", "Solutions", SOLUTIONS, "solutions"]] as const).map(([id, label, items, base]) => (
-          <div className={`sh-g${acc === id ? " open" : ""}`} key={id}>
-            <button type="button" className="sh-row" aria-expanded={acc === id} aria-controls={`sh-${id}`} onClick={() => setAcc(acc === id ? null : id)}>
-              {label}
-              <Chev />
-            </button>
-            <div className="sh-list" id={`sh-${id}`}>
-              <div>
-                {items.map((it) => (
-                  <Link href={`/${base}/${it.slug}/`} key={it.slug} className="sh-item" onClick={() => setSheet(false)}>
-                    <span className="sh-i">
-                      <Icon name={it.icon} bare />
-                    </span>
-                    {it.name}
-                    <RChev />
-                  </Link>
-                ))}
+        {(() => {
+          type It = { href: string; icon: string; name: string };
+          const P: [string | null, It[]][] = PGROUPS.map(([g, , slugs]) => [g, slugs.map((sl) => ({ href: `/products/${sl}/`, icon: bySlug[sl].icon, name: bySlug[sl].name }))]);
+          const S: [string | null, It[]][] = [[null, SOLUTIONS.map((x) => ({ href: `/solutions/${x.slug}/`, icon: x.icon, name: x.name }))]];
+          const R: [string | null, It[]][] = [[null, RESOURCES.map(([n, ic, h]) => ({ href: h, icon: ic, name: n }))]];
+          const acc1 = (id: string, label: string, groups: [string | null, It[]][]) => (
+            <div className={`sh-g${acc === id ? " open" : ""}`} key={id}>
+              <button type="button" className="sh-row" aria-expanded={acc === id} aria-controls={`sh-${id}`} onClick={() => setAcc(acc === id ? null : id)}>
+                {label}
+                <Chev />
+              </button>
+              <div className="sh-list" id={`sh-${id}`}>
+                <div>
+                  {groups.map(([g, items], gi) => (
+                    <div className="sh-grp" key={gi}>
+                      {g && <p className="sh-gh">{g}</p>}
+                      {items.map((it) => (
+                        <Link href={it.href} key={it.href} className="sh-item" onClick={() => setSheet(false)}>
+                          <span className="sh-i">
+                            <Icon name={it.icon} bare />
+                          </span>
+                          {it.name}
+                          <RChev />
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-        {[["Integrations", "/integrations/"], ["Pricing", "/pricing/"], ["Documentation", `${DOCS}/`], ["FAQs", "/#faq"], ["Developer Hub", "/developers/"], ["About us", "/about/"], ["Contact", "/contact/"]].map(([t, h]) => (
-          <Link href={h} key={h} className="sh-row" onClick={() => setSheet(false)}>
-            {t}
-          </Link>
-        ))}
+          );
+          const row = (t: string, h: string) => (
+            <Link href={h} key={h} className="sh-row" onClick={() => setSheet(false)}>
+              {t}
+            </Link>
+          );
+          return [acc1("p", "Products", P), acc1("s", "Solutions", S), row("Integrations", "/integrations/"), row("Pricing", "/pricing/"), acc1("r", "Resources", R), row("Contact", "/contact/")];
+        })()}
         <div className="sh-foot">
           <a className="obtn" href={APP}>Sign in</a>
           <button className="theme-t" type="button" aria-label="Switch light or dark theme" onClick={toggleTheme}>
