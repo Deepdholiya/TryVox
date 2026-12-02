@@ -151,6 +151,53 @@ test call        connected`}
               See WhatsApp <Arrow />
             </span>
           </Link>
+
+          {/* WebRTC: wide card, a call button inside a web page */}
+          <Link className="ft4-c wide c-rtc" href="/products/voice-api/">
+            <div className="ft4-t">
+              <h3>WebRTC</h3>
+              <p>Put your agent behind a call button on your website or app. Customers talk from the browser, with no phone number needed.</p>
+              <span className="ft4-go">
+                Explore the Voice API <Arrow />
+              </span>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <div className="rtc">
+                <div className="rtc-bar">
+                  <span className="dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="url">acme.example/support</span>
+                </div>
+                <div className="rtc-body">
+                  <div className="rtc-pg">
+                    <b />
+                    <i />
+                    <i />
+                    <i className="s" />
+                  </div>
+                  <div className="rtc-w">
+                    <div className="rtc-h">
+                      <span className="live">In call · browser</span>
+                      <span className="tm">00:42</span>
+                    </div>
+                    <div className="rtc-wave">
+                      {Array.from({ length: 28 }, (_, i) => (
+                        <i style={{ animationDelay: `${(i % 7) * -0.13}s` }} key={i} />
+                      ))}
+                    </div>
+                    <p>Riya, Acme support agent</p>
+                    <div className="rtc-btn">
+                      <span>Mute</span>
+                      <span className="end">End call</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

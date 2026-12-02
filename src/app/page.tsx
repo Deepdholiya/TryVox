@@ -1,7 +1,9 @@
 import { Estimator, Faq, HeroFx, Icon, Integrations, LogoMark } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CodePanel } from "@/components/interactive";
-import { HeroRig, HowItWorks, Industries } from "@/components/home";
+import { HeroRig } from "@/components/home";
+import { HowItWorks } from "@/components/how";
+import { UseCases } from "@/components/usecases";
 import { PhoneNumbers } from "@/components/numbers";
 import { Features } from "@/components/features";
 import type { CSSProperties } from "react";
@@ -21,6 +23,13 @@ const HERO_LINES = [
   "Connect any voice agent in a click.",
   "Get KYC, consent and DLT built in.",
   "Give your agent a phone line.",
+];
+
+const METRICS: [string, string, string][] = [
+  ["<200ms", "Response time", "Audio reaches your agent fast enough for natural turn-taking."],
+  ["99.9%", "Platform uptime", "Calls keep connecting on sale days and campaign peaks."],
+  ["24/7", "Always available", "Lines answer at 1 AM as well as at 1 PM."],
+  ["5", "Agent platforms", "Vapi, Retell, ElevenLabs, LiveKit and Bolna, bound in one click."],
 ];
 
 const MQ = ["vapi", "retell", "livekit", "bolna", "elevenlabs", "deepgram", "amazon-polly", "whatsapp", "webhooks"];
@@ -114,7 +123,20 @@ export default function Home() {
       <PhoneNumbers />
       <Features />
 
-      <Industries />
+      {/* ---------- key metrics ---------- */}
+      <section className="mx wrap" aria-label="TryVox in numbers">
+        <ul className="mx-row">
+          {METRICS.map(([v, l, d]) => (
+            <li key={l}>
+              <strong>{v}</strong>
+              <b>{l}</b>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <UseCases />
       <HowItWorks />
 
       {/* ---------- infrastructure only ---------- */}
@@ -131,22 +153,6 @@ export default function Home() {
             Some telephony providers now sell their own AI agents. TryVox is <b>only the phone layer</b>, so <b>agent platforms</b> and <b>builders</b> can run on us{" "}
             <b>without feeding a competitor</b>. Keep the voice stack you already trust, with <b>no lock-in</b>.
           </p>
-          <div className="stats">
-            <div>
-              <strong>&lt;200ms</strong>
-              <span>Response time</span>
-            </div>
-            <hr />
-            <div>
-              <strong>99.9%</strong>
-              <span>Platform uptime</span>
-            </div>
-            <hr />
-            <div>
-              <strong>24/7</strong>
-              <span>Always available</span>
-            </div>
-          </div>
           <a className="obtn" href="#compare">See how we compare</a>
         </div>
         <div className="orb rv" role="img" aria-label="Works with Vapi, Retell, LiveKit, Bolna and your own code">
