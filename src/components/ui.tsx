@@ -131,7 +131,7 @@ export function Breadcrumb({ items, path }: { items: [string, string | null][]; 
 /* ---------- FAQ + FAQPage schema ---------- */
 export function Faq({ items, heading }: { items: QA[]; heading?: ReactNode }) {
   return (
-    <section className="wrap sect tight" aria-labelledby="faq-h">
+    <section className="wrap sect tight" id="faq" aria-labelledby="faq-h">
       <div className="faq">
         <div className="rv">
           <p className="tag">
