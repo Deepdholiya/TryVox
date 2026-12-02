@@ -827,7 +827,7 @@ main>.pn-track{padding-top:0!important}
 @media (max-width:1000px){.pn-track>.pn{padding-top:36px!important}}
 /* the platform section slides up over the pinned phone numbers stage */
 .pn-track.pin{height:400vh;padding-bottom:0!important}
-.pn-track.pin+.ft4{margin-top:-100vh;z-index:3;border-radius:28px 28px 0 0;box-shadow:0 -24px 70px -10px rgba(20,8,50,.35)}
+.pn-track.pin+.ft4{margin-top:-100vh;z-index:3;border-radius:0;box-shadow:0 -24px 70px -10px rgba(20,8,50,.35)}
 /* round 8b: a little more air between sections, and the footer wordmark keeps its right edge */
 main>section,main>.pn-track{padding-top:72px!important;padding-bottom:72px!important}
 main>section.how.hw2{padding-top:0!important;padding-bottom:40px!important}
