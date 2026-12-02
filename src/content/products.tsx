@@ -451,6 +451,370 @@ export const PRODUCT_PAGES: Record<string, Product> = {
     note: <>Based on{" "}<a href="https://docs.tryvox.io/voice/make-call">Make a call</a>{" "}in the TryVox docs.</>,
     faq: [["How do I authenticate with the TryVox Voice API?", "HTTP Basic auth. Your Auth ID is the username and your Auth Token is the password. Both are in the dashboard."], ["What does answer_url need to return?", "VoxML. TryVox calls answer_url when the call is answered and runs the VoxML verbs you return."], ["Can I place outbound calls in bulk?", "Yes. The same calls endpoint accepts a list of calls."], ["Can I record calls?", "Yes. Record calls and fetch recordings through the API."], ["Is answering machine detection available?", "Not yet. The parameter is accepted but has no effect today, so don't rely on it."]],
   },
+  "webrtc": {
+    name: "WebRTC",
+    title: "WebRTC Calling for AI Voice Agents | TryVox",
+    description: "Let customers call your AI agent from a browser or app. WebRTC calls use the same routing, agents and call events as your Indian phone numbers.",
+    h1: <>Calls from any browser,{" "}<em>no phone needed.</em></>,
+    sub: "Let customers call your agent or your team from a web page or an app. Browser calls use the same routing, agents and call events as your phone numbers.",
+    layers: ["Browser or app", "WebRTC", "Routing", "Call events", "Your AI agent"],
+    layerNotes: ["A web page or your app", "Audio over WebRTC", "Agent, SIP trunk or call flow", "Every stage, in your system", "Your agent answers"],
+    story: ["Not every customer wants to dial a number.", "WebRTC lets them call your agent from a web page or an app.", "The call uses the same routing and events as your phone lines."],
+    results: [["Channels", "Web + app", "Calls from browsers and apps."], ["Routing", "One layer", "Same agents as your numbers."], ["Billing", "One bill", "Voice on one account."]],
+    panels: [
+      {
+        tag: "Browser calling",
+        heading: <>Calls from the browser{" "}<em>or your app.</em></>,
+        body: "Let people call your agent or your team from a web page or an app, with no phone or softphone needed.",
+        points: ["Calls from web pages and apps", "No softphone to install", "Same agents as your phone numbers"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>WebRTC</span>
+                <span className="sep">›</span>
+                <span>Call</span>
+              </span>
+              <span className="pm-b"><span className="pill">Live</span></span>
+            </div>
+            <div className="pm-body">
+              <div className="mfeed">
+                <div className="msg ev">Microphone allowed</div>
+                <div className="msg ev ok">Connected to your agent</div>
+                <div className="msg ev">00:42 · streaming</div>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "One routing layer",
+        heading: <>Same routing as{" "}<em>your phone lines.</em></>,
+        body: "Browser calls reach the same agents, SIP trunks and call flows as your phone numbers, so there is one place to manage them.",
+        points: ["Route to an AI agent or SIP trunk", "Call events for every call", "One bill with your numbers"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>WebRTC</span>
+                <span className="sep">›</span>
+                <span>Routing</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="mrow">
+                <span>Browser call</span>
+                <span><b>Your agent</b></span>
+              </div>
+              <div className="mrow">
+                <span>Phone call</span>
+                <span><b>Your agent</b></span>
+              </div>
+              <div className="mrow">
+                <span>Events</span>
+                <span><b>Every stage</b></span>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Results",
+        heading: <>Voice on web,{" "}<em>app and phone.</em></>,
+        body: "Reach customers wherever they are, with one account for browser, app and phone calls.",
+        points: ["Channels: web, app and phone", "Routing: one layer", "Billing: One bill"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>WebRTC</span>
+                <span className="sep">›</span>
+                <span>Overview</span>
+              </span>
+              <span className="pm-b"><span className="pill">Live</span></span>
+            </div>
+            <div className="pm-body">
+              <div className="mrow">
+                <span>Channels</span>
+                <span><b>Web, app, phone</b></span>
+              </div>
+              <div className="mrow">
+                <span>Routing</span>
+                <span><b>One layer</b></span>
+              </div>
+              <div className="mrow">
+                <span>Billing</span>
+                <span><b>One bill</b></span>
+              </div>
+            </div>
+          </div>
+        ),
+      }
+    ],
+    code: null,
+    note: null,
+    faq: [["What is WebRTC calling?", "A way to make voice calls from a web browser or an app, without a phone or a softphone."], ["Can browser calls reach my AI agent?", "Yes. Browser calls use the same routing as your phone numbers."], ["Do I need a separate account?", "No. WebRTC runs on the same account and bill as your numbers."]],
+  },
+  "sms-rcs": {
+    name: "SMS & RCS",
+    title: "DLT SMS and RCS Messaging in India | TryVox",
+    description: "Send DLT-compliant SMS and rich RCS messages from the same account as your Indian phone numbers. OTPs, reminders and follow-ups after every call.",
+    h1: <>SMS and RCS that{" "}<em>actually arrive.</em></>,
+    sub: "Send DLT-ready SMS and rich RCS messages from the same account as your numbers. Confirm, remind and share links the moment a call ends.",
+    layers: ["Phone numbers", "DLT SMS", "RCS", "Templates", "Your follow-ups"],
+    layerNotes: ["The numbers your customers know", "DLT-ready SMS for India", "Rich messages with buttons", "Approved templates, ready to send", "Follow up the moment a call ends"],
+    story: ["The best follow-up lands while the call is still fresh.", "Send DLT-ready SMS and rich RCS messages from the same account as your numbers.", "Keep voice and messaging on one bill."],
+    results: [["Channels", "SMS + RCS", "Next to your phone numbers."], ["Compliance", "DLT-ready", "Entity and template workflows for India."], ["Billing", "One bill", "Voice and messaging, pay as you go."]],
+    panels: [
+      {
+        tag: "DLT SMS",
+        heading: <>SMS that follows{" "}<em>India's DLT rules.</em></>,
+        body: "Send OTPs, reminders and alerts with your DLT entity and templates linked, so messages are delivered rather than blocked.",
+        points: ["DLT entity and templates", "OTPs, alerts and reminders", "Same account as your numbers"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>SMS</span>
+                <span className="sep">›</span>
+                <span>DLT</span>
+              </span>
+              <span className="pm-b"><span className="pill">Ready</span></span>
+            </div>
+            <div className="pm-body">
+              <ul className="did">
+                <li><span>DLT entity linked</span></li>
+                <li>
+                  <span>
+                    Template
+                    {" "}
+                    <code>otp_login</code>
+                    {" "}
+                    approved
+                  </span>
+                </li>
+                <li><span>Header registered</span></li>
+                <li><span>Ready to send</span></li>
+              </ul>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "RCS",
+        heading: <>Rich messages{" "}<em>with buttons.</em></>,
+        body: "Send RCS messages with images, suggested replies and buttons to phones that support them, with SMS as the fallback.",
+        points: ["Images, cards and suggested replies", "Falls back to SMS when RCS is not available", "Same account as your numbers"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>RCS</span>
+                <span className="sep">›</span>
+                <span>Message</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="mfeed">
+                <div className="msg a">Your order ships today. Track it or change the delivery slot.</div>
+                <div className="msg c">Change slot</div>
+                <div className="msg a">Done. It now arrives Saturday, 10 AM to 1 PM.</div>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Templates",
+        heading: <>Approved templates,{" "}<em>ready to send.</em></>,
+        body: "Manage the templates your campaigns use and see which are approved before you send.",
+        points: ["Template management", "Approval status at a glance", "Reuse across campaigns"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>Messaging</span>
+                <span className="sep">›</span>
+                <span>Templates</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="tbl" style={{ "--cols": "1.6fr 1fr .9fr" } as React.CSSProperties}>
+                <div className="tr th">
+                  <span>Template</span>
+                  <span>Channel</span>
+                  <span>Status</span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">payment_reminder</b></span>
+                  <span>WhatsApp</span>
+                  <span><span className="pill">Approved</span></span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">otp_login</b></span>
+                  <span>SMS · DLT</span>
+                  <span><span className="pill">Approved</span></span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">delivery_slot</b></span>
+                  <span>WhatsApp</span>
+                  <span><span className="pill w">Pending</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Results",
+        heading: <>SMS and RCS,{" "}<em>one account.</em></>,
+        body: "Send from the same account as your phone numbers and voice agents, and keep one bill.",
+        points: ["Channels: SMS + RCS", "Compliance: DLT-ready", "Billing: One bill"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>Messaging</span>
+                <span className="sep">›</span>
+                <span>Overview</span>
+              </span>
+              <span className="pm-b"><span className="pill">Live</span></span>
+            </div>
+            <div className="pm-body">
+              <div className="mrow">
+                <span>Channels</span>
+                <span><b>SMS + RCS</b></span>
+              </div>
+              <div className="mrow">
+                <span>Compliance</span>
+                <span><b>DLT-ready</b></span>
+              </div>
+              <div className="mrow">
+                <span>Billing</span>
+                <span><b>One bill</b></span>
+              </div>
+            </div>
+          </div>
+        ),
+      }
+    ],
+    code: null,
+    note: null,
+    faq: [["Is TryVox SMS DLT-compliant?", "Yes. DLT registration is part of compliance in TryVox."], ["What is RCS?", "Rich Communication Services: messages with images, buttons and suggested replies on phones that support it."], ["What happens if a phone does not support RCS?", "The message can fall back to SMS."], ["Do I need a separate account for messaging?", "No. Voice and messaging share one account and one bill."]],
+  },
+  "whatsapp": {
+    name: "WhatsApp",
+    title: "WhatsApp Business API and Calling for Voice AI | TryVox",
+    description: "Send WhatsApp messages and take WhatsApp calls from the same account as your Indian phone numbers. Follow up the moment an AI call ends.",
+    h1: <>WhatsApp messages{" "}<em>and calls.</em></>,
+    sub: "Send WhatsApp messages and take WhatsApp calls from the same account as your numbers. Confirm, remind and share links the moment a call ends.",
+    layers: ["Phone numbers", "WhatsApp Business", "Templates", "Events", "Your follow-ups"],
+    layerNotes: ["The numbers your customers know", "Messages and WhatsApp calling", "Approved templates, ready to send", "Delivered and read events", "Follow up the moment a call ends"],
+    story: ["Your customers already live on WhatsApp.", "Send messages and take WhatsApp calls from the same account as your numbers.", "Track delivered and read events, and keep everything on one bill."],
+    results: [["Channels", "Messages + calls", "WhatsApp next to your phone numbers."], ["Events", "Delivered, read", "Know when a message lands."], ["Billing", "One bill", "Voice and messaging, pay as you go."]],
+    panels: [
+      {
+        tag: "WhatsApp",
+        heading: <>WhatsApp messages{" "}<em>and calls.</em></>,
+        body: "Send and receive WhatsApp messages and take WhatsApp calls alongside your phone numbers, all from one account.",
+        points: ["WhatsApp messaging", "WhatsApp calling", "Delivery and read events"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>WhatsApp</span>
+                <span className="sep">›</span>
+                <span>Conversation</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="mfeed">
+                <div className="msg a">Your appointment is confirmed for Thursday at 4 PM.</div>
+                <div className="msg c">Can I bring a family member?</div>
+                <div className="msg a">Of course. See you Thursday.</div>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Templates",
+        heading: <>Approved templates,{" "}<em>ready to send.</em></>,
+        body: "Manage the templates your campaigns use and see which are approved before you send.",
+        points: ["Template management", "Approval status at a glance", "Reuse across campaigns"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>Messaging</span>
+                <span className="sep">›</span>
+                <span>Templates</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="tbl" style={{ "--cols": "1.6fr 1fr .9fr" } as React.CSSProperties}>
+                <div className="tr th">
+                  <span>Template</span>
+                  <span>Channel</span>
+                  <span>Status</span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">payment_reminder</b></span>
+                  <span>WhatsApp</span>
+                  <span><span className="pill">Approved</span></span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">otp_login</b></span>
+                  <span>SMS · DLT</span>
+                  <span><span className="pill">Approved</span></span>
+                </div>
+                <div className="tr">
+                  <span><b className="mono">delivery_slot</b></span>
+                  <span>WhatsApp</span>
+                  <span><span className="pill w">Pending</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Results",
+        heading: <>WhatsApp next to{" "}<em>your numbers.</em></>,
+        body: "Messages and WhatsApp calling on the same account as your voice numbers, on one bill.",
+        points: ["Messages and calling", "Delivery and read events", "Billing: One bill"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>WhatsApp</span>
+                <span className="sep">›</span>
+                <span>Overview</span>
+              </span>
+              <span className="pm-b"><span className="pill">Live</span></span>
+            </div>
+            <div className="pm-body">
+              <div className="mrow">
+                <span>Channels</span>
+                <span><b>Messages + calls</b></span>
+              </div>
+              <div className="mrow">
+                <span>Events</span>
+                <span><b>Delivered, read</b></span>
+              </div>
+              <div className="mrow">
+                <span>Billing</span>
+                <span><b>One bill</b></span>
+              </div>
+            </div>
+          </div>
+        ),
+      }
+    ],
+    code: null,
+    note: null,
+    faq: [["Can I send a WhatsApp message after an AI call?", "Yes. WhatsApp runs on the same account as your numbers, so you can follow up when a call ends."], ["Does TryVox support WhatsApp calling?", "Yes. Take WhatsApp calls alongside your phone numbers."], ["Do I need a separate account for WhatsApp?", "No. Voice and messaging share one account and one bill."]],
+  },
   "ai-agents": {
     name: "AI Agents",
     title: "Connect Vapi, Retell, ElevenLabs, LiveKit and Bolna to Indian Numbers | TryVox",

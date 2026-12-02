@@ -898,3 +898,10 @@ main .faq details summary{font-size:18px!important;line-height:1.4}
 .m2-t b{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:#fff}
 .m2-t span{display:block;margin-top:4px;font-size:14px;line-height:1.45;color:rgba(243,240,249,.55)}
 .nav .nl{border-radius:0!important}
+/* products menu: two groups; all menus on dark brushed steel with bolts */
+.mega.m2-p{width:min(760px,calc(100vw - 48px));grid-template-columns:repeat(2,minmax(0,1fr))}
+.mega.m2{background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,rgba(0,0,0,.05) 1px 2px,transparent 2px 4px),linear-gradient(180deg,#2B2D34 0%,#1B1C21 45%,#24262C 70%,#141519 100%);
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.5),0 40px 80px -30px rgba(10,5,30,.65)}
+.mega.m2 .bolt{position:absolute;width:10px;height:10px;opacity:.7}
+.mega.m2 .bolt.tl{top:8px;left:8px}.mega.m2 .bolt.tr{top:8px;right:8px}.mega.m2 .bolt.bl{bottom:8px;left:8px}.mega.m2 .bolt.br{bottom:8px;right:8px}
+.mega a.m2-a:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}

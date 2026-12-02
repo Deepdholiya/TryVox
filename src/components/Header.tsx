@@ -18,12 +18,11 @@ const RChev = () => (
 
 /* products grouped the way buyers look for them */
 const PGROUPS: [string, string, string[]][] = [
-  ["Voice", "wave", ["phone-numbers", "sip-trunking", "voice-api", "ai-agents"]],
-  ["Messaging", "chat", ["messaging"]],
-  ["More", "flow", ["compliance"]],
+  ["Voice", "wave", ["phone-numbers", "sip-trunking", "voice-api", "webrtc"]],
+  ["Messaging", "chat", ["sms-rcs", "whatsapp"]],
 ];
 const bySlug = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
-const NAMES: Record<string, string> = { messaging: "WhatsApp & SMS" };
+const NAMES: Record<string, string> = {};
 
 const RESOURCES: [string, string, string, string][] = [
   ["Documentation", "doc", `${DOCS}/`, "Guides, API reference and quickstarts."],
@@ -150,6 +149,9 @@ export function Header() {
             <ul className="nav">
               <Mega id="p" label="Products" open={open} setOpen={setOpen}>
                 <div className="mega m2 m2-p" id="mega-p">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
                   {PGROUPS.map(([g, gi, slugs]) => (
                     <div className="m2-col" key={g}>
                       <p className="m2-g">
@@ -168,6 +170,9 @@ export function Header() {
               </Mega>
               <Mega id="s" label="Solutions" open={open} setOpen={setOpen}>
                 <div className="mega m2 m2-s" id="mega-s">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
                   <p className="m2-g wide">
                     <span className="m2-gi">
                       <Icon name="users" bare />
@@ -187,6 +192,9 @@ export function Header() {
               </li>
               <Mega id="r" label="Resources" open={open} setOpen={setOpen}>
                 <div className="mega m2 m2-r" id="mega-r">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
                   {RESOURCES.map(([n, ic, h, d]) => (
                     <MItem key={n} href={h} icon={ic} name={n} desc={d} close={() => setOpen(null)} />
                   ))}

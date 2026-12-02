@@ -95,7 +95,7 @@ export function Features() {
           </Link>
 
           {/* SMS & RCS: short card */}
-          <Link className="ft4-c c-sms" href="/products/messaging/">
+          <Link className="ft4-c c-sms" href="/products/sms-rcs/">
             <div className="ft4-v" aria-hidden="true">
               <div className="mk sms">
                 <div className="mk-r">
@@ -123,7 +123,7 @@ export function Features() {
           </Link>
 
           {/* WhatsApp: tall card with a chat */}
-          <Link className="ft4-c tall c-wa" href="/products/messaging/">
+          <Link className="ft4-c tall c-wa" href="/products/whatsapp/">
             <div className="ft4-v" aria-hidden="true">
               <div className="wa">
                 <div className="wa-h">
@@ -152,7 +152,7 @@ export function Features() {
           </Link>
 
           {/* WebRTC: wide card, a call button inside a web page */}
-          <Link className="ft4-c wide c-rtc" href="/products/voice-api/">
+          <Link className="ft4-c wide c-rtc" href="/products/webrtc/">
             <div className="ft4-t">
               <h3>WebRTC</h3>
               <p>Put your agent behind a call button on your website or app. Customers talk from the browser, with no phone number needed.</p>

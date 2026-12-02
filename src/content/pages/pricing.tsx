@@ -1,5 +1,5 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { Breadcrumb, Estimator, Faq, HeroFx, Integrations, Split, VolumeTiles } from "@/components";
+import { Breadcrumb, Estimator, Icon, Faq, HeroFx, Integrations, Split, VolumeTiles } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export const meta = { title: "Pricing: Pay-Per-Minute Telephony for AI Voice Agents | TryVox", description: "Telephony for AI voice agents in India: ₹100 setup fee, ₹399 monthly rent and per-minute calls. No lock-in. Volume rate cards on request." };
@@ -171,31 +171,17 @@ export function Body() {
                 </svg>
                 Voice API
               </a>
-              <a className="gp" href="/products/ai-agents/">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="4" y="7" width="16" height="12.5" rx="3.5" fill="currentColor" fillOpacity=".14" />
-                  <path d="M12 3.5V7M2 12v3M22 12v3" />
-                  <circle cx="9" cy="12.5" r="1.3" fill="currentColor" stroke="none" />
-                  <circle cx="15" cy="12.5" r="1.3" fill="currentColor" stroke="none" />
-                  <path d="M9.5 16h5" />
-                </svg>
-                AI Agents
+              <a className="gp" href="/products/webrtc/">
+                <Icon name="globe" bare />
+                WebRTC
               </a>
-              <a className="gp" href="/products/messaging/">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 19.5l1.4-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z" fill="currentColor" fillOpacity=".14" />
-                  <circle cx="8.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
-                  <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
-                  <circle cx="15.5" cy="12" r="1.1" fill="currentColor" stroke="none" />
-                </svg>
-                Messaging
+              <a className="gp" href="/products/sms-rcs/">
+                <Icon name="mail" bare />
+                SMS &amp; RCS
               </a>
-              <a className="gp" href="/products/compliance/">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 2.8l7.5 3v5.4c0 4.9-3.2 8.6-7.5 10-4.3-1.4-7.5-5.1-7.5-10V5.8z" fill="currentColor" fillOpacity=".14" />
-                  <path d="M8.6 12l2.4 2.4 4.4-4.6" />
-                </svg>
-                Compliance
+              <a className="gp" href="/products/whatsapp/">
+                <Icon name="chat" bare />
+                WhatsApp
               </a>
             </div>
           </div>

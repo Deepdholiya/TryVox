@@ -6,8 +6,8 @@ import { LogoFull, LogoMark } from "./ui";
 const COLS: [string, [string, string][]][] = [
   ["Products", PRODUCTS.map((p) => [p.name, `/products/${p.slug}/`])],
   ["Solutions", SOLUTIONS.map((s) => [s.name, `/solutions/${s.slug}/`])],
-  ["Developers", [["Developer hub", "/developers/"], ["Integrations", "/integrations/"], ["Docs ↗", `${DOCS}/`], ["Quickstart ↗", `${DOCS}/getting-started/quickstart`]]],
-  ["Company", [["About", "/about/"], ["Contact", "/contact/"], ["Pricing", "/pricing/"], ["Sign in", APP]]],
+  ["Resources", [["Documentation ↗", `${DOCS}/`], ["FAQs", "/#faq"], ["Developer Hub", "/developers/"], ["About us", "/about/"]]],
+  ["Company", [["Integrations", "/integrations/"], ["Pricing", "/pricing/"], ["Contact", "/contact/"], ["Sign in", APP]]],
 ];
 
 /* three sine waves, each two periods wide of the panel so a half-width shift loops seamlessly */
