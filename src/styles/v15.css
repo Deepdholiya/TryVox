@@ -1198,7 +1198,6 @@ main .ihv.short h1.hv-h{max-width:none}
 /* =====================================================================
    v28 · home mobile round 3
    ===================================================================== */
-.hb2-mo{display:none}
 @media (max-width:640px){
   /* every section: body text under a heading is 14px on phones */
   main .sub,main .ft4-t p,.hw2 .htitle p,main .khd .sub,main .ihv-sub,main .fr-b,main .hb2-copy .sub,main .cmp2-hd .sub,main .ind-head .sub{font-size:14px!important;line-height:1.6!important}
@@ -1220,8 +1219,6 @@ main .ihv.short h1.hv-h{max-width:none}
 
   /* integrations: no counts, just the agent platforms */
   .hb2-cats{display:none!important}
-  .hb2-row:not(:first-child):not(.hb2-mo){display:none}
-  .hb2-mo{display:block}
 }
 .ft4-go.m{display:none}
 @media (max-width:640px){.ft4-go.m{display:inline-flex}}
@@ -1230,3 +1227,67 @@ main .ihv.short h1.hv-h{max-width:none}
   .ft4-c .ft4-v.two>*{width:100%!important;max-width:none!important;margin:0!important}
   .ft4-c .ft4-v.two .cfg{display:none}
 }
+
+/* =====================================================================
+   v29 · integrations (agent platforms only) + compare as a steel plate
+   ===================================================================== */
+.hb2-cats{display:none!important}
+.hb2-wall{gap:16px}
+.hb2-t{min-width:184px;height:92px}
+@media (max-width:1000px){.hb2-t{min-width:140px;height:72px}}
+@media (max-width:640px){.hb2-t{min-width:120px;height:62px}.hb2-wall{gap:12px}}
+
+.cmp3{padding:16px}
+.cmp3-in{background:#F7F7F9;border-radius:4px;box-shadow:inset 0 1px 2px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.7);padding:8px 20px;color:#17131F}
+.cmp3 .c3r{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(4,minmax(0,1fr));align-items:stretch}
+.cmp3 .c3l{display:flex;align-items:center;padding:20px 16px 20px 4px;font-size:16px;line-height:1.4;border-top:1px solid rgba(23,19,31,.09)}
+.cmp3 .c3v{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 10px;text-align:center;border-top:1px solid rgba(23,19,31,.09);font-size:14px;color:rgba(23,19,31,.6)}
+.cmp3 .c3r.c3h .c3l,.cmp3 .c3r.c3h .c3v{border-top:0}
+.cmp3 .c3r.c3h .c3v{justify-content:flex-end;padding-top:26px}
+.cmp3 .c3r.c3h b{font-family:var(--f-mono);font-weight:500;font-size:11.5px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;color:#17131F}
+.cmp3 .c3r.c3h small{font-size:12.5px!important;color:rgba(23,19,31,.5)}
+/* the TryVox column: one dark glass strip through every row */
+.cmp3 .c3v.us{background:var(--glass);color:var(--glass-ink);border-top-color:rgba(255,255,255,.07);box-shadow:-1px 0 0 rgba(0,0,0,.4),1px 0 0 rgba(0,0,0,.4)}
+.cmp3 .c3r.c3h .c3v.us{border-radius:4px 4px 0 0;box-shadow:-1px 0 0 rgba(0,0,0,.4),1px 0 0 rgba(0,0,0,.4),0 -1px 0 rgba(0,0,0,.4)}
+.cmp3 .c3r.c3f .c3v.us{border-radius:0 0 4px 4px;box-shadow:-1px 0 0 rgba(0,0,0,.4),1px 0 0 rgba(0,0,0,.4),0 1px 0 rgba(0,0,0,.4),0 24px 40px -24px rgba(0,185,0,.45)}
+.cmp3 .c3r.c3h .c3v.us small{color:var(--glass-ink-3)}
+.cmp3-us{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:#fff}
+.cmp3-us svg{width:22px;height:22px}
+/* marks */
+.cmp3 .cy,.cmp3 .cx{display:inline-flex;align-items:center;justify-content:center;font-size:0}
+.cmp3 .cy svg,.cmp3 .cx svg{width:26px;height:26px;padding:5px;border-radius:50%;box-sizing:border-box;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cmp3 .cy svg{background:rgba(0,185,0,.13);stroke:#008A00}
+.cmp3 .c3v.us .cy svg{background:var(--green);stroke:#fff;box-shadow:0 0 0 4px rgba(0,185,0,.18),0 0 18px rgba(0,185,0,.45)}
+.cmp3 .cx svg{background:rgba(23,19,31,.06);stroke:rgba(23,19,31,.38)}
+.cmp3 .cp{display:inline-block;padding:4px 10px;border:1px solid rgba(23,19,31,.14);background:#fff;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:rgba(23,19,31,.6)}
+/* score row */
+.cmp3 .c3r.c3f .c3l{font-family:var(--f-mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:rgba(23,19,31,.5)}
+.cmp3 .c3r.c3f .c3v b{font-family:var(--f-head);font-weight:500;font-size:30px;letter-spacing:-.03em;color:#17131F;line-height:1}
+.cmp3 .c3r.c3f .c3v b small{font-size:15px!important;color:rgba(23,19,31,.4)}
+.cmp3 .c3r.c3f .c3v.us b{color:#fff;font-size:34px}
+.cmp3 .c3r.c3f .c3v.us b small{color:var(--glass-ink-3)}
+.cmp3 .c3r:not(.c3h):not(.c3f):hover .c3l,.cmp3 .c3r:not(.c3h):not(.c3f):hover .c3v:not(.us){background:rgba(23,19,31,.025)}
+:root[data-theme="dark"] .cmp3-in{background:#16141C;color:#ECE8F4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmp3-in{background:#16141C;color:#ECE8F4}}
+
+@media (max-width:760px){
+  .cmp3{padding:8px;margin-top:28px}
+  .cmp3-in{padding:0 12px 4px}
+  .cmp3 .c3r{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cmp3 .c3l{grid-column:1/-1;padding:16px 2px 8px;font-size:15px;font-weight:500;border-top:1px solid rgba(23,19,31,.09)}
+  .cmp3 .c3r .c3v{border-top:0;padding:8px 4px 14px;min-height:46px}
+  .cmp3 .c3r.c3h{position:sticky;top:calc(var(--hdr) + 2px);z-index:2;background:#F7F7F9}
+  .cmp3 .c3r.c3h .c3l{display:none}
+  .cmp3 .c3r.c3h .c3v{padding:14px 4px 10px}
+  .cmp3 .c3r.c3h b{font-size:9.5px;letter-spacing:.04em}
+  .cmp3 .c3r.c3h small{display:none}
+  .cmp3-us{font-size:14px;gap:5px}.cmp3-us svg{width:15px;height:15px}
+  .cmp3 .cy svg,.cmp3 .cx svg{width:22px;height:22px;padding:4px}
+  .cmp3 .cp{padding:3px 6px;font-size:9.5px;letter-spacing:.03em}
+  .cmp3 .c3r.c3f .c3l{padding-top:14px}
+  .cmp3 .c3r.c3f .c3v b{font-size:22px}.cmp3 .c3r.c3f .c3v.us b{font-size:24px}
+}
+/* metrics sit closer to the use cases below */
+main>section.mx:not(#_){padding-bottom:0!important}
+@media (max-width:640px){main>section.mx:not(#_):not(.x_):not(.y_){padding-bottom:0!important}}
+@media (max-width:760px){.cmp3 .c3v.us,.cmp3 .c3r.c3h .c3v.us,.cmp3 .c3r.c3f .c3v.us{border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}.cmp3 .c3r .c3v{margin-bottom:10px}.cmp3 .c3r.c3h .c3v{margin-bottom:0}}

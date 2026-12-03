@@ -1,4 +1,5 @@
 import { Faq, HeroFx } from "@/components";
+import { LogoMark } from "@/components/ui";
 import { BrandLogo } from "@/components/BrandLogo";
 import { HeroRig } from "@/components/home";
 import { HowItWorks } from "@/components/how";
@@ -8,6 +9,7 @@ import { Features } from "@/components/features";
 import type { CSSProperties } from "react";
 import { APP, type QA } from "@/content/site";
 import { IntegrationHub } from "@/components/hub";
+import { Steel } from "@/components/kit";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -36,7 +38,13 @@ const COMPARE: [string, string, string, string, string][] = [
   ["Self-serve setup in minutes", "y", "Varies", "y", "n"],
   ["Voice, WhatsApp and SMS on one account", "y", "Varies", "y", "n"],
 ];
-const cellOf = (v: string) => (v === "y" ? <span className="cy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Yes</span> : v === "n" ? <span className="cn" aria-label="No" /> : v);
+const COLS: [string, string][] = [
+  ["TryVox", "Phone layer only"],
+  ["Telephony + own AI agents", "Sells agents too"],
+  ["Global CPaaS", "Built for everywhere"],
+  ["Local telcos", "Lines, not software"],
+];
+const cellOf = (v: string) => (v === "y" ? <span className="cy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>Yes</span> : v === "n" ? <span className="cx"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5l6 6M11 5l-6 6" /></svg>No</span> : <span className="cp">{v}</span>);
 
 const FAQ: QA[] = [
   ["What is TryVox?", "TryVox is telephony infrastructure for voice AI. We provide phone numbers, SIP trunking, programmable voice APIs, call routing and real-time call events that connect any AI voice agent to the phone network."],
@@ -127,58 +135,52 @@ export default function Home() {
           </h2>
           <p className="sub">Some telephony providers now sell their own AI agents. TryVox only connects yours, so you keep the voice stack you trust, with no lock-in.</p>
         </div>
-        <div className="cmpw">
-          <table className="cmp">
-            <caption className="sr-only">TryVox compared with telephony providers that sell their own AI agents, global CPaaS and local telcos</caption>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="sr-only">Capability</span>
-                </th>
-                <th scope="col" className="us">TryVox</th>
-                <th scope="col">Telephony + own AI agents</th>
-                <th scope="col">Global CPaaS</th>
-                <th scope="col">Local telcos</th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARE.map(([label, ...v]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  <td className="us">{cellOf(v[0])}</td>
-                  <td>{cellOf(v[1])}</td>
-                  <td>{cellOf(v[2])}</td>
-                  <td>{cellOf(v[3])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {/* phones: a compact matrix that fits the screen instead of a wide table */}
-        <div className="cmp-m">
-          <div className="cmp-m-h" aria-hidden="true">
-            <span />
-            <b className="us">TryVox</b>
-            <b>Telco + own AI</b>
-            <b>Global CPaaS</b>
-            <b>Local telcos</b>
-          </div>
-          <ul>
-            {COMPARE.map(([label, ...v]) => (
-              <li key={label}>
-                <p>{label}</p>
-                <div className="cmp-m-g">
-                  <span />
-                  {v.map((x, i) => (
-                    <span className={i === 0 ? "us" : undefined} key={i}>
-                      {cellOf(x)}
+        <Steel className="cmp3">
+          <div className="cmp3-in" role="table" aria-label="TryVox compared with telephony providers that sell their own AI agents, global CPaaS and local telcos">
+            <div className="c3r c3h" role="row">
+              <span className="c3l" role="columnheader">
+                <span className="sr-only">Capability</span>
+              </span>
+              {COLS.map(([h, d], i) => (
+                <span className={`c3v${i === 0 ? " us" : ""}`} role="columnheader" key={h}>
+                  {i === 0 ? (
+                    <span className="cmp3-us">
+                      <LogoMark />
+                      TryVox
                     </span>
-                  ))}
-                </div>
-              </li>
+                  ) : (
+                    <b>{h}</b>
+                  )}
+                  <small>{d}</small>
+                </span>
+              ))}
+            </div>
+            {COMPARE.map(([label, ...v]) => (
+              <div className="c3r" role="row" key={label}>
+                <span className="c3l" role="rowheader">{label}</span>
+                {v.map((x, i) => (
+                  <span className={`c3v${i === 0 ? " us" : ""}`} role="cell" data-h={COLS[i][0]} key={i}>
+                    {cellOf(x)}
+                  </span>
+                ))}
+              </div>
             ))}
-          </ul>
-        </div>
+            <div className="c3r c3f" role="row">
+              <span className="c3l" role="rowheader">Score</span>
+              {COLS.map(([h], i) => {
+                const n = COMPARE.filter((r) => r[i + 1] === "y").length;
+                return (
+                  <span className={`c3v${i === 0 ? " us" : ""}`} role="cell" key={h}>
+                    <b>
+                      {n}
+                      <small>/{COMPARE.length}</small>
+                    </b>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        </Steel>
       </section>
 
       <IntegrationHub />
