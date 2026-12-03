@@ -418,3 +418,36 @@ export function PwAppCall({ app = "Acme", item = "Order #4821" }: { app?: string
     </div>
   );
 }
+
+/** A live call transcript: events, agent and caller lines appear one at a time, with typing dots before speech. */
+export function PwChat({ title, lines }: { title: string; lines: [string, string][] }) {
+  const n = lines.length * 2 + 4;
+  const [ref, s] = useStep(n, 750);
+  const shown = Math.min(lines.length, Math.ceil(s / 2));
+  const typing = s % 2 === 1 && Math.ceil(s / 2) <= lines.length ? lines[Math.ceil(s / 2) - 1]?.[0] : null;
+  return (
+    <div className="pw pw-chat" ref={ref}>
+      <Head tabs={["Call", title]} right={<span className="pw-live">Live</span>} />
+      <div className="pw-cb">
+        {lines.map(([k, t], i) => {
+          const on = i < shown && !(typing && i === shown - 1 && k !== "ev" && !k.startsWith("ev"));
+          const kind = k.startsWith("ev") ? (k.includes("ok") ? "ev ok" : "ev") : k;
+          return (
+            <div className={`pw-ln2 ${kind}${on ? " on" : ""}`} key={i}>
+              {kind === "a" && <span className="who">Agent</span>}
+              {kind === "c" && <span className="who">Caller</span>}
+              <p>{t}</p>
+            </div>
+          );
+        })}
+        {typing && !typing.startsWith("ev") && (
+          <span className={`pw-typing ${typing}`}>
+            <i />
+            <i />
+            <i />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

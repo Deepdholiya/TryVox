@@ -7,7 +7,7 @@ import { Head, Steel, Tick, pad2 } from "./kit";
 export type PdpFeature = { h: string; p: string; v: ReactNode };
 export type PdpConfig = {
   plate: { label: string; foot: string };
-  steps: { heading: ReactNode; sub: string; items: [string, string][] };
+  steps: { heading: ReactNode; sub: string; items: [string, ReactNode][] };
   features: { heading: ReactNode; items: [PdpFeature, PdpFeature, PdpFeature, PdpFeature, PdpFeature] };
   observe: { heading: ReactNode; sub: string; points: string[]; crumb: [string, string]; badge: string; log: [string, string, string][] };
   voice: { heading: ReactNode; sub: string; items: [string, string, string][] };
@@ -312,5 +312,31 @@ export function PdpVoice({ c }: { c: PdpConfig }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** The same compact steel hero plate, from any list of rows. */
+export function HeroPlate({ label, rows, foot }: { label: string; rows: [string, ReactNode][]; foot: ReactNode }) {
+  return (
+    <Steel className="shp">
+      <div className="ihp-g">
+        <div className="ihp-hd">
+          <span>{label}</span>
+          <small>
+            <i /> Live
+          </small>
+        </div>
+        <ol className="ihp-l">
+          {rows.map(([b, s], i) => (
+            <li key={b} style={{ "--i": i } as CSSProperties}>
+              <span className="n">{pad2(i + 1)}</span>
+              <b>{b}</b>
+              <small>{s}</small>
+            </li>
+          ))}
+        </ol>
+        <p className="ihp-ft">{foot}</p>
+      </div>
+    </Steel>
   );
 }
