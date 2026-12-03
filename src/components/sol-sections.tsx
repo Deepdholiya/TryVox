@@ -5,6 +5,7 @@ import type { Solution } from "@/content/solutions";
 import { PRODUCT_PAGES } from "@/content/products";
 import { SOLUTIONS } from "@/content/site";
 import { Head, pad2 } from "./kit";
+import { PwChat } from "./pdp-widgets";
 import { SolWalkthrough } from "./sol";
 
 /** The challenge: three problems this industry has today. */
@@ -79,6 +80,37 @@ export function SolOthers({ current }: { current: string }) {
             <em>→</em>
           </Link>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/** Use cases as three cards side by side on a dark band, each with its own short call. Swipes on phones. */
+export function SolUseCards({ d }: { d: Solution }) {
+  return (
+    <section className="sl-uc" aria-labelledby="sl-uc-h">
+      <div className="wrap">
+        <div className="sl-uc-hd">
+          <p className="tag">
+            <i />
+            Use cases
+          </p>
+          <h2 className="hd h2" id="sl-uc-h">
+            Where your agent <em>does the work.</em>
+          </h2>
+        </div>
+        <ul className="sl-ucc" aria-label={`${d.name} use cases`}>
+          {d.uses.map((u, k) => (
+            <li className="sl-uc-card" key={u.tag}>
+              <p className="sl-uc-n">
+                {pad2(k + 1)} · {u.tag}
+              </p>
+              <h3>{u.heading}</h3>
+              <p className="sl-uc-b">{u.body}</p>
+              <PwChat title={u.tag} lines={u.lines} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -4,8 +4,7 @@ import { Breadcrumb, Faq, JsonLd } from "@/components";
 import { IntegrationHub } from "@/components/hub";
 import { PageHero } from "@/components/kit";
 import { PdpVoice } from "@/components/pdp";
-import { SolUseTabs } from "@/components/sol";
-import { SolCall, SolChallenge, SolOthers, SolProducts } from "@/components/sol-sections";
+import { SolCall, SolChallenge, SolUseCards, SolOthers, SolProducts } from "@/components/sol-sections";
 import { solutionConfig } from "@/content/sol-pdp";
 import { SOLUTION_PAGES } from "@/content/solutions";
 import { pageMeta, serviceLd } from "@/lib/seo";
@@ -30,7 +29,7 @@ export default async function SolutionPage({ params }: Params) {
       <Breadcrumb items={[["Solutions", null], [d.name, null]]} path={path} />
       <PageHero tag={d.name} h1={d.h1} sub={d.sub} />
       <SolChallenge d={d} />
-      <SolUseTabs name={d.name} uses={d.uses} />
+      <SolUseCards d={d} />
       <SolCall d={d} />
       <PdpVoice c={solutionConfig(d)} />
       <SolProducts d={d} />
