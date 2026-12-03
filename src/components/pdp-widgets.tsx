@@ -406,7 +406,7 @@ export function PwAppCall({ app = "Acme", item = "Order #4821" }: { app?: string
         <div className="pw-incall">
           <span className="pw-av live" />
           <b>{app} support</b>
-          <small>In-app call · 00:{String(secs).padStart(2, "0")}</small>
+          <span className="pw-ic-t">In-app call · 00:{String(secs).padStart(2, "0")}</span>
           <span className="pw-wave on">
             {Array.from({ length: 12 }, (_, i) => (
               <i style={{ "--d": `${(i % 5) * -0.15}s` } as CSSProperties} key={i} />

@@ -1674,3 +1674,4 @@ main .pw-tl li::marker{content:none}
 .pw-app-end{margin-top:auto;width:100%;padding:9px;border-radius:10px;text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,138,138,.15);border:1px solid rgba(255,138,138,.5);color:#FF8A8A}
 @media (prefers-reduced-motion:reduce){.pw-ph *{animation:none!important;transition:none!important}}
 main .pw-incall small{font-size:10px!important;white-space:nowrap}
+main .pw-incall .pw-ic-t{font-family:var(--f-mono);font-size:10px!important;letter-spacing:.04em;color:#59E07A;white-space:nowrap;font-variant-numeric:tabular-nums}
