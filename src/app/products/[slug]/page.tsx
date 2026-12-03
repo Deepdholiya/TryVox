@@ -4,7 +4,7 @@ import { Breadcrumb, Faq, JsonLd } from "@/components";
 import { IntegrationHub } from "@/components/hub";
 import { FeatureRows, PageHero } from "@/components/kit";
 import { DevPlate, ProductPlate } from "@/components/product";
-import { SipFeatures, SipStacks, SipSteps } from "@/components/sip";
+import { SipFeatures, SipHeroFacts, SipHeroPlate, SipStacks, SipSteps } from "@/components/sip";
 import { PRODUCT_PAGES } from "@/content/products";
 import { pageMeta, serviceLd } from "@/lib/seo";
 
@@ -26,9 +26,15 @@ export default async function ProductPage({ params }: Params) {
   return (
     <main id="top">
       <Breadcrumb items={[["Products", null], [d.name, null]]} path={path} />
-      <PageHero tag={d.name} h1={d.h1} sub={d.sub}>
-        <ProductPlate d={d} plain={slug === "sip-trunking"} />
-      </PageHero>
+      {slug === "sip-trunking" ? (
+        <PageHero tag={d.name} h1={d.h1} sub={d.sub} aside={<SipHeroPlate d={d} />}>
+          <SipHeroFacts d={d} />
+        </PageHero>
+      ) : (
+        <PageHero tag={d.name} h1={d.h1} sub={d.sub}>
+          <ProductPlate d={d} />
+        </PageHero>
+      )}
       {slug === "sip-trunking" && <SipSteps />}
       {slug === "sip-trunking" ? <SipFeatures rows={rows} /> : <FeatureRows rows={rows} />}
       {slug === "sip-trunking" && <SipStacks />}

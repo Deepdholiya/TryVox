@@ -39,7 +39,7 @@ const PhoneIc = () => (
   </svg>
 );
 
-/** Home-style hero: globe backdrop, tag, two-tone heading (the <em> part is the bright second line), sub, square buttons. */
+/** Home-style hero (pass `aside` for a split layout: copy left, visual right): globe backdrop, tag, two-tone heading (the <em> part is the bright second line), sub, square buttons. */
 export function PageHero({
   tag,
   h1,
@@ -47,7 +47,9 @@ export function PageHero({
   children,
   cta = [["Start free", APP], ["Talk to sales", "/contact/"]],
   className = "",
+  aside,
 }: {
+  aside?: ReactNode;
   tag: string;
   h1: ReactNode;
   sub?: ReactNode;
@@ -55,29 +57,46 @@ export function PageHero({
   cta?: [string, string][] | null;
   className?: string;
 }) {
+  const copy = (
+    <>
+      <p className="tag hv-tag">
+        <i />
+        {tag}
+      </p>
+      <h1 className="hd h1 hv-h" id="ihv-h">
+        {h1}
+      </h1>
+      {sub && <p className="ihv-sub">{sub}</p>}
+      {cta && (
+        <div className="hv-cta">
+          {cta.map(([label, href], i) => (
+            <a className={`hvb ${i ? "g" : "w"}`} href={href} key={label}>
+              {i > 0 && <PhoneIc />}
+              {label}
+            </a>
+          ))}
+        </div>
+      )}
+    </>
+  );
   return (
-    <div className={`th hsky hv ihv ${className}`}>
+    <div className={`th hsky hv ihv${aside ? " ihv-sp" : ""} ${className}`}>
       <HeroFx variant="globe" three={false} />
-      <section className="hero wrap" aria-labelledby="ihv-h">
-        <p className="tag hv-tag">
-          <i />
-          {tag}
-        </p>
-        <h1 className="hd h1 hv-h" id="ihv-h">
-          {h1}
-        </h1>
-        {sub && <p className="ihv-sub">{sub}</p>}
-        {cta && (
-          <div className="hv-cta">
-            {cta.map(([label, href], i) => (
-              <a className={`hvb ${i ? "g" : "w"}`} href={href} key={label}>
-                {i > 0 && <PhoneIc />}
-                {label}
-              </a>
-            ))}
-          </div>
+      <section className={`hero wrap${aside ? " hsp" : ""}`} aria-labelledby="ihv-h">
+        {aside ? (
+          <>
+            <div className="hsp-c">
+              {copy}
+              {children}
+            </div>
+            <div className="hsp-v">{aside}</div>
+          </>
+        ) : (
+          <>
+            {copy}
+            {children}
+          </>
         )}
-        {children}
       </section>
     </div>
   );

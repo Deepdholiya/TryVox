@@ -1,6 +1,8 @@
 /* Extra sections for the SIP Trunking product page: setup steps, how each stack connects, related products. */
 import { BrandLogo } from "./BrandLogo";
-import { Head, Tick, pad2, type Row } from "./kit";
+import type { CSSProperties } from "react";
+import type { Product } from "@/content/products";
+import { Head, Steel, Tick, pad2, type Row } from "./kit";
 
 const STEPS: [string, string][] = [
   ["Create the trunk", "Name it, choose inbound, outbound or both, and copy the SIP domain TryVox gives you."],
@@ -48,7 +50,7 @@ export function SipStacks() {
       <Head tag="Works with your stack" sub="Hosted agent platforms skip SIP entirely. Everything else connects over a trunk.">
         How each stack <em>connects.</em>
       </Head>
-      <div className="sipsk-s">
+      <Steel className="sipsk-s">
         <div className="sipsk-in" role="table" aria-label="How each voice stack connects to TryVox">
           <div className="sk-r sk-h" role="row">
             <span role="columnheader">Stack</span>
@@ -70,7 +72,7 @@ export function SipStacks() {
             </div>
           ))}
         </div>
-      </div>
+      </Steel>
       <div className="sipre">
         {RELATED.map(([t, b, h]) => (
           <a className="sipre-a" href={h} key={t}>
@@ -117,5 +119,45 @@ export function SipFeatures({ rows }: { rows: Row[] }) {
         ))}
       </div>
     </section>
+  );
+}
+
+/** Hero visual: the call path through a trunk, on a steel plate. */
+export function SipHeroPlate({ d }: { d: Product }) {
+  return (
+    <Steel className="shp">
+      <div className="ihp-g">
+        <div className="ihp-hd">
+          <span>trunk-prod</span>
+          <small>
+            <i /> Live
+          </small>
+        </div>
+        <ol className="ihp-l">
+          {d.layers.map((l, i) => (
+            <li key={l} style={{ "--i": i } as CSSProperties}>
+              <span className="n">{pad2(i + 1)}</span>
+              <b>{l}</b>
+              <small>{d.layerNotes[i]}</small>
+            </li>
+          ))}
+        </ol>
+        <p className="ihp-ft">Inbound + outbound · one trunk</p>
+      </div>
+    </Steel>
+  );
+}
+
+/** Three short facts under the hero buttons. */
+export function SipHeroFacts({ d }: { d: Product }) {
+  return (
+    <dl className="shf">
+      {d.results.map(([l, v]) => (
+        <div key={l}>
+          <dt>{l}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
