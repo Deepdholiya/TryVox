@@ -1,5 +1,5 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
-import { PageHero, Steel, Tick } from "@/components/kit";
+import { PageHero } from "@/components/kit";
 import { Breadcrumb, Faq } from "@/components";
 import { SIP_HEADERS } from "@/content/code";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -12,52 +12,7 @@ export function Body() {
       <Breadcrumb items={[["Integrations", null]]} path="/integrations/" />
       <PageHero tag="Integrations" h1={<>Connect any agent to
                 {" "}
-                <em>a real phone line.</em></>} sub={<>Bind a TryVox number to Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks, or connect any SIP stack. No deployment, no SIP configuration.</>} cta={[["Start free", "https://app.tryvox.io/"], ["Read the docs", "https://docs.tryvox.io/ai-agents"]]}>
-        <Steel className="ihp ihx">
-          <div className="ihx-v">
-              <div className="pm">
-                <div className="pm-h">
-                  <span className="pm-c">
-                    <span>AI agents</span>
-                    <span className="sep">›</span>
-                    <span>Connect number</span>
-                  </span>
-                </div>
-                <div className="pm-body">
-                  <div className="mprov">
-                    <span className="on">
-                      <BrandLogo id="vapi" size={16} onDark />
-                    </span>
-                    <span>
-                      <BrandLogo id="retell" size={16} onDark />
-                    </span>
-                    <span><BrandLogo id="elevenlabs" size={16} onDark /></span>
-                    <span>
-                      <BrandLogo id="livekit" size={16} onDark />
-                    </span>
-                    <span>
-                      <BrandLogo id="bolna" size={16} onDark />
-                    </span>
-                    <span><em>+ more</em></span>
-                  </div>
-                  <div className="mrow">
-                    <span>Number</span>
-                    <span><span className="mono">+91 80 4718 2290</span></span>
-                  </div>
-                  <div className="mrow">
-                    <span>Status</span>
-                    <span><span className="pill">Connected</span></span>
-                  </div>
-                </div>
-              </div>
-          </div>
-          <ul className="ihx-p">
-            <li><Tick />No lock-in</li>
-            <li><Tick />Pay per minute</li>
-            <li><Tick />Live in minutes</li>
-          </ul>
-        </Steel>
-      </PageHero>
+                <em>a real phone line.</em></>} sub={<>Bind a TryVox number to Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks, or connect any SIP stack. No deployment, no SIP configuration.</>} cta={[["Start free", "https://app.tryvox.io/"], ["Read the docs", "https://docs.tryvox.io/ai-agents"]]} />
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">

@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Breadcrumb, Faq, JsonLd } from "@/components";
 import { IntegrationHub } from "@/components/hub";
 import { FeatureRows, PageHero } from "@/components/kit";
-import { DevPlate, ProductPlate } from "@/components/product";
-import { PdpHeroPlate, PdpObserve, PdpPlatform, PdpSteps, PdpVoice } from "@/components/pdp";
+import { DevPlate } from "@/components/product";
+import { PdpObserve, PdpPlatform, PdpSteps, PdpVoice } from "@/components/pdp";
 import { PDP } from "@/content/pdp";
 import { PdpStack } from "@/components/pdp-stack";
 import { PRODUCT_PAGES } from "@/content/products";
@@ -31,7 +31,7 @@ export default async function ProductPage({ params }: Params) {
       <Breadcrumb items={[["Products", null], [d.name, null]]} path={path} />
       {c ? (
         <>
-          <PageHero tag={d.name} h1={d.h1} sub={d.sub} aside={<PdpHeroPlate d={d} c={c} />} />
+          <PageHero tag={d.name} h1={d.h1} sub={d.sub} />
           <PdpStack>
             <PdpSteps c={c} />
             <PdpPlatform c={c} />
@@ -41,9 +41,7 @@ export default async function ProductPage({ params }: Params) {
         </>
       ) : (
         <>
-          <PageHero tag={d.name} h1={d.h1} sub={d.sub}>
-            <ProductPlate d={d} />
-          </PageHero>
+          <PageHero tag={d.name} h1={d.h1} sub={d.sub} />
           <FeatureRows rows={rows} />
           {d.code && <DevPlate code={d.code} note={d.note} />}
         </>

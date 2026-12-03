@@ -12,8 +12,20 @@ export function Body() {
       <Breadcrumb items={[["Developers", null]]} path="/developers/" />
       <PageHero tag="Developers" h1={<>Build on
                 {" "}
-                <em>TryVox.</em></>} sub={<>A REST API at api.tryvox.io with HTTP Basic auth, VoxML for call flows and webhooks for every call event. Your first call takes minutes.</>} cta={[["Read the quickstart", "https://docs.tryvox.io/getting-started/quickstart"], ["Get API keys", "https://app.tryvox.io/"]]}>
-        <Steel className="ihp ihx">
+                <em>TryVox.</em></>} sub={<>A REST API at api.tryvox.io with HTTP Basic auth, VoxML for call flows and webhooks for every call event. Your first call takes minutes.</>} cta={[["Read the quickstart", "https://docs.tryvox.io/getting-started/quickstart"], ["Get API keys", "https://app.tryvox.io/"]]} />
+      <section className="wrap sect tight dv-code">
+        <div className="ctr rv">
+          <p className="tag">
+            <i />
+            Code sample
+          </p>
+          <h2 className="hd h2">
+            Place a call in
+            {" "}
+            <em>one request.</em>
+          </h2>
+        </div>
+        <Steel className="ihp ihx dv-plate">
           <div className="ihx-v">
               <div style={{ minWidth: "0" } as React.CSSProperties}>
                 <CodePanel code={{"curl": ["cURL", "# Place an outbound call\ncurl -X POST https://api.tryvox.io/v1/voice/accounts/$TRYVOX_AUTH_ID/calls \\\n  -u $TRYVOX_AUTH_ID:$TRYVOX_AUTH_TOKEN \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"from\": \"+918047182290\",\n    \"to\": \"+919812345678\",\n    \"answer_url\": \"https://example.com/answer\",\n    \"hangup_url\": \"https://example.com/hangup\",\n    \"status_callback_url\": \"https://example.com/status\",\n    \"ring_timeout\": 30,\n    \"time_limit\": 3600\n  }'"], "node": ["Node", "// Place an outbound call\nconst { TRYVOX_AUTH_ID: id, TRYVOX_AUTH_TOKEN: token } = process.env;\n\nconst res = await fetch(`https://api.tryvox.io/v1/voice/accounts/${id}/calls`, {\n  method: \"POST\",\n  headers: {\n    Authorization: \"Basic \" + Buffer.from(`${id}:${token}`).toString(\"base64\"),\n    \"Content-Type\": \"application/json\",\n  },\n  body: JSON.stringify({\n    from: \"+918047182290\",\n    to: \"+919812345678\",\n    answer_url: \"https://example.com/answer\",\n    hangup_url: \"https://example.com/hangup\",\n  }),\n});\nconst { data } = await res.json(); // data.status === \"queued\""], "py": ["Python", "# Place an outbound call\nimport os, requests\n\nauth_id = os.environ[\"TRYVOX_AUTH_ID\"]\ncall = requests.post(\n    f\"https://api.tryvox.io/v1/voice/accounts/{auth_id}/calls\",\n    auth=(auth_id, os.environ[\"TRYVOX_AUTH_TOKEN\"]),\n    json={\n        \"from\": \"+918047182290\",\n        \"to\": \"+919812345678\",\n        \"answer_url\": \"https://example.com/answer\",\n        \"hangup_url\": \"https://example.com/hangup\",\n    },\n).json()[\"data\"]"], "auth": ["Auth", "# Every request uses HTTP Basic auth:\n# username = Auth ID, password = Auth Token (both from the dashboard)\n\ncurl -u $TRYVOX_AUTH_ID:$TRYVOX_AUTH_TOKEN \\\n  https://api.tryvox.io/v1/account/$TRYVOX_AUTH_ID/numbers"]}}>
@@ -31,7 +43,7 @@ export function Body() {
             <li><Tick />VoxML</li>
           </ul>
         </Steel>
-      </PageHero>
+      </section>
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">
@@ -116,7 +128,7 @@ export function Body() {
             </div>
           </div>
         </div>
-        <div className="r3 flip">
+        <div className="r3">
           <div className="r3-copy rv">
             <p className="tag">
               <i />

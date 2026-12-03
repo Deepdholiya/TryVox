@@ -2,7 +2,6 @@
    dark hero with the globe, a two-line heading, square buttons, and brushed-steel plates with a bolt in each corner. */
 import type { CSSProperties, ReactNode } from "react";
 import { APP } from "@/content/site";
-import { HeroFx } from "./interactive";
 
 const BOLTS = ["tl", "tr", "bl", "br"];
 export const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -39,63 +38,40 @@ const PhoneIc = () => (
   </svg>
 );
 
-/** Home-style hero (pass `aside` for a split layout: copy left, visual right): globe backdrop, tag, two-tone heading (the <em> part is the bright second line), sub, square buttons. */
+/** Internal page hero: the home page gradient with a centered tag, two-tone heading (the <em> part is the bright second line), sub and square buttons. Nothing else sits in the hero. */
 export function PageHero({
   tag,
   h1,
   sub,
-  children,
   cta = [["Start free", APP], ["Talk to sales", "/contact/"]],
   className = "",
-  aside,
 }: {
-  aside?: ReactNode;
   tag: string;
   h1: ReactNode;
   sub?: ReactNode;
-  children?: ReactNode;
   cta?: [string, string][] | null;
   className?: string;
 }) {
-  const copy = (
-    <>
-      <p className="tag hv-tag">
-        <i />
-        {tag}
-      </p>
-      <h1 className="hd h1 hv-h" id="ihv-h">
-        {h1}
-      </h1>
-      {sub && <p className="ihv-sub">{sub}</p>}
-      {cta && (
-        <div className="hv-cta">
-          {cta.map(([label, href], i) => (
-            <a className={`hvb ${i ? "g" : "w"}`} href={href} key={label}>
-              {i > 0 && <PhoneIc />}
-              {label}
-            </a>
-          ))}
-        </div>
-      )}
-    </>
-  );
   return (
-    <div className={`th hsky hv ihv${aside ? " ihv-sp" : ""} ${className}`}>
-      <HeroFx variant="globe" three={false} />
-      <section className={`hero wrap${aside ? " hsp" : ""}`} aria-labelledby="ihv-h">
-        {aside ? (
-          <>
-            <div className="hsp-c">
-              {copy}
-              {children}
-            </div>
-            <div className="hsp-v">{aside}</div>
-          </>
-        ) : (
-          <>
-            {copy}
-            {children}
-          </>
+    <div className={`th hsky hv ihv ${className}`}>
+      <section className="hero wrap ihc" aria-labelledby="ihv-h">
+        <p className="tag hv-tag">
+          <i />
+          {tag}
+        </p>
+        <h1 className="hd h1 hv-h" id="ihv-h">
+          {h1}
+        </h1>
+        {sub && <p className="ihv-sub">{sub}</p>}
+        {cta && (
+          <div className="hv-cta">
+            {cta.map(([label, href], i) => (
+              <a className={`hvb ${i ? "g" : "w"}`} href={href} key={label}>
+                {i > 0 && <PhoneIc />}
+                {label}
+              </a>
+            ))}
+          </div>
         )}
       </section>
     </div>

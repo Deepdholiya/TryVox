@@ -1,6 +1,6 @@
 /* Ported from the original static site. Edit freely: this file is now the source of truth. */
 import { IntegrationHub } from "@/components/hub";
-import { PageHero, Steel, Tick } from "@/components/kit";
+import { PageHero } from "@/components/kit";
 import { Breadcrumb } from "@/components";
 
 export const meta = { title: "Contact TryVox Sales and Support | TryVox", description: "Talk to the TryVox team about Indian phone numbers, SIP trunking, AI agents and rate cards. Email team@tryvox.io." };
@@ -11,39 +11,7 @@ export function Body() {
       <Breadcrumb items={[["Contact", null]]} path="/contact/" />
       <PageHero tag="Contact" h1={<>Talk to
                 {" "}
-                <em>the team.</em></>} sub={<>Tell us what you're building and how many calls you run. We'll help you get your agent on the phone and share rates for your volume.</>} cta={[["Email team@tryvox.io", "mailto:team@tryvox.io"], ["Start free", "https://app.tryvox.io/"]]}>
-        <Steel className="ihp ihx">
-          <div className="ihx-v">
-              <div className="pm">
-                <div className="pm-h">
-                  <span className="pm-c">
-                    <span>Email</span>
-                    <span className="sep">›</span>
-                    <span>New message</span>
-                  </span>
-                </div>
-                <div className="pm-body">
-                  <div className="mrow">
-                    <span>To</span>
-                    <span>team@tryvox.io</span>
-                  </div>
-                  <div className="mrow">
-                    <span>Subject</span>
-                    <span>Rate card request</span>
-                  </div>
-                  <p className="cp-text">
-                    Hi TryVox team, we run about 50,000 calls a month at 2.5 minutes on average with a Vapi agent. Could you share a rate card?
-                  </p>
-                </div>
-              </div>
-          </div>
-          <ul className="ihx-p">
-            <li><Tick />Built in India</li>
-            <li><Tick />Replies by email</li>
-            <li><Tick />No sales pressure</li>
-          </ul>
-        </Steel>
-      </PageHero>
+                <em>the team.</em></>} sub={<>Tell us what you're building and how many calls you run. We'll help you get your agent on the phone and share rates for your volume.</>} cta={[["Email team@tryvox.io", "mailto:team@tryvox.io"], ["Start free", "https://app.tryvox.io/"]]} />
       <section className="wrap sect tight">
         <div className="ctr rv">
           <p className="tag">

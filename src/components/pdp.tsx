@@ -1,8 +1,7 @@
-/* Product page sections, shared by every product: hero plate, how it works, five dark features,
+/* Product page sections, shared by every product: how it works, five dark features,
    observability and built for voice AI. Per-product copy lives in src/content/pdp.tsx. */
 import type { CSSProperties, ReactNode } from "react";
-import type { Product } from "@/content/products";
-import { Head, Steel, Tick, pad2 } from "./kit";
+import { Head, Tick, pad2 } from "./kit";
 
 export type PdpFeature = { h: string; p: string; v: ReactNode };
 export type PdpConfig = {
@@ -171,32 +170,6 @@ export function RtcWidget({ url, who }: { url: string; who: string }) {
 
 /* ---------- sections ---------- */
 
-/** Hero visual: the product's layers, on a steel plate. */
-export function PdpHeroPlate({ d, c }: { d: Product; c: PdpConfig }) {
-  return (
-    <Steel className="shp">
-      <div className="ihp-g">
-        <div className="ihp-hd">
-          <span>{c.plate.label}</span>
-          <small>
-            <i /> Live
-          </small>
-        </div>
-        <ol className="ihp-l">
-          {d.layers.map((l, i) => (
-            <li key={l} style={{ "--i": i } as CSSProperties}>
-              <span className="n">{pad2(i + 1)}</span>
-              <b>{l}</b>
-              <small>{d.layerNotes[i]}</small>
-            </li>
-          ))}
-        </ol>
-        <p className="ihp-ft">{c.plate.foot}</p>
-      </div>
-    </Steel>
-  );
-}
-
 export function PdpSteps({ c }: { c: PdpConfig }) {
   const s = c.steps;
   return (
@@ -312,31 +285,5 @@ export function PdpVoice({ c }: { c: PdpConfig }) {
         ))}
       </ul>
     </section>
-  );
-}
-
-/** The same compact steel hero plate, from any list of rows. */
-export function HeroPlate({ label, rows, foot }: { label: string; rows: [string, ReactNode][]; foot: ReactNode }) {
-  return (
-    <Steel className="shp">
-      <div className="ihp-g">
-        <div className="ihp-hd">
-          <span>{label}</span>
-          <small>
-            <i /> Live
-          </small>
-        </div>
-        <ol className="ihp-l">
-          {rows.map(([b, s], i) => (
-            <li key={b} style={{ "--i": i } as CSSProperties}>
-              <span className="n">{pad2(i + 1)}</span>
-              <b>{b}</b>
-              <small>{s}</small>
-            </li>
-          ))}
-        </ol>
-        <p className="ihp-ft">{foot}</p>
-      </div>
-    </Steel>
   );
 }

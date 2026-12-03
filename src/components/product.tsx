@@ -5,7 +5,7 @@ import type { Product } from "@/content/products";
 import { ComplianceChecks, Panels, StackPin, Story } from "./behaviors";
 import { CodePanel, HeroFx } from "./interactive";
 import { Bracket, Icon, Split } from "./ui";
-import { Steel, pad2 } from "./kit";
+import { Steel } from "./kit";
 
 /* ---------- isometric layer stack (SVG) ---------- */
 function IsoStack({ n = 5 }: { n?: number }) {
@@ -292,43 +292,6 @@ export function DevSection({ code, note }: { code: Record<string, [string, strin
 }
 
 /* ---------- home-style product layout ---------- */
-export function ProductPlate({ d }: { d: Product }) {
-  const n = d.layers.length;
-  return (
-    <Steel className="ihp">
-      <div className="ihp-g">
-        <div className="ihp-hd">
-          <span>{d.name}</span>
-          <small>
-            <i /> Live
-          </small>
-        </div>
-        <ol className="ihp-l">
-          {d.layers.map((l, i) => (
-            <li key={l} style={{ "--i": i } as CSSProperties}>
-              <span className="n">{pad2(i + 1)}</span>
-              <b>{l}</b>
-              <small>{d.layerNotes[i]}</small>
-            </li>
-          ))}
-        </ol>
-        <p className="ihp-ft">
-          {pad2(n)} layers · one account
-        </p>
-      </div>
-      <div className="ihp-p">
-        {d.results.map(([l, v, ds]) => (
-          <div className="ihp-r" key={l}>
-            <span>{l}</span>
-            <b>{v}</b>
-            <p>{ds}</p>
-          </div>
-        ))}
-      </div>
-    </Steel>
-  );
-}
-
 export function DevPlate({ code, note }: { code: Record<string, [string, string]>; note: React.ReactNode }) {
   return (
     <section className="wrap dvp">

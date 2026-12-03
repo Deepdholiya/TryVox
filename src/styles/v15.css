@@ -1700,18 +1700,15 @@ main .pw-incall .pw-ic-t{font-family:var(--f-mono);font-size:10px!important;lett
 .pw-typing i{width:5px;height:5px;border-radius:50%;background:#CDB0FF;animation:ftPulse 1s ease-in-out infinite}
 .pw-typing i:nth-child(2){animation-delay:.15s}.pw-typing i:nth-child(3){animation-delay:.3s}
 @media (prefers-reduced-motion:reduce){.pw-ln2{display:block;opacity:1;transform:none}.pw-typing{display:none}}
-/* v43: product + solution hero banner: a deep night banner with soft violet light behind the visual (replaces the bright violet band) */
-.th.hv.ihv,:root[data-theme="dark"] .th.hv.ihv{background:
-  radial-gradient(55% 75% at 80% 42%,rgba(126,69,244,.42),transparent 70%),
-  radial-gradient(45% 60% at 8% 100%,rgba(77,46,160,.45),transparent 70%),
-  radial-gradient(30% 40% at 62% 0%,rgba(205,176,255,.12),transparent 70%),
-  linear-gradient(180deg,#07030F 0%,#0D0620 38%,#160B35 72%,#1C0F44 100%)!important;
-  border-bottom:1px solid rgba(195,162,255,.16)}
-.th.hv.ihv::after{display:none!important}
-.ihv .hero{padding-bottom:clamp(72px,8vw,112px)!important}
-main .ihv h1.hv-h{color:rgba(214,196,255,.55)!important}
-.ihv .ihv-sub{color:rgba(243,240,249,.72)!important}
-@media (max-width:760px){.ihv .hero{padding-bottom:48px!important}}
+/* v45: internal page heroes: the home page gradient (.th.hv), everything centered, nothing beside or under the copy */
+.ihc{display:flex;flex-direction:column;align-items:center;text-align:center}
+main .ihv .ihc h1.hv-h{max-width:24ch;margin-left:auto;margin-right:auto}
+.ihc .ihv-sub{max-width:60ch;margin-left:auto;margin-right:auto}
+.ihc .hv-cta{justify-content:center}
+.ihc .hv-tag{justify-content:center}
+/* Developers code sample, now below the hero */
+.dv-plate{margin-top:clamp(32px,4vw,56px)}
+@media (max-width:1000px){.dv-plate.ihx{grid-template-columns:minmax(0,1fr)}.dv-plate .ihx-p li{padding:14px 0;font-size:18px}}
 main .pw-ln2 p{font-size:12.5px!important;line-height:1.45!important}
 main .pw-ln2.ev p{font-size:10.5px!important;line-height:1.4!important}
 main .pw-rb,main .pw-msg p{font-size:12.5px!important;line-height:1.45!important}
@@ -1806,3 +1803,6 @@ main .sl-ch .sub,main .sl-call .sub,main .sl-pr .sub,main .sl-ot .sub{font-size:
   main .sl-wt-out p{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.sl-tab.on .sl-tab-bar{animation:none;width:100%}.sl-wt-did li.now .sl-wt-d{animation:none}}
+/* v45b: room under the centered hero so the buttons sit on the deep part of the gradient, not the pale fade */
+.ihv .hero.ihc,.ihv.short .hero.ihc{padding-bottom:clamp(140px,13vw,200px)!important}
+@media (max-width:760px){.ihv .hero.ihc,.ihv.short .hero.ihc{padding-bottom:150px!important}}
