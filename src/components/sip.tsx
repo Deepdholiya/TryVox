@@ -1,6 +1,6 @@
 /* Extra sections for the SIP Trunking product page: setup steps, how each stack connects, related products. */
 import { BrandLogo } from "./BrandLogo";
-import { Head, Steel, SteelCards } from "./kit";
+import { Head, Tick, pad2, type Row } from "./kit";
 
 const STEPS: [string, string][] = [
   ["Create the trunk", "Name it, choose inbound, outbound or both, and copy the SIP domain TryVox gives you."],
@@ -29,7 +29,15 @@ export function SipSteps() {
       <Head tag="How it works" sub="No tickets and no email back and forth. Your first call over your own SIP stack takes minutes.">
         Four steps to <em>a live trunk.</em>
       </Head>
-      <SteelCards items={STEPS} />
+      <ol className="sipst-l">
+        {STEPS.map(([t, b], i) => (
+          <li key={t}>
+            <span className="sipst-n">{pad2(i + 1)}</span>
+            <h3>{t}</h3>
+            <p>{b}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -40,7 +48,7 @@ export function SipStacks() {
       <Head tag="Works with your stack" sub="Hosted agent platforms skip SIP entirely. Everything else connects over a trunk.">
         How each stack <em>connects.</em>
       </Head>
-      <Steel className="sipsk-s">
+      <div className="sipsk-s">
         <div className="sipsk-in" role="table" aria-label="How each voice stack connects to TryVox">
           <div className="sk-r sk-h" role="row">
             <span role="columnheader">Stack</span>
@@ -62,7 +70,7 @@ export function SipStacks() {
             </div>
           ))}
         </div>
-      </Steel>
+      </div>
       <div className="sipre">
         {RELATED.map(([t, b, h]) => (
           <a className="sipre-a" href={h} key={t}>
@@ -70,6 +78,42 @@ export function SipStacks() {
             <span>{b}</span>
             <em aria-hidden="true">→</em>
           </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Feature grid: two wide cards, then three narrow ones. Copy sits on top, the product visual below. */
+export function SipFeatures({ rows }: { rows: Row[] }) {
+  return (
+    <section className="wrap sipf">
+      <Head tag="What you get" sub="Everything a production trunk needs, in one account.">
+        Built for agents <em>that take real calls.</em>
+      </Head>
+      <div className="sipf-g">
+        {rows.map((r, i) => (
+          <article className={`sipf-c${i < 2 ? " w" : ""}`} key={i}>
+            <div className="sipf-t">
+              <p className="tag">
+                <i />
+                {r.tag}
+              </p>
+              <h3 className="hd">{r.heading}</h3>
+              <p className="sipf-b">{r.body}</p>
+              {r.points && r.points.length > 0 && (
+                <ul className="sipf-p">
+                  {r.points.map((x) => (
+                    <li key={x}>
+                      <Tick />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="sipf-v">{r.visual}</div>
+          </article>
         ))}
       </div>
     </section>

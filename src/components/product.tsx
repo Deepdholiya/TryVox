@@ -292,10 +292,11 @@ export function DevSection({ code, note }: { code: Record<string, [string, strin
 }
 
 /* ---------- home-style product layout ---------- */
-export function ProductPlate({ d }: { d: Product }) {
+export function ProductPlate({ d, plain }: { d: Product; plain?: boolean }) {
   const n = d.layers.length;
+  const Wrap = plain ? ({ children }: { children: React.ReactNode }) => <div className="ihp ihp-plain">{children}</div> : ({ children }: { children: React.ReactNode }) => <Steel className="ihp">{children}</Steel>;
   return (
-    <Steel className="ihp">
+    <Wrap>
       <div className="ihp-g">
         <div className="ihp-hd">
           <span>{d.name}</span>
@@ -325,7 +326,7 @@ export function ProductPlate({ d }: { d: Product }) {
           </div>
         ))}
       </div>
-    </Steel>
+    </Wrap>
   );
 }
 
