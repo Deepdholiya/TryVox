@@ -175,19 +175,19 @@ export const PRODUCT_PAGES: Record<string, Product> = {
   "sip-trunking": {
     name: "SIP Trunking",
     title: "SIP Trunking for AI Voice Agents in India | TryVox",
-    description: "Elastic SIP trunks for LiveKit, PBX and AI voice agents in India. Credentials, IP ACLs, channel limits and Bring Your Own Carrier. Pay per minute.",
-    h1: <>SIP trunking built{" "}<em>for voice AI.</em></>,
-    sub: "Connect LiveKit, your PBX or any SIP stack to the Indian phone network. Create trunks in minutes, lock them with credentials and IP access lists, set channel limits, or bring your own carrier.",
-    layers: ["Phone network", "Carrier or BYOC", "Credentials + IP ACL", "Channel limits", "Your SIP stack"],
-    layerNotes: ["The public phone network", "Use TryVox routes or bring your carrier", "Lock trunks to credentials and IP ranges", "Cap concurrency per trunk", "LiveKit, Asterisk, FreeSWITCH or your PBX"],
-    story: ["Your voice stack speaks SIP. The phone network should too.", "TryVox trunks connect LiveKit, Asterisk or your PBX to Indian numbers with credentials, IP allow-lists and channel limits.", "Bring your own carrier or use ours, and get the same call events either way."],
-    results: [["Directions", "Inbound + outbound", "One trunk carries both, so routing stays simple."], ["Security", "Credentials + IP ACL", "Use either or both on every trunk."], ["Carrier", "TryVox or BYOC", "Start with ours or keep the routes you already have."]],
+    description: "Elastic SIP trunks that connect LiveKit, Asterisk, FreeSWITCH, your PBX or any AI voice agent to Indian phone numbers. Credentials, IP allow-lists, channel limits and Bring Your Own Carrier. Pay per minute.",
+    h1: <>Plug your SIP stack into{" "}<em>India's phone network.</em></>,
+    sub: "Elastic SIP trunks for voice agents, LiveKit and PBXs. Use TryVox routes, bring your own carrier, or run both, with credentials, IP allow-lists and channel limits on every trunk.",
+    layers: ["Phone network", "TryVox routes or BYOC", "Credentials + IP allow-list", "Channel limits", "Your SIP stack"],
+    layerNotes: ["Calls to and from every Indian network", "Our routes, your carrier, or both", "Only traffic you trust gets through", "You decide how many calls run at once", "LiveKit, Asterisk, FreeSWITCH or your PBX"],
+    story: ["Your voice stack already speaks SIP.", "TryVox trunks connect it to Indian numbers with credentials, IP allow-lists and channel limits.", "Keep your carrier or use ours, and get the same call events either way."],
+    results: [["Directions", "Inbound + outbound", "One trunk carries both, so there is one thing to configure."], ["Access", "Credentials + IP allow-list", "Use either or both on every trunk."], ["Billing", "Pay per minute", "No lock-in, calls billed per minute."]],
     panels: [
       {
         tag: "Create",
-        heading: <>A production trunk{" "}<em>in one form.</em></>,
-        body: "Name it, choose inbound, outbound or both, and point your SIP client at it. Works with LiveKit, Asterisk, FreeSWITCH or any standards-based stack.",
-        points: ["Inbound and outbound on one trunk", "Create from the dashboard or the API", "Works with any SIP client"],
+        heading: <>One form,{" "}<em>one live trunk.</em></>,
+        body: "Give the trunk a name, pick inbound, outbound or both, and you get a SIP domain to point your client at. Do it in the dashboard, or script it with the API when you run many environments.",
+        points: ["Inbound and outbound on the same trunk", "Dashboard or API, same result", "Standards-based SIP, no custom client"],
         visual: (
           <div className="pm">
             <div className="pm-h">
@@ -210,22 +210,26 @@ export const PRODUCT_PAGES: Record<string, Product> = {
                 <span>Domain</span>
                 <span><span className="mono">trunk.tryvox.io</span></span>
               </div>
+              <div className="mrow">
+                <span>Channel limit</span>
+                <span><b>Set by you</b></span>
+              </div>
             </div>
           </div>
         ),
       },
       {
-        tag: "Secure",
-        heading: <>Only the traffic{" "}<em>you trust.</em></>,
-        body: "Lock every trunk with SIP credentials, IP access lists, or both, and rotate credentials without downtime.",
-        points: ["Credentials per trunk", "IP allow-lists", "Rotate without dropping calls"],
+        tag: "Access control",
+        heading: <>Your trunk answers{" "}<em>only to you.</em></>,
+        body: "Require SIP credentials, restrict the trunk to the IP ranges your servers use, or combine both for production. When a key person leaves or a secret leaks, rotate credentials without dropping a live call.",
+        points: ["Username and password per trunk", "IP allow-lists for your servers", "Rotate credentials with no downtime"],
         visual: (
           <div className="pm">
             <div className="pm-h">
               <span className="pm-c">
                 <span>trunk-prod</span>
                 <span className="sep">›</span>
-                <span>Security</span>
+                <span>Access</span>
               </span>
             </div>
             <div className="pm-body">
@@ -250,23 +254,24 @@ export const PRODUCT_PAGES: Record<string, Product> = {
         ),
       },
       {
-        tag: "Scale or BYOC",
-        heading: <>Set the capacity.{" "}<em>Keep your carrier.</em></>,
-        body: "Choose how many concurrent calls each trunk carries. Already have a carrier? Bring Your Own Carrier keeps your routes and rates while TryVox handles routing and events.",
-        points: ["Channel limits per trunk", "Bring Your Own Carrier", "Same call events on every route"],
+        tag: "Carrier choice",
+        heading: <>Our routes, your carrier,{" "}<em>or both.</em></>,
+        body: "Start on TryVox routes, or keep the carrier contract and rates you already have with Bring Your Own Carrier. Either way, TryVox handles routing and sends the same call events, so your code does not care where the call came from.",
+        points: ["TryVox routes to Indian networks", "Bring Your Own Carrier", "One set of call events for every route"],
         visual: (
           <div className="pm">
             <div className="pm-h">
               <span className="pm-c">
                 <span>Routing</span>
                 <span className="sep">›</span>
-                <span>BYOC</span>
+                <span>Carriers</span>
               </span>
               <span className="pm-b"><span className="pill">Healthy</span></span>
             </div>
             <div className="pm-body">
               <ul className="did">
-                <li><span>Your carrier · SIP</span></li>
+                <li><span>TryVox routes · SIP</span></li>
+                <li><span>Your carrier · BYOC</span></li>
                 <li><span>TryVox routing and call events</span></li>
                 <li><span>Your agent or PBX</span></li>
               </ul>
@@ -275,32 +280,67 @@ export const PRODUCT_PAGES: Record<string, Product> = {
         ),
       },
       {
-        tag: "Results",
-        heading: <>Trunks your agents{" "}<em>can rely on.</em></>,
-        body: "One trunk carries both, so routing stays simple. Start with ours or keep the routes you already have.",
-        points: ["Directions: Inbound + outbound", "Security: Credentials + IP ACL", "Carrier: TryVox or BYOC"],
+        tag: "Made for voice AI",
+        heading: <>Fast enough for{" "}<em>natural turn-taking.</em></>,
+        body: "A voice agent feels broken when callers talk over it. TryVox keeps audio moving to your agent in under 200 ms, so pauses sound human, and the platform stays up through sale days and campaign peaks.",
+        points: ["Under 200 ms response time", "99.9% platform uptime", "Lines answer 24/7"],
         visual: (
           <div className="pm">
             <div className="pm-h">
               <span className="pm-c">
-                <span>SIP Trunking</span>
+                <span>trunk-prod</span>
                 <span className="sep">›</span>
-                <span>Overview</span>
+                <span>Health</span>
               </span>
               <span className="pm-b"><span className="pill">Live</span></span>
             </div>
             <div className="pm-body">
               <div className="mrow">
-                <span>Directions</span>
-                <span><b>Inbound + outbound</b></span>
+                <span>Response time</span>
+                <span><b>&lt;200 ms</b></span>
               </div>
               <div className="mrow">
-                <span>Security</span>
-                <span><b>Credentials + IP ACL</b></span>
+                <span>Platform uptime</span>
+                <span><b>99.9%</b></span>
               </div>
               <div className="mrow">
-                <span>Carrier</span>
-                <span><b>TryVox or BYOC</b></span>
+                <span>Availability</span>
+                <span><b>24/7</b></span>
+              </div>
+            </div>
+          </div>
+        ),
+      },
+      {
+        tag: "Observe",
+        heading: <>See every call,{" "}<em>not just the bill.</em></>,
+        body: "Signed webhooks report ring, answer, status and hangup as each call moves through the trunk. Recordings and call records sit next to them, so you can tell a carrier problem from an agent problem.",
+        points: ["Webhooks signed with your secret", "Recordings for every call", "Call records through the API"],
+        visual: (
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>Calls</span>
+                <span className="sep">›</span>
+                <span>Events</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="mrow">
+                <span>Ring</span>
+                <span><span className="pill">Webhook</span></span>
+              </div>
+              <div className="mrow">
+                <span>Answer</span>
+                <span><span className="pill">Webhook</span></span>
+              </div>
+              <div className="mrow">
+                <span>Hangup</span>
+                <span><span className="pill">Webhook</span></span>
+              </div>
+              <div className="mrow">
+                <span>Recording</span>
+                <span><span className="pill p">Ready</span></span>
               </div>
             </div>
           </div>
@@ -309,7 +349,17 @@ export const PRODUCT_PAGES: Record<string, Product> = {
     ],
     code: null,
     note: null,
-    faq: [["What is SIP trunking?", "A SIP trunk carries phone calls over the internet between the public phone network and your systems, such as a voice agent, LiveKit or a PBX."], ["Can I use TryVox SIP trunks with LiveKit?", "Yes. Point LiveKit or any standards-based SIP client at your TryVox trunk domain with your credentials."], ["How do I stop unauthorised use of my trunk?", "Use SIP credentials, IP access lists, or both. Rotate credentials any time."], ["How many concurrent calls can a trunk carry?", "You set a channel limit per trunk. Talk to us if you need more capacity."], ["Can I bring my own carrier?", "Yes. Bring Your Own Carrier keeps your routes and rates while you use TryVox routing and call events on top."]],
+    faq: [
+      ["What is SIP trunking?", "A SIP trunk carries phone calls over the internet between the public phone network and your own systems, such as a voice agent, LiveKit or a PBX. It replaces physical phone lines with a connection you configure in software."],
+      ["Do I need a SIP trunk for Vapi, Retell, ElevenLabs or Bolna?", "No. Bind a TryVox number to those platforms in a few clicks, with no SIP setup. Use a trunk when you run your own SIP stack, such as LiveKit, Asterisk, FreeSWITCH or a PBX."],
+      ["Can I use TryVox SIP trunks with LiveKit?", "Yes. Point LiveKit, or any standards-based SIP client, at your TryVox trunk domain with your credentials."],
+      ["Can I keep my existing PBX?", "Yes. Asterisk, FreeSWITCH and other PBXs connect to a TryVox trunk like any SIP provider, so your extensions and call flows stay as they are."],
+      ["Should I use credentials or an IP allow-list?", "Either works, and you can combine them. Credentials suit agents running on changing infrastructure. An IP allow-list suits fixed servers. Most production trunks use both."],
+      ["How many calls can a trunk carry at once?", "You set a channel limit on each trunk. Talk to us if you need more capacity."],
+      ["Can I bring my own carrier?", "Yes. Bring Your Own Carrier keeps your routes and rates while you use TryVox routing and call events on top. You can also run TryVox routes alongside it."],
+      ["Where do the phone numbers come from?", "Buy local, national or toll-free Indian numbers from TryVox with online business KYC, then attach them to your trunk."],
+      ["How is SIP trunking billed?", "Per minute, with no lock-in. Contact sales for a rate card for your volume."],
+    ],
   },
   "voice-api": {
     name: "Voice API",
