@@ -1635,3 +1635,14 @@ main .pw-tl li::marker{content:none}
 .pw-term .dots i{width:8px;height:8px;border-radius:50%;background:rgba(243,240,249,.25)}
 .pw-tl2{display:block;min-height:1.75em;overflow:hidden;text-overflow:ellipsis}
 .pw-tl2.res:not(.empty){color:#59E07A}
+/* v39: product page features on desktop: three cards in the first row, two in the second */
+@media (min-width:1001px){
+  .sft .ft4-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:auto auto!important;grid-auto-flow:row}
+  .sft .ft4-grid>.ft4-c{grid-row:auto!important;min-height:440px;flex-direction:column!important;align-items:stretch!important;gap:28px}
+  .sft .ft4-grid>.ft4-c:nth-child(-n+3){grid-column:span 2!important}
+  .sft .ft4-grid>.ft4-c:nth-child(n+4){grid-column:span 3!important}
+  .sft .c-rtc .ft4-t{flex:none!important;display:block}
+  .sft .ft4-c .pw,.sft .ft4-c .mk,.sft .ft4-c .rtc,.sft .ft4-c .wa{max-width:100%}
+  .sft .ft4-grid>.ft4-c:nth-child(-n+3) .pw-flow{flex-direction:column;align-items:stretch}
+}
+@media (min-width:1001px) and (max-width:1240px){.sft .ft4-grid>.ft4-c{padding:22px}.sft .ft4-grid{gap:14px}}
