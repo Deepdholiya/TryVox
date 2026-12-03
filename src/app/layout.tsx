@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before paint: applies the saved theme and marks JS as available, so there is no flash. */
-const BOOT = `try{var t=localStorage.getItem('tv-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js');`;
+const BOOT = `try{var t=localStorage.getItem('tv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js');`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

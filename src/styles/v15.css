@@ -1675,3 +1675,8 @@ main .pw-tl li::marker{content:none}
 @media (prefers-reduced-motion:reduce){.pw-ph *{animation:none!important;transition:none!important}}
 main .pw-incall small{font-size:10px!important;white-space:nowrap}
 main .pw-incall .pw-ic-t{font-family:var(--f-mono);font-size:10px!important;letter-spacing:.04em;color:#59E07A;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* v41: dark mode fixes. The CTA's inner panel matches the other steel insets (#16141C). */
+:root[data-theme="dark"] .fcta.fcs>div:first-of-type{background:#16141C;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+:root[data-theme="dark"] .fcta.fcs .tag,:root[data-theme="dark"] .fcta.fcs .hd{color:#ECE8F4!important}
+:root[data-theme="dark"] .fcta.fcs .sub{color:rgba(236,232,244,.68)}
+:root[data-theme="dark"] .fcta.fcs .cta .obtn{color:#ECE8F4;border-color:rgba(255,255,255,.2);background:transparent}
