@@ -10,7 +10,7 @@ export function Body() {
   return (
     <>
       <Breadcrumb items={[["Developers", null]]} path="/developers/" />
-      <PageHero tag="Developers" h1={<>Build on
+      <PageHero className="one" tag="Developers" h1={<>Build on
                 {" "}
                 <em>TryVox.</em></>} sub={<>A REST API at api.tryvox.io with HTTP Basic auth, VoxML for call flows and webhooks for every call event. Your first call takes minutes.</>} cta={[["Read the quickstart", "https://docs.tryvox.io/getting-started/quickstart"], ["Get API keys", "https://app.tryvox.io/"]]} />
       <section className="wrap sect tight dv-code">
@@ -44,7 +44,7 @@ export function Body() {
           </ul>
         </Steel>
       </section>
-      <section className="wrap sect tight">
+      <section className="wrap sect tight dv-qs">
         <div className="ctr rv">
           <p className="tag">
             <i />
@@ -86,28 +86,23 @@ export function Body() {
           </div>
         </div>
       </section>
-      <section className="wrap r3s">
-        <div className="r3">
-          <div className="r3-copy rv">
-            <p className="tag">
-              <i />
-              Webhooks
-            </p>
-            <h2 className="hd">
-              Every stage,
-              {" "}
-              <em>in your system.</em>
-            </h2>
-            <p>
-              Ring, answer, status and hangup callbacks, signed with your webhook secret.
-            </p>
-            <ul className="ticks">
-              <li>ring_url, answer_url, hangup_url</li>
-              <li>status_callback_url</li>
-              <li>Signed with webhook_secret</li>
-            </ul>
-          </div>
-          <div className="r3-vis rv">
+      <section className="wrap sect tight dv-io">
+        <div className="ctr rv">
+          <p className="tag">
+            <i />
+            Webhooks and responses
+          </p>
+          <h2 className="hd h2">
+            Every call event,
+            {" "}
+            <em>in your system.</em>
+          </h2>
+        </div>
+        <div className="dv-io-g">
+          <article className="dv-io-c rv">
+            <p className="dv-io-k">Webhooks</p>
+            <h3>Signed callbacks for every stage</h3>
+            <p>Ring, answer, status and hangup callbacks, signed with your webhook secret.</p>
             <div className="pm">
               <div className="pm-h">
                 <span className="pm-c">
@@ -126,29 +121,16 @@ export function Body() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-        <div className="r3">
-          <div className="r3-copy rv">
-            <p className="tag">
-              <i />
-              Response
-            </p>
-            <h2 className="hd">
-              Predictable
-              {" "}
-              <em>JSON responses.</em>
-            </h2>
-            <p>
-              Every call returns a request_uuid and a status you can track through your webhooks.
-            </p>
             <ul className="ticks">
-              <li>201 Created with status queued</li>
-              <li>request_uuid for every call</li>
-              <li>Clear error codes</li>
+              <li>ring_url, answer_url, hangup_url</li>
+              <li>status_callback_url</li>
+              <li>Signed with webhook_secret</li>
             </ul>
-          </div>
-          <div className="r3-vis rv">
+          </article>
+          <article className="dv-io-c rv">
+            <p className="dv-io-k">Response</p>
+            <h3>Predictable JSON responses</h3>
+            <p>Every call returns a request_uuid and a status you can track through your webhooks.</p>
             <div className="pm">
               <div className="pm-h">
                 <span className="pm-c">
@@ -164,10 +146,15 @@ export function Body() {
                 </pre>
               </div>
             </div>
-          </div>
+            <ul className="ticks">
+              <li>201 Created with status queued</li>
+              <li>request_uuid for every call</li>
+              <li>Clear error codes</li>
+            </ul>
+          </article>
         </div>
       </section>
-      <section className="wrap sect tight">
+      <section className="wrap sect tight dv-docs">
         <div className="ctr rv">
           <p className="tag">
             <i />
