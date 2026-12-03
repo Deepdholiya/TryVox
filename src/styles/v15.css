@@ -1646,3 +1646,31 @@ main .pw-tl li::marker{content:none}
   .sft .ft4-grid>.ft4-c:nth-child(-n+3) .pw-flow{flex-direction:column;align-items:stretch}
 }
 @media (min-width:1001px) and (max-width:1240px){.sft .ft4-grid>.ft4-c{padding:22px}.sft .ft4-grid{gap:14px}}
+/* v40: in-app call widget (WebRTC) */
+.pw-ph{position:relative;z-index:1;width:190px;height:330px;padding:10px;border-radius:30px;background:#0B0618;border:1px solid rgba(195,162,255,.3);box-shadow:0 30px 60px -30px rgba(0,0,0,.7),inset 0 0 0 4px #1A1030}
+.pw-ph-notch{position:absolute;top:16px;left:50%;width:54px;height:12px;margin-left:-27px;border-radius:10px;background:#0B0618;z-index:3}
+.pw-ph-scr{position:relative;height:100%;border-radius:22px;overflow:hidden;background:#F3F0F9}
+.pw-app,.pw-incall{position:absolute;inset:0;display:flex;flex-direction:column;transition:opacity .45s,transform .45s var(--ease)}
+.pw-app{padding:38px 12px 14px;gap:10px;color:#17131F;font-family:var(--f-sans)}
+.pw-app-h{display:flex;justify-content:space-between;align-items:baseline}
+.pw-app-h b{font-size:14px;font-weight:600}
+.pw-app-h span{font-size:10px;color:rgba(23,19,31,.5)}
+.pw-app-c{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(20,10,50,.08)}
+.pw-app-c b{font-size:12px;font-weight:600}
+.pw-app-c span{font-size:10px;color:#3EA34F}
+.pw-app-c i{display:block;height:5px;width:80%;border-radius:3px;background:rgba(23,19,31,.08)}
+.pw-app-c.sm i.s{width:55%}
+.pw-app-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:10px;background:#9D61FF;color:#fff;font-size:12px;font-weight:500;transition:transform .2s,background .2s}
+.pw-app-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.st0 .pw-app-btn{animation:ftPulse 1.4s ease-in-out infinite}
+.st1 .pw-app-btn{transform:scale(.94);background:#7B45E0}
+.pw-incall{align-items:center;justify-content:center;gap:6px;padding:30px 14px 18px;background:linear-gradient(180deg,#2A1A55,#120A24);color:#fff;opacity:0;transform:translateY(16px)}
+.st2 .pw-incall{opacity:1;transform:none}
+.st2 .pw-app{opacity:0;transform:scale(.96)}
+.pw-incall .pw-av{width:54px;height:54px}
+.pw-incall b{margin-top:10px;font-family:var(--f-sans);font-size:14px;font-weight:500}
+.pw-incall small{font-family:var(--f-mono);font-size:10px;letter-spacing:.04em;color:#59E07A;font-variant-numeric:tabular-nums}
+.pw-incall .pw-wave{margin-top:10px;height:30px;justify-content:center}
+.pw-app-end{margin-top:auto;width:100%;padding:9px;border-radius:10px;text-align:center;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;background:rgba(255,138,138,.15);border:1px solid rgba(255,138,138,.5);color:#FF8A8A}
+@media (prefers-reduced-motion:reduce){.pw-ph *{animation:none!important;transition:none!important}}
+main .pw-incall small{font-size:10px!important;white-space:nowrap}

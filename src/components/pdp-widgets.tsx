@@ -372,3 +372,49 @@ export function PwTerm({ lines }: { lines: string[] }) {
     </div>
   );
 }
+
+/** A phone running your app: the customer taps "Talk to us" and the call opens inside the app. */
+export function PwAppCall({ app = "Acme", item = "Order #4821" }: { app?: string; item?: string }) {
+  const [ref, s] = useStep(11, 900);
+  const stage = s < 2 ? 0 : s < 3 ? 1 : 2; // 0 app, 1 tap, 2 in call
+  const secs = Math.max(0, s - 3);
+  return (
+    <div className="pw-ph" ref={ref}>
+      <span className="pw-ph-notch" />
+      <div className={`pw-ph-scr st${stage}`}>
+        <div className="pw-app">
+          <div className="pw-app-h">
+            <b>{app}</b>
+            <span>My orders</span>
+          </div>
+          <div className="pw-app-c">
+            <b>{item}</b>
+            <span>Out for delivery</span>
+            <i />
+          </div>
+          <div className="pw-app-c sm">
+            <i />
+            <i className="s" />
+          </div>
+          <span className="pw-app-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" />
+            </svg>
+            Talk to us
+          </span>
+        </div>
+        <div className="pw-incall">
+          <span className="pw-av live" />
+          <b>{app} support</b>
+          <small>In-app call · 00:{String(secs).padStart(2, "0")}</small>
+          <span className="pw-wave on">
+            {Array.from({ length: 12 }, (_, i) => (
+              <i style={{ "--d": `${(i % 5) * -0.15}s` } as CSSProperties} key={i} />
+            ))}
+          </span>
+          <span className="pw-app-end">End call</span>
+        </div>
+      </div>
+    </div>
+  );
+}

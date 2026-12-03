@@ -1,7 +1,7 @@
 /* Per-product copy for the shared product page layout (src/components/pdp.tsx).
    Only claims already on the site: product copy in products.tsx and the home page figures. */
 import { RtcWidget, WaChat, type PdpConfig } from "@/components/pdp";
-import { PwCallBtn, PwEvents, PwFallback, PwFlow, PwGate, PwInbox, PwMeter, PwProgress, PwRcs, PwRing, PwSearch, PwStack, PwTerm } from "@/components/pdp-widgets";
+import { PwAppCall, PwCallBtn, PwEvents, PwFallback, PwFlow, PwGate, PwInbox, PwMeter, PwProgress, PwRcs, PwRing, PwSearch, PwStack, PwTerm } from "@/components/pdp-widgets";
 
 const VOICE_FIGS = (a: string, b: string, c: string): [string, string, string][] => [
   ["<200ms", "Response time", a],
@@ -224,7 +224,7 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "Calls from your app",
           p: "Put the same calling inside your app, so customers talk without leaving it.",
-          v: <PwRing name="Acme support" sub="In your app" label="Calling from the app" />,
+          v: <PwAppCall />,
         },
         {
           h: "No softphone to install",
