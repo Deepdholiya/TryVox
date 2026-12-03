@@ -5,6 +5,7 @@ import type { Product } from "@/content/products";
 import { ComplianceChecks, Panels, StackPin, Story } from "./behaviors";
 import { CodePanel, HeroFx } from "./interactive";
 import { Bracket, Icon, Split } from "./ui";
+import { Steel } from "./kit";
 
 /* ---------- isometric layer stack (SVG) ---------- */
 function IsoStack({ n = 5 }: { n?: number }) {
@@ -286,6 +287,33 @@ export function DevSection({ code, note }: { code: Record<string, [string, strin
           <CodePanel code={code}>{note}</CodePanel>
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------- home-style product layout ---------- */
+export function DevPlate({ code, note }: { code: Record<string, [string, string]>; note: React.ReactNode }) {
+  return (
+    <section className="wrap dvp">
+      <Steel className="dvp-s">
+        <div className="dvp-c">
+          <p className="tag">
+            <i />
+            For developers
+          </p>
+          <h2 className="hd h2">
+            Straight from <em>the docs.</em>
+          </h2>
+          <p className="sub">A REST API at api.tryvox.io with HTTP Basic auth. Every example on this page matches the documentation.</p>
+          <div className="cta">
+            <a className="kbtn" href="/developers/">Developer hub</a>
+            <a className="obtn" href={`${DOCS}/`}>Read the docs ↗</a>
+          </div>
+        </div>
+        <div className="dvp-k">
+          <CodePanel code={code}>{note}</CodePanel>
+        </div>
+      </Steel>
     </section>
   );
 }

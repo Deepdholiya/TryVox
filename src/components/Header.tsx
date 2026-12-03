@@ -2,8 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { PREVIEWS } from "@/content/nav-previews";
-import { APP, PRODUCTS, SOLUTIONS } from "@/content/site";
+import { APP, DOCS, PRODUCTS, SOLUTIONS } from "@/content/site";
 import { Icon, LogoFull } from "./ui";
 
 const Chev = () => (
@@ -16,6 +15,44 @@ const RChev = () => (
     <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" />
   </svg>
 );
+
+/* products grouped the way buyers look for them */
+const PGROUPS: [string, string, string[]][] = [
+  ["Voice", "wave", ["phone-numbers", "sip-trunking", "voice-api", "webrtc"]],
+  ["Messaging", "chat", ["sms-rcs", "whatsapp"]],
+];
+const bySlug = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
+const NAMES: Record<string, string> = {};
+
+const RESOURCES: [string, string, string, string][] = [
+  ["Documentation", "doc", `${DOCS}/`, "Guides, API reference and quickstarts."],
+  ["FAQs", "chat", "/#faq", "Answers to what teams ask first."],
+  ["Developer Hub", "code", "/developers/", "SDKs, webhooks and sample code."],
+  ["About us", "users", "/about/", "Who we are and why we build TryVox."],
+];
+
+function MItem({ href, icon, name, desc, close }: { href: string; icon: string; name: string; desc: string; close: () => void }) {
+  const inner = (
+    <>
+      <span className="m2-i">
+        <Icon name={icon} bare />
+      </span>
+      <span className="m2-t">
+        <b>{name}</b>
+        <span>{desc}</span>
+      </span>
+    </>
+  );
+  return href.startsWith("/") ? (
+    <Link className="m2-a" href={href} onClick={close}>
+      {inner}
+    </Link>
+  ) : (
+    <a className="m2-a" href={href} onClick={close}>
+      {inner}
+    </a>
+  );
+}
 
 function toggleTheme(e: MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
@@ -71,7 +108,16 @@ export function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const [acc, setAcc] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const path = usePathname();
+
+  // full-width and transparent at the top of the page; a contained, bracket-framed bar once the page scrolls
+  useEffect(() => {
+    const on = () => setScrolled(scrollY > 24);
+    on();
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
 
   useEffect(() => {
     setOpen(null);
@@ -94,7 +140,7 @@ export function Header() {
 
   return (
     <>
-      <header className="hdr" id="hdr">
+      <header className={`hdr${scrolled ? " is-s" : ""}`} id="hdr">
         <div className="hdr-in">
           <Link className="logo" href="/" aria-label="TryVox home">
             <LogoFull />
@@ -102,37 +148,39 @@ export function Header() {
           <nav aria-label="Main" style={{ display: "contents" }}>
             <ul className="nav">
               <Mega id="p" label="Products" open={open} setOpen={setOpen}>
-                <div className="mega mega-p" id="mega-p">
-                  {PRODUCTS.map((p) => (
-                    <Link className="mc" href={`/products/${p.slug}/`} key={p.slug} onClick={() => setOpen(null)}>
-                      <span className="mc-h">
-                        <span className="mc-i">
-                          <Icon name={p.icon} bare />
+                <div className="mega m2 m2-p" id="mega-p">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
+                  {PGROUPS.map(([g, gi, slugs]) => (
+                    <div className="m2-col" key={g}>
+                      <p className="m2-g">
+                        <span className="m2-gi">
+                          <Icon name={gi} bare />
                         </span>
-                        <b>{p.name}</b>
-                        <RChev />
-                      </span>
-                      <span className="mc-d">{p.desc}</span>
-                      <span className="mc-pv" aria-hidden="true">
-                        {PREVIEWS[p.slug]}
-                      </span>
-                    </Link>
+                        {g}
+                      </p>
+                      {slugs.map((sl) => {
+                        const p = bySlug[sl];
+                        return <MItem key={sl} href={`/products/${sl}/`} icon={p.icon} name={NAMES[sl] || p.name} desc={p.desc} close={() => setOpen(null)} />;
+                      })}
+                    </div>
                   ))}
                 </div>
               </Mega>
               <Mega id="s" label="Solutions" open={open} setOpen={setOpen}>
-                <div className="mega mega-s" id="mega-s">
-                  {SOLUTIONS.map((s) => (
-                    <Link className="mc so" href={`/solutions/${s.slug}/`} key={s.slug} onClick={() => setOpen(null)}>
-                      <span className="mc-i">
-                        <Icon name={s.icon} bare />
-                      </span>
-                      <span className="mc-h">
-                        <b>{s.name}</b>
-                        <RChev />
-                      </span>
-                      <span className="mc-d">{s.desc}</span>
-                    </Link>
+                <div className="mega m2 m2-s" id="mega-s">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
+                  <p className="m2-g wide">
+                    <span className="m2-gi">
+                      <Icon name="users" bare />
+                    </span>
+                    By industry
+                  </p>
+                  {SOLUTIONS.map((x) => (
+                    <MItem key={x.slug} href={`/solutions/${x.slug}/`} icon={x.icon} name={x.name} desc={x.desc} close={() => setOpen(null)} />
                   ))}
                 </div>
               </Mega>
@@ -140,11 +188,18 @@ export function Header() {
                 <Link className="nl" href="/integrations/">Integrations</Link>
               </li>
               <li>
-                <Link className="nl" href="/developers/">Developers</Link>
-              </li>
-              <li>
                 <Link className="nl" href="/pricing/">Pricing</Link>
               </li>
+              <Mega id="r" label="Resources" open={open} setOpen={setOpen}>
+                <div className="mega m2 m2-r" id="mega-r">
+                  {["tl", "tr", "bl", "br"].map((k) => (
+                    <i className={`bolt ${k}`} aria-hidden="true" key={k} />
+                  ))}
+                  {RESOURCES.map(([n, ic, h, d]) => (
+                    <MItem key={n} href={h} icon={ic} name={n} desc={d} close={() => setOpen(null)} />
+                  ))}
+                </div>
+              </Mega>
             </ul>
           </nav>
           <div className="hdr-r">
@@ -166,32 +221,44 @@ export function Header() {
         </div>
       </header>
       <nav className="sheet" id="sheet" aria-label="Mobile" aria-hidden={!sheet}>
-        {([["p", "Products", PRODUCTS, "products"], ["s", "Solutions", SOLUTIONS, "solutions"]] as const).map(([id, label, items, base]) => (
-          <div className={`sh-g${acc === id ? " open" : ""}`} key={id}>
-            <button type="button" className="sh-row" aria-expanded={acc === id} aria-controls={`sh-${id}`} onClick={() => setAcc(acc === id ? null : id)}>
-              {label}
-              <Chev />
-            </button>
-            <div className="sh-list" id={`sh-${id}`}>
-              <div>
-                {items.map((it) => (
-                  <Link href={`/${base}/${it.slug}/`} key={it.slug} className="sh-item" onClick={() => setSheet(false)}>
-                    <span className="sh-i">
-                      <Icon name={it.icon} bare />
-                    </span>
-                    {it.name}
-                    <RChev />
-                  </Link>
-                ))}
+        {(() => {
+          type It = { href: string; icon: string; name: string };
+          const P: [string | null, It[]][] = PGROUPS.map(([g, , slugs]) => [g, slugs.map((sl) => ({ href: `/products/${sl}/`, icon: bySlug[sl].icon, name: bySlug[sl].name }))]);
+          const S: [string | null, It[]][] = [[null, SOLUTIONS.map((x) => ({ href: `/solutions/${x.slug}/`, icon: x.icon, name: x.name }))]];
+          const R: [string | null, It[]][] = [[null, RESOURCES.map(([n, ic, h]) => ({ href: h, icon: ic, name: n }))]];
+          const acc1 = (id: string, label: string, groups: [string | null, It[]][]) => (
+            <div className={`sh-g${acc === id ? " open" : ""}`} key={id}>
+              <button type="button" className="sh-row" aria-expanded={acc === id} aria-controls={`sh-${id}`} onClick={() => setAcc(acc === id ? null : id)}>
+                {label}
+                <Chev />
+              </button>
+              <div className="sh-list" id={`sh-${id}`}>
+                <div>
+                  {groups.map(([g, items], gi) => (
+                    <div className="sh-grp" key={gi}>
+                      {g && <p className="sh-gh">{g}</p>}
+                      {items.map((it) => (
+                        <Link href={it.href} key={it.href} className="sh-item" onClick={() => setSheet(false)}>
+                          <span className="sh-i">
+                            <Icon name={it.icon} bare />
+                          </span>
+                          {it.name}
+                          <RChev />
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-        {[["Integrations", "/integrations/"], ["Developers", "/developers/"], ["Pricing", "/pricing/"], ["About", "/about/"], ["Contact", "/contact/"]].map(([t, h]) => (
-          <Link href={h} key={h} className="sh-row" onClick={() => setSheet(false)}>
-            {t}
-          </Link>
-        ))}
+          );
+          const row = (t: string, h: string) => (
+            <Link href={h} key={h} className="sh-row" onClick={() => setSheet(false)}>
+              {t}
+            </Link>
+          );
+          return [acc1("p", "Products", P), acc1("s", "Solutions", S), row("Integrations", "/integrations/"), row("Pricing", "/pricing/"), acc1("r", "Resources", R), row("Contact", "/contact/")];
+        })()}
         <div className="sh-foot">
           <a className="obtn" href={APP}>Sign in</a>
           <button className="theme-t" type="button" aria-label="Switch light or dark theme" onClick={toggleTheme}>

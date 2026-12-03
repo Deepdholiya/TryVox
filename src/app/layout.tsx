@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@/styles/site.css";
 import "@/styles/react.css";
+import "@/styles/v15.css";
 import { Footer, Header, JsonLd, LogoDefs, SiteEffects } from "@/components";
 import { ONE_LINER, SITE_NAME, SITE_URL } from "@/content/site";
 import { ORG_LD } from "@/lib/seo";
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before paint: applies the saved theme and marks JS as available, so there is no flash. */
-const BOOT = `try{var t=localStorage.getItem('tv-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js');`;
+const BOOT = `try{var t=localStorage.getItem('tv-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js');`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -38,8 +39,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Doto:wght@800&family=Instrument+Serif:ital@0;1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;600&family=Doto:wght@800&display=swap"
         />
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" />
         <JsonLd data={ORG_LD} />
       </head>
       <body>

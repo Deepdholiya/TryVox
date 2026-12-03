@@ -216,6 +216,17 @@ export const FooterMotion = behavior("FooterMotion", (f, c) => {
     });
   all(f, ".fdial .bars i").forEach((b, k) => (b.style.animationDelay = k * 0.07 + "s"));
   const giant = f.querySelector<HTMLElement>(".giant .w");
+  /* the giant wordmark is sized to run edge to edge of the footer */
+  const fit = () => {
+    if (!giant) return;
+    giant.style.fontSize = "100px";
+    const box = giant.parentElement!.clientWidth;
+    const w = giant.scrollWidth;
+    if (w > 0) giant.style.fontSize = (93 * box) / w + "px";
+  };
+  fit();
+  c.on(window, "resize", fit);
+  if (document.fonts) document.fonts.ready.then(() => c.alive() && fit());
   if (giant)
     c.frame(() => {
       const r = giant.getBoundingClientRect();

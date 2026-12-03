@@ -16,9 +16,9 @@ export const PRODUCTS: NavItem[] = [
   { slug: "phone-numbers", name: "Phone Numbers", icon: "phone", desc: "Local, national and toll-free numbers with KYC." },
   { slug: "sip-trunking", name: "SIP Trunking", icon: "sip", desc: "Trunks, credentials and channel limits." },
   { slug: "voice-api", name: "Voice API", icon: "wave", desc: "Calls, conferences and VoxML call flows." },
-  { slug: "ai-agents", name: "AI Agents", icon: "bot", desc: "Bind a number to Vapi, Retell, LiveKit or Bolna." },
-  { slug: "messaging", name: "Messaging", icon: "chat", desc: "WhatsApp and SMS on the same account." },
-  { slug: "compliance", name: "Compliance", icon: "shield", desc: "Consent, DLT and verified caller IDs." },
+  { slug: "webrtc", name: "WebRTC", icon: "globe", desc: "Calls from the browser or your app." },
+  { slug: "sms-rcs", name: "SMS & RCS", icon: "mail", desc: "DLT-ready SMS and rich RCS messages." },
+  { slug: "whatsapp", name: "WhatsApp", icon: "chat", desc: "WhatsApp messages and calling." },
 ];
 
 export const SOLUTIONS: NavItem[] = [
