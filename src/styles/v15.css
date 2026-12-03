@@ -1461,3 +1461,7 @@ main .shp .ihp-l small{font-size:12.5px!important}
   .svc .svc-row li:first-child{padding-top:0;border-top:0}
   .sft{margin-top:64px}
 }
+/* v35: shared product page layout (all products use the SIP section order) */
+.sbyoc-in1{padding:12px 14px;border:1px solid rgba(195,162,255,.25);background:#120A24;white-space:nowrap}
+.sbyoc-in.out span{border-color:rgba(89,224,122,.5);color:#59E07A}
+@media (max-width:760px){.sbyoc-in span{white-space:normal;padding:10px 6px;font-size:10.5px;min-width:0}}

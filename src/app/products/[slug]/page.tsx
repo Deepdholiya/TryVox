@@ -4,7 +4,8 @@ import { Breadcrumb, Faq, JsonLd } from "@/components";
 import { IntegrationHub } from "@/components/hub";
 import { FeatureRows, PageHero } from "@/components/kit";
 import { DevPlate, ProductPlate } from "@/components/product";
-import { SipHeroPlate, SipObserve, SipPlatform, SipSteps, SipVoice } from "@/components/sip";
+import { PdpHeroPlate, PdpObserve, PdpPlatform, PdpSteps, PdpVoice } from "@/components/pdp";
+import { PDP } from "@/content/pdp";
 import { PRODUCT_PAGES } from "@/content/products";
 import { pageMeta, serviceLd } from "@/lib/seo";
 
@@ -23,17 +24,17 @@ export default async function ProductPage({ params }: Params) {
   if (!d) notFound();
   const path = `/products/${slug}/`;
   const rows = d.panels.filter((p) => p.tag !== "Results");
-  const sip = slug === "sip-trunking";
+  const c = PDP[slug];
   return (
     <main id="top">
       <Breadcrumb items={[["Products", null], [d.name, null]]} path={path} />
-      {sip ? (
+      {c ? (
         <>
-          <PageHero tag={d.name} h1={d.h1} sub={d.sub} aside={<SipHeroPlate d={d} />} />
-          <SipSteps />
-          <SipPlatform />
-          <SipObserve />
-          <SipVoice />
+          <PageHero tag={d.name} h1={d.h1} sub={d.sub} aside={<PdpHeroPlate d={d} c={c} />} />
+          <PdpSteps c={c} />
+          <PdpPlatform c={c} />
+          <PdpObserve c={c} />
+          <PdpVoice c={c} />
         </>
       ) : (
         <>
