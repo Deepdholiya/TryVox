@@ -154,6 +154,31 @@ export default function Home() {
             </tbody>
           </table>
         </div>
+        {/* phones: a compact matrix that fits the screen instead of a wide table */}
+        <div className="cmp-m">
+          <div className="cmp-m-h" aria-hidden="true">
+            <span />
+            <b className="us">TryVox</b>
+            <b>Telco + own AI</b>
+            <b>Global CPaaS</b>
+            <b>Local telcos</b>
+          </div>
+          <ul>
+            {COMPARE.map(([label, ...v]) => (
+              <li key={label}>
+                <p>{label}</p>
+                <div className="cmp-m-g">
+                  <span />
+                  {v.map((x, i) => (
+                    <span className={i === 0 ? "us" : undefined} key={i}>
+                      {cellOf(x)}
+                    </span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <IntegrationHub />

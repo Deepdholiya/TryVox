@@ -1082,8 +1082,8 @@ main .ihv.short h1.hv-h{max-width:none}
 
 @media (max-width:640px){
   /* rhythm: 64px between sections on phones */
-  main>section:not(.how):not(.logos):not(.faq),main>.pn-track:not(.pin){padding-top:64px!important;padding-bottom:64px!important}
-  main>section.faq{padding-top:64px!important;padding-bottom:0!important}
+  main>section:not(.how):not(.logos):not(#faq),main>.pn-track:not(.pin){padding-top:64px!important;padding-bottom:64px!important}
+  main>section#faq{padding-top:64px!important;padding-bottom:0!important}
   main>section.logos{padding-top:32px!important;padding-bottom:0!important}
   main>section.hb2{padding-top:72px!important;padding-bottom:72px!important}
   footer{padding-top:64px}
@@ -1144,4 +1144,54 @@ main .ihv.short h1.hv-h{max-width:none}
 @media (max-width:380px){
   .hv-cta{grid-template-columns:minmax(0,1fr)}
   main .ihv h1.hv-h{font-size:27px!important}
+}
+
+/* =====================================================================
+   v27 · home mobile round 2 + footer wordmark
+   ===================================================================== */
+/* footer wordmark: room for the x's right arm and the y's tail, so nothing is clipped */
+.giant .w{padding:0 .09em .16em .02em!important}
+.cmp-m{display:none}
+
+@media (max-width:640px){
+  /* platform: cards swipe sideways, one and a bit on screen */
+  .ft4-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 8px;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ft4-grid::-webkit-scrollbar{display:none}
+  .ft4-grid>.ft4-c{flex:0 0 86%;min-height:0;scroll-snap-align:start;grid-row:auto!important;grid-column:auto!important}
+  .ft4-hd::after{content:"Swipe to see all five →";display:block;margin-top:18px;font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:rgba(243,240,249,.5)}
+
+  /* metrics: two per row */
+  .mx-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px;row-gap:36px!important}
+  .mx-row li{padding:0!important;border:0!important;gap:6px}
+  .mx-row strong{font-size:40px!important}
+  .mx-row b{margin-top:4px;font-size:11px}
+  main .mx-row span{font-size:14px!important}
+
+  /* compare: compact matrix, four short column heads, ticks only */
+  .cmp2 .cmpw,.cmp2 .cmp-hint{display:none!important}
+  .cmp-m{display:block;margin-top:32px;border:1px solid var(--line-2);background:var(--bg)}
+  .cmp-m-h,.cmp-m-g{display:grid;grid-template-columns:0 repeat(4,minmax(0,1fr));align-items:stretch}
+  .cmp-m-h{position:sticky;top:calc(var(--hdr) + 4px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line-2)}
+  .cmp-m-h b{padding:12px 6px;font-family:var(--f-mono);font-weight:500;font-size:10px;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:var(--ink-3)}
+  .cmp-m-h b.us{background:#17131F;color:#fff}
+  .cmp-m ul{list-style:none;margin:0;padding:0}
+  .cmp-m li{border-top:1px solid var(--line)}
+  .cmp-m li:first-child{border-top:0}
+  .cmp-m li p{margin:0;padding:14px 14px 4px;font-size:15px;line-height:1.4;font-weight:500;color:var(--ink)}
+  .cmp-m-g span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;font-size:12.5px;line-height:1.2;text-align:center;color:var(--ink-2)}
+  .cmp-m-g span.us{background:rgba(0,185,0,.08)}
+  .cmp-m-g .cy{font-size:0;gap:0}
+  .cmp-m-g .cy svg{width:20px;height:20px}
+
+  /* integrations: more air, three calmer rows that run edge to edge */
+  .hb2{gap:44px!important}
+  .hb2-cats{margin-top:28px;gap:12px 16px}
+  .hb2-wall{gap:12px;margin-inline:-16px}
+  .hb2-row:nth-child(n+4){display:none}
+  .hb2-track{gap:12px}
+  .hb2-t{min-width:118px;height:60px;padding:0 16px}
+
+  /* FAQ to CTA: less space */
+  main>section#faq{padding-bottom:0!important}
+  footer{padding-top:48px!important}
 }
