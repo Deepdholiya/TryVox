@@ -118,7 +118,7 @@ export function Features() {
               <p>Send a DLT-ready confirmation or reminder the moment a call ends.</p>
             </div>
             <span className="ft4-go">
-              Explore messaging <Arrow />
+              Explore SMS &amp; RCS <Arrow />
             </span>
           </Link>
 
@@ -157,7 +157,7 @@ export function Features() {
               <h3>WebRTC</h3>
               <p>Put your agent behind a call button on your website or app. Customers talk from the browser, with no phone number needed.</p>
               <span className="ft4-go">
-                Explore the Voice API <Arrow />
+                Explore WebRTC <Arrow />
               </span>
             </div>
             <div className="ft4-v" aria-hidden="true">
@@ -196,6 +196,9 @@ export function Features() {
                 </div>
               </div>
             </div>
+            <span className="ft4-go m">
+              Explore WebRTC <Arrow />
+            </span>
           </Link>
         </div>
       </div>

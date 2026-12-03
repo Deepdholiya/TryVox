@@ -1187,11 +1187,46 @@ main .ihv.short h1.hv-h{max-width:none}
   .hb2{gap:44px!important}
   .hb2-cats{margin-top:28px;gap:12px 16px}
   .hb2-wall{gap:12px;margin-inline:-16px}
-  .hb2-row:nth-child(n+4){display:none}
   .hb2-track{gap:12px}
   .hb2-t{min-width:118px;height:60px;padding:0 16px}
 
   /* FAQ to CTA: less space */
   main>section#faq{padding-bottom:0!important}
   footer{padding-top:48px!important}
+}
+
+/* =====================================================================
+   v28 · home mobile round 3
+   ===================================================================== */
+.hb2-mo{display:none}
+@media (max-width:640px){
+  /* every section: body text under a heading is 14px on phones */
+  main .sub,main .ft4-t p,.hw2 .htitle p,main .khd .sub,main .ihv-sub,main .fr-b,main .hb2-copy .sub,main .cmp2-hd .sub,main .ind-head .sub{font-size:14px!important;line-height:1.6!important}
+  main .faq details p{font-size:14px!important}
+
+  /* platform cards: heading and copy on top, widget centred, link at the bottom, same on every card */
+  .ft4-grid>.ft4-c{display:flex;flex-direction:column;gap:0;padding:22px 20px}
+  .ft4-c .ft4-t{order:0}
+  .ft4-c .ft4-v{order:1;flex:1;display:flex!important;align-items:center!important;justify-content:center!important;margin:22px 0;width:100%}
+  .ft4-c .ft4-v>*{margin:0 auto!important;align-self:center!important}
+  .ft4-c>.ft4-go{order:2;margin-top:auto}
+  .c-rtc .ft4-t .ft4-go{display:none}
+  .ft4-t h3{font-size:19px!important}
+  /* widgets stay visible on phones: no fade-out loops */
+  .term .tl,.mk.sms .mk-r,.wa .wa-m,.wa .wa-s,.c-sms .step{animation:none!important;opacity:1!important;transform:none!important}
+
+  /* metrics: smaller body */
+  main .mx-row span{font-size:13px!important;line-height:1.5!important}
+
+  /* integrations: no counts, just the agent platforms */
+  .hb2-cats{display:none!important}
+  .hb2-row:not(:first-child):not(.hb2-mo){display:none}
+  .hb2-mo{display:block}
+}
+.ft4-go.m{display:none}
+@media (max-width:640px){.ft4-go.m{display:inline-flex}}
+@media (max-width:640px){
+  .ft4-c .ft4-v.two{flex-direction:column!important;gap:10px}
+  .ft4-c .ft4-v.two>*{width:100%!important;max-width:none!important;margin:0!important}
+  .ft4-c .ft4-v.two .cfg{display:none}
 }

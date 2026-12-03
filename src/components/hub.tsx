@@ -24,6 +24,18 @@ export function IntegrationHub() {
             </div>
           </div>
         ))}
+        {/* phones: a second row of the agent platforms only, drifting the other way */}
+        <div className="hb2-row rev hb2-mo" style={{ "--d": "52s" } as CSSProperties}>
+          <div className="hb2-track">
+            {[0, 1, 2].map((k) =>
+              [...rows[0].ids].reverse().map((id) => (
+                <span className="hb2-t" key={`m${k}${id}`}>
+                  <BrandLogo id={id} size={22} />
+                </span>
+              )),
+            )}
+          </div>
+        </div>
       </div>
       <div className="hb2-copy">
         <p className="tag">
