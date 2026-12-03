@@ -1,6 +1,7 @@
 /* Per-product copy for the shared product page layout (src/components/pdp.tsx).
    Only claims already on the site: product copy in products.tsx and the home page figures. */
-import { Bars, Flow, Mk, RtcWidget, Term, WaChat, type PdpConfig } from "@/components/pdp";
+import { RtcWidget, WaChat, type PdpConfig } from "@/components/pdp";
+import { PwCallBtn, PwEvents, PwFallback, PwFlow, PwGate, PwInbox, PwMeter, PwProgress, PwRcs, PwRing, PwSearch, PwStack, PwTerm } from "@/components/pdp-widgets";
 
 const VOICE_FIGS = (a: string, b: string, c: string): [string, string, string][] => [
   ["<200ms", "Response time", a],
@@ -35,27 +36,27 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "Indian numbers on the trunk",
           p: "Attach local, national and toll-free numbers, verified with online business KYC, to any trunk.",
-          v: <Mk tabs={["trunk-prod", "Numbers"]} rows={[["+91 80 XXXX 2290", "Local"], ["+91 XXXX 118 400", "National"], ["1800 XXX 4410", "Toll-free"], ["Business KYC", "Complete", true]]} />,
+          v: <PwStack tabs={["trunk-prod", "Numbers"]} rows={[["+91 80 XXXX 2290", "Local", "Attached"], ["+91 XXXX 118 400", "National", "Attached"], ["1800 XXX 4410", "Toll-free", "Attached"], ["Business KYC", "Pending", "Complete"]]} />,
         },
         {
           h: "A trunk in one form",
           p: "Name it, pick inbound, outbound or both, and point your SIP client at the domain you get.",
-          v: <Term lines={["trunk.created    trunk-prod", "direction        inbound + outbound", "domain           trunk.tryvox.io", " ", "test call        connected"]} />,
+          v: <PwTerm lines={["trunk.created    trunk-prod", "direction        inbound + outbound", "domain           trunk.tryvox.io", "test call        connected"]} />,
         },
         {
           h: "Access control",
           p: "SIP credentials, IP allow-lists, or both. Rotate credentials without dropping a call.",
-          v: <Mk rows={[["agent-prod", "Credential"], ["203.0.113.0/28", "Allowed", true], ["Everything else", "Denied"]]} />,
+          v: <PwGate rows={[["203.0.113.4 · agent-prod", true], ["198.51.100.23", false], ["203.0.113.9 · agent-prod", true], ["192.0.2.77", false], ["203.0.113.12 · agent-prod", true]]} />,
         },
         {
           h: "Channel limits",
           p: "Decide how many calls each trunk carries at once, so one campaign never starves another.",
-          v: <Bars tabs={["Channels", "Live"]} rows={[["trunk-prod", 18, 30], ["trunk-campaign", 9, 12], ["trunk-staging", 1, 4]]} />,
+          v: <PwMeter tabs={["Channels", "trunks"]} rows={[["trunk-prod", 18, 30], ["trunk-campaign", 9, 12], ["trunk-staging", 1, 4]]} />,
         },
         {
           h: "Bring your own carrier",
           p: "Keep the carrier contract and rates you already have, use TryVox routes, or run both. TryVox handles routing and sends the same call events either way.",
-          v: <Flow from={["Your carrier", "TryVox routes"]} mid="TryVox routing + call events" to={["Your agent or PBX"]} />,
+          v: <PwFlow from={["Your carrier", "TryVox routes"]} mid="TryVox routing" to={["Your agent or PBX"]} />,
         },
       ],
     },
@@ -92,27 +93,27 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "Local, national and toll-free",
           p: "Search by city or number type and buy instantly, for every kind of Indian voice line.",
-          v: <Mk tabs={["Numbers", "Search"]} rows={[["+91 22 XXXX 4471", "Local"], ["+91 XXXX 118 400", "National"], ["1800 XXX 4410", "Toll-free"], ["Mumbai · local", "3 found", true]]} />,
+          v: <PwSearch tabs={["Numbers", "Search"]} query="Mumbai · local" rows={[["+91 22 XXXX 4471", "Local"], ["+91 22 XXXX 5180", "Local"], ["+91 22 XXXX 7702", "Local"]]} />,
         },
         {
           h: "Dashboard or API",
           p: "Buy and list numbers from the dashboard, or script it with the Numbers API and HTTP Basic auth.",
-          v: <Term lines={["curl -u $AUTH_ID:$AUTH_TOKEN \\", "  api.tryvox.io/v1/account/", "  $AUTH_ID/numbers", " ", "200 OK"]} />,
+          v: <PwTerm lines={["curl -u $AUTH_ID:$AUTH_TOKEN \\", "  api.tryvox.io/v1/account/", "  $AUTH_ID/numbers", "200 OK"]} />,
         },
         {
           h: "Business KYC, online",
           p: "Verify your business once and see the status in the dashboard. No documents over email.",
-          v: <Mk tabs={["Compliance", "KYC"]} rows={[["Business details", "Submitted"], ["Documents", "Uploaded"], ["Review", "Complete", true]]} />,
+          v: <PwProgress tabs={["Compliance", "Business KYC"]} done="Verified" items={[["Business details", "Submitted"], ["Documents", "Uploaded"], ["Review", "Complete"], ["Numbers", "Live"]]} />,
         },
         {
           h: "A line for every campaign",
           p: "Give every region, brand or campaign its own number, and release the numbers you no longer need.",
-          v: <Mk tabs={["Numbers", "Active"]} rows={[["Mumbai support", "Local"], ["North India sales", "National"], ["Helpline", "Toll-free"], ["Old campaign", "Released"]]} />,
+          v: <PwStack tabs={["Numbers", "Lines"]} rows={[["Mumbai support", "Local"], ["North India sales", "National"], ["Helpline", "Toll-free"], ["Old campaign", "Active", "Released"]]} />,
         },
         {
           h: "Point any number anywhere",
           p: "Bind a number to Vapi, Retell, ElevenLabs, LiveKit or Bolna, route it to a SIP trunk, or run your own answer_url. Switch whenever you like, with no carrier ticket and no downtime.",
-          v: <Flow from={["+91 number"]} mid="TryVox routing" to={["AI agent", "SIP trunk", "VoxML flow"]} />,
+          v: <PwFlow from={["+91 number"]} mid="TryVox routing" to={["AI agent", "SIP trunk", "VoxML flow"]} />,
         },
       ],
     },
@@ -155,27 +156,27 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "One request starts the call",
           p: "POST from, to and answer_url, and set ring_timeout and time_limit per call. Place calls one by one or in bulk on the same endpoint.",
-          v: <Term lines={["POST /v1/voice/accounts/{id}/calls", "  from        +918047182290", "  to          +919812345678", "  answer_url  example.com/answer", " ", "201 Created  status: queued"]} />,
+          v: <PwTerm lines={["POST /v1/voice/accounts/{id}/calls", "  from        +918047182290", "  to          +919812345678", "  answer_url  example.com/answer", "201 Created  status: queued"]} />,
         },
         {
           h: "Webhooks at every stage",
           p: "ring_url, answer_url, hangup_url and status_callback_url, signed with your webhook secret.",
-          v: <Mk rows={[["ring_url", "Ring"], ["answer_url", "Answer"], ["status_callback_url", "Status"], ["hangup_url", "Hangup"]]} />,
+          v: <PwEvents tabs={["Webhooks", "call_8f2a19"]} badge="Signed" items={[["10:42:01", "ring", "ring_url"], ["10:42:03", "answer", "answer_url"], ["10:42:03", "status", "status_callback_url"], ["10:44:19", "hangup", "hangup_url"]]} />,
         },
         {
           h: "HTTP Basic auth",
           p: "Your Auth ID is the username and your Auth Token is the password. Both are in the dashboard.",
-          v: <Mk rows={[["Username", "Auth ID"], ["Password", "Auth Token"], ["Request", "Authorized", true]]} />,
+          v: <PwProgress tabs={["Auth", "HTTP Basic"]} done="201 Created" items={[["Username", "Auth ID"], ["Password", "Auth Token"], ["POST /calls", "Authorized"]]} />,
         },
         {
           h: "Call flows in VoxML",
           p: "Say, Play and Gather for menus, Dial and Conference to bring people in, Record to keep the call.",
-          v: <Mk tabs={["answer_url", "VoxML"]} rows={[["Say", "Greeting"], ["Gather", "Menu input"], ["Dial", "Bring people in"], ["Conference", "Many callers"], ["Record", "Keep the call"]]} />,
+          v: <PwStack tabs={["answer_url", "VoxML"]} rows={[["<Say>", "Greeting"], ["<Gather>", "Menu input"], ["<Dial>", "Bring people in"], ["<Conference>", "Many callers"], ["<Record>", "Keep the call"]]} />,
         },
         {
           h: "Stream audio to your agent",
           p: "The Stream verb sends live call audio to your agent, so your own code decides what happens next on the call.",
-          v: <Flow from={["Phone network"]} mid="Calls API + VoxML Stream" to={["Your agent"]} />,
+          v: <PwFlow from={["Phone network"]} mid="VoxML <Stream>" to={["Your agent"]} />,
         },
       ],
     },
@@ -218,22 +219,22 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "Calls from a web page",
           p: "Let people call your agent or your team straight from your website.",
-          v: <Mk tabs={["acme.example", "Support"]} rows={[["Call button", "On page"], ["Microphone", "Allowed", true], ["Call", "In progress"]]} />,
+          v: <PwCallBtn url="acme.example/support" />,
         },
         {
           h: "Calls from your app",
           p: "Put the same calling inside your app, so customers talk without leaving it.",
-          v: <Mk rows={[["Web page", "Browser"], ["Your app", "In-app"], ["Phone number", "PSTN"]]} />,
+          v: <PwRing name="Acme support" sub="In your app" label="Calling from the app" />,
         },
         {
           h: "No softphone to install",
           p: "Customers don't need a phone, a phone number or a softphone. A browser is enough.",
-          v: <Mk rows={[["Phone", "Not needed"], ["Softphone", "Not needed"], ["Browser", "Ready", true]]} />,
+          v: <PwProgress tabs={["Browser", "Call"]} done="Talking" items={[["Open the page", "Done"], ["Press call", "Done"], ["Allow microphone", "Allowed"], ["Install a softphone", "Not needed"]]} />,
         },
         {
           h: "Same routing as your numbers",
           p: "Browser calls reach the same agents, SIP trunks and call flows as your phone lines, with call events for every call.",
-          v: <Flow from={["Browser", "App"]} mid="TryVox routing" to={["AI agent", "SIP trunk"]} />,
+          v: <PwFlow from={["Browser", "App"]} mid="TryVox routing" to={["AI agent", "SIP trunk"]} />,
         },
         {
           h: "Your agent behind a call button",
@@ -280,27 +281,27 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "SMS that follows DLT rules",
           p: "Send with your DLT entity and templates linked, so messages are delivered rather than blocked.",
-          v: <Mk tabs={["SMS", "DLT"]} rows={[["DLT entity", "Linked", true], ["OTP template", "Approved"], ["Reminder template", "Approved"], ["Alert template", "Approved"]]} />,
+          v: <PwProgress tabs={["SMS", "DLT"]} done="Ready to send" items={[["DLT entity", "Linked"], ["OTP template", "Approved"], ["Reminder template", "Approved"], ["First message", "Sent"]]} />,
         },
         {
           h: "OTPs, alerts and reminders",
           p: "Send the messages customers wait for, from the same account as your numbers.",
-          v: <Mk rows={[["OTP", "Sent"], ["Payment reminder", "Sent"], ["Order alert", "Sent"]]} />,
+          v: <PwInbox items={[["ACME", "Your login code is 4821. It expires in 10 minutes."], ["ACME", "Reminder: your EMI of ₹4,250 is due on 5 Dec."], ["ACME", "Your order has shipped. Track it here: acme.example/t"]]} />,
         },
         {
           h: "Rich RCS messages",
           p: "Images, cards, suggested replies and buttons on phones that support RCS.",
-          v: <Mk tabs={["RCS", "Card"]} rows={[["Image", "Attached"], ["Suggested replies", "2"], ["Button", "Pay now"]]} />,
+          v: <PwRcs title="Your EMI is due" body="₹4,250 due on 5 Dec. Pay now or pick a time to talk." button="Pay now" replies={["Call me later", "Remind me tomorrow"]} />,
         },
         {
           h: "SMS as the fallback",
           p: "When a phone doesn't support RCS, the message can fall back to SMS.",
-          v: <Flow from={["Your message"]} mid="RCS if supported" to={["RCS", "SMS fallback"]} />,
+          v: <PwFallback />,
         },
         {
           h: "Follow up the moment a call ends",
           p: "Voice and messaging share one account and one bill, so your agent's call and the message after it live in the same place.",
-          v: <Flow from={["AI call ends"]} mid="TryVox messaging" to={["SMS", "RCS"]} />,
+          v: <PwFlow from={["AI call ends"]} mid="TryVox messaging" to={["SMS", "RCS"]} />,
         },
       ],
     },
@@ -347,22 +348,22 @@ export const PDP: Record<string, PdpConfig> = {
         {
           h: "WhatsApp calling",
           p: "Take WhatsApp calls alongside your phone numbers.",
-          v: <Mk rows={[["Phone call", "+91 number"], ["WhatsApp call", "Business account"], ["Account", "One", true]]} />,
+          v: <PwRing name="Acme Finance" sub="WhatsApp call" label="WhatsApp voice call" />,
         },
         {
           h: "Approved templates",
           p: "Manage the templates your campaigns use and see which are approved before you send.",
-          v: <Mk tabs={["WhatsApp", "Templates"]} rows={[["payment_link", "Approved", true], ["call_summary", "Approved"], ["festive_offer", "Pending"]]} />,
+          v: <PwStack tabs={["WhatsApp", "Templates"]} rows={[["payment_link", "Approved"], ["call_summary", "Approved"], ["festive_offer", "Pending", "Approved"]]} />,
         },
         {
           h: "Delivered and read",
           p: "Know when a message lands and when it's read, so your team or agent knows what to do next.",
-          v: <Mk tabs={["Message", "Events"]} rows={[["10:44:21", "Sent"], ["10:44:22", "Delivered"], ["10:45:07", "Read", true]]} />,
+          v: <PwEvents tabs={["Message", "payment_link"]} items={[["10:44:21", "sent", "+91 98XXX XX678"], ["10:44:22", "delivered", "+91 98XXX XX678"], ["10:45:07", "read", "+91 98XXX XX678"]]} />,
         },
         {
           h: "Follow up the moment a call ends",
           p: "Send a summary, a confirmation or a payment link after every AI call, with voice and messaging on one bill.",
-          v: <Flow from={["AI call ends"]} mid="TryVox WhatsApp" to={["Summary", "Payment link"]} />,
+          v: <PwFlow from={["AI call ends"]} mid="TryVox WhatsApp" to={["Summary", "Payment link"]} />,
         },
       ],
     },
