@@ -6,6 +6,7 @@ import { FeatureRows, PageHero } from "@/components/kit";
 import { DevPlate, ProductPlate } from "@/components/product";
 import { PdpHeroPlate, PdpObserve, PdpPlatform, PdpSteps, PdpVoice } from "@/components/pdp";
 import { PDP } from "@/content/pdp";
+import { PdpStack } from "@/components/pdp-stack";
 import { PRODUCT_PAGES } from "@/content/products";
 import { pageMeta, serviceLd } from "@/lib/seo";
 
@@ -31,8 +32,10 @@ export default async function ProductPage({ params }: Params) {
       {c ? (
         <>
           <PageHero tag={d.name} h1={d.h1} sub={d.sub} aside={<PdpHeroPlate d={d} c={c} />} />
-          <PdpSteps c={c} />
-          <PdpPlatform c={c} />
+          <PdpStack>
+            <PdpSteps c={c} />
+            <PdpPlatform c={c} />
+          </PdpStack>
           <PdpObserve c={c} />
           <PdpVoice c={c} />
         </>

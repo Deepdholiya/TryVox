@@ -1470,3 +1470,13 @@ main .shp .ihp-l small{font-size:12.5px!important}
   main .ft4-t h3{font-size:20px!important}
   main .ft4 .ft4-t p{font-size:16px!important;line-height:1.55!important}
 }
+/* v37: product pages: features slide over "How it works" while scrolling; two-line hero heading */
+.pdp-stack{position:relative}
+.pdp-stack>.sipst{position:sticky;top:var(--st-top,0px);z-index:1;background:var(--bg);padding-top:86px!important;padding-bottom:86px!important}
+.pdp-stack>.sft{position:relative;z-index:3;margin-top:0;padding-top:86px!important;padding-bottom:86px!important;box-shadow:0 -24px 70px -10px rgba(20,8,50,.35)}
+@media (max-width:760px){.pdp-stack>.sipst,.pdp-stack>.sft{padding-top:64px!important;padding-bottom:64px!important}}
+@media (prefers-reduced-motion:reduce){.pdp-stack>.sipst{position:relative;top:auto}}
+@media (min-width:1001px){
+  .hero.hsp{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)!important;gap:clamp(40px,4vw,64px)}
+  main .ihv-sp h1.hv-h{max-width:none!important;font-size:clamp(34px,3.4vw,52px)!important}
+}
