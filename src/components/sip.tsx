@@ -1,28 +1,13 @@
-/* Extra sections for the SIP Trunking product page: setup steps, how each stack connects, related products. */
-import { BrandLogo } from "./BrandLogo";
+/* Sections for the SIP Trunking product page: hero plate, how it works, platform features, observability, voice AI. */
 import type { CSSProperties } from "react";
 import type { Product } from "@/content/products";
-import { Head, Steel, Tick, pad2, type Row } from "./kit";
+import { Head, Steel, Tick, pad2 } from "./kit";
 
 const STEPS: [string, string][] = [
   ["Create the trunk", "Name it, choose inbound, outbound or both, and copy the SIP domain TryVox gives you."],
   ["Lock it down", "Add SIP credentials, an IP allow-list for your servers, or both."],
   ["Attach a number", "Buy a local, national or toll-free Indian number with online KYC and attach it to the trunk."],
   ["Point your stack", "Set LiveKit, Asterisk, FreeSWITCH or your PBX to the trunk domain and place the first call."],
-];
-
-const STACKS: [string[], string, string][] = [
-  [["vapi", "retell", "elevenlabs", "bolna"], "Number binding", "Pick the platform and bind a number in a few clicks. No trunk or SIP setup needed."],
-  [["livekit"], "SIP trunk", "Point LiveKit at your trunk domain and sign in with the trunk credentials."],
-  [["asterisk", "freeswitch"], "SIP trunk", "Add TryVox as a SIP provider, then use credentials, an IP allow-list or both."],
-  [["any-sip-pbx"], "SIP trunk", "Connect like any SIP provider. Extensions and call flows stay as they are."],
-  [["sip-byoc"], "Bring Your Own Carrier", "Keep your carrier's routes and rates. TryVox adds routing and call events on top."],
-];
-
-const RELATED: [string, string, string][] = [
-  ["Phone Numbers", "Local, national and toll-free Indian numbers to attach to your trunk.", "/products/phone-numbers/"],
-  ["Voice API", "Place and control calls with REST and get webhooks at every stage.", "/products/voice-api/"],
-  ["Compliance", "Business KYC, consent records and DLT registration, built in.", "/products/compliance/"],
 ];
 
 export function SipSteps() {
@@ -40,84 +25,6 @@ export function SipSteps() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-export function SipStacks() {
-  return (
-    <section className="wrap sipsk">
-      <Head tag="Works with your stack" sub="Hosted agent platforms skip SIP entirely. Everything else connects over a trunk.">
-        How each stack <em>connects.</em>
-      </Head>
-      <Steel className="sipsk-s">
-        <div className="sipsk-in" role="table" aria-label="How each voice stack connects to TryVox">
-          <div className="sk-r sk-h" role="row">
-            <span role="columnheader">Stack</span>
-            <span role="columnheader">Connects by</span>
-            <span role="columnheader">What you set up</span>
-          </div>
-          {STACKS.map(([ids, by, what]) => (
-            <div className="sk-r" role="row" key={ids.join()}>
-              <span className="sk-l" role="cell">
-                {ids.map((id) => (
-                  <BrandLogo id={id} size={20} key={id} />
-                ))}
-              </span>
-              <span className="sk-b" role="cell">
-                <i className={by === "Number binding" ? "g" : ""} />
-                {by}
-              </span>
-              <span className="sk-w" role="cell">{what}</span>
-            </div>
-          ))}
-        </div>
-      </Steel>
-      <div className="sipre">
-        {RELATED.map(([t, b, h]) => (
-          <a className="sipre-a" href={h} key={t}>
-            <b>{t}</b>
-            <span>{b}</span>
-            <em aria-hidden="true">→</em>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** Feature grid: two wide cards, then three narrow ones. Copy sits on top, the product visual below. */
-export function SipFeatures({ rows }: { rows: Row[] }) {
-  return (
-    <section className="wrap sipf">
-      <Head tag="What you get" sub="Everything a production trunk needs, in one account.">
-        Built for agents <em>that take real calls.</em>
-      </Head>
-      <div className="sipf-g">
-        {rows.map((r, i) => (
-          <article className={`sipf-c${i < 2 ? " w" : ""}`} key={i}>
-            <div className="sipf-t">
-              <p className="tag">
-                <i />
-                {r.tag}
-              </p>
-              <h3 className="hd">{r.heading}</h3>
-              <p className="sipf-b">{r.body}</p>
-              {r.points && r.points.length > 0 && (
-                <ul className="sipf-p">
-                  {r.points.map((x) => (
-                    <li key={x}>
-                      <Tick />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <div className="sipf-v">{r.visual}</div>
-          </article>
-        ))}
-      </div>
     </section>
   );
 }
@@ -148,16 +55,225 @@ export function SipHeroPlate({ d }: { d: Product }) {
   );
 }
 
-/** Three short facts under the hero buttons. */
-export function SipHeroFacts({ d }: { d: Product }) {
+
+/** Five trunk features on the dark bento used by the home platform section. */
+export function SipPlatform() {
   return (
-    <dl className="shf">
-      {d.results.map(([l, v]) => (
-        <div key={l}>
-          <dt>{l}</dt>
-          <dd>{v}</dd>
+    <section className="ft4 sft" aria-labelledby="sft-h">
+      <div className="wrap">
+        <div className="ft4-hd">
+          <p className="tag">
+            <i />
+            Features
+          </p>
+          <h2 className="hd h2" id="sft-h">
+            Everything a production trunk needs, <em>in one place.</em>
+          </h2>
         </div>
-      ))}
-    </dl>
+        <div className="ft4-grid">
+          <div className="ft4-c tall c-num">
+            <div className="ft4-t">
+              <h3>Indian numbers on the trunk</h3>
+              <p>Attach local, national and toll-free numbers, verified with online business KYC, to any trunk.</p>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <div className="mk">
+                <div className="mk-h">
+                  <span className="pill">trunk-prod</span>
+                  <span className="sl">/</span>
+                  <span className="pill on">Numbers</span>
+                </div>
+                <div className="mk-r">
+                  <span>+91 80 XXXX 2290</span>
+                  <b>Local</b>
+                </div>
+                <div className="mk-r">
+                  <span>+91 XXXX 118 400</span>
+                  <b>National</b>
+                </div>
+                <div className="mk-r">
+                  <span>1800 XXX 4410</span>
+                  <b>Toll-free</b>
+                </div>
+                <div className="mk-r">
+                  <span>Business KYC</span>
+                  <b className="ok">Complete</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="ft4-c c-sip">
+            <div className="ft4-t">
+              <h3>A trunk in one form</h3>
+              <p>Name it, pick inbound, outbound or both, and point your SIP client at the domain you get.</p>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <pre className="term">
+                <span className="dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {["trunk.created    trunk-prod", "direction        inbound + outbound", "domain           trunk.tryvox.io", " ", "test call        connected"].map((l, i) => (
+                  <span className="tl" style={{ "--k": i } as CSSProperties} key={i}>
+                    {l}
+                  </span>
+                ))}
+                <span className="cur" />
+              </pre>
+            </div>
+          </div>
+
+          <div className="ft4-c c-sms">
+            <div className="ft4-t">
+              <h3>Access control</h3>
+              <p>SIP credentials, IP allow-lists, or both. Rotate credentials without dropping a call.</p>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <div className="mk">
+                <div className="mk-r">
+                  <span>agent-prod</span>
+                  <b>Credential</b>
+                </div>
+                <div className="mk-r">
+                  <span>203.0.113.0/28</span>
+                  <b className="ok">Allowed</b>
+                </div>
+                <div className="mk-r">
+                  <span>Everything else</span>
+                  <b>Denied</b>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="ft4-c tall c-wa">
+            <div className="ft4-t">
+              <h3>Channel limits</h3>
+              <p>Decide how many calls each trunk carries at once, so one campaign never starves another.</p>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <div className="mk sch">
+                <div className="mk-h">
+                  <span className="pill">Channels</span>
+                  <span className="sl">/</span>
+                  <span className="pill on">Live</span>
+                </div>
+                {[["trunk-prod", 18, 30], ["trunk-campaign", 9, 12], ["trunk-staging", 1, 4]].map(([n, u, c]) => (
+                  <div className="mk-r col" key={n as string}>
+                    <span className="sch-l">
+                      <span>{n}</span>
+                      <b>
+                        {u} / {c}
+                      </b>
+                    </span>
+                    <span className="sch-b">
+                      <i style={{ width: `${((u as number) / (c as number)) * 100}%` }} />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="ft4-c wide c-rtc">
+            <div className="ft4-t">
+              <h3>Bring your own carrier</h3>
+              <p>Keep the carrier contract and rates you already have, use TryVox routes, or run both. TryVox handles routing and sends the same call events either way.</p>
+            </div>
+            <div className="ft4-v" aria-hidden="true">
+              <div className="sbyoc">
+                <div className="sbyoc-in">
+                  <span>Your carrier</span>
+                  <span>TryVox routes</span>
+                </div>
+                <i className="sbyoc-ln" />
+                <span className="sbyoc-mid">TryVox routing + call events</span>
+                <i className="sbyoc-ln" />
+                <span className="sbyoc-out">Your agent or PBX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const OBS_POINTS = ["Webhooks for ring, answer, status and hangup, signed with your secret", "Recordings for every call", "Call records through the API"];
+const OBS_LOG: [string, string, string][] = [
+  ["10:42:01", "ring", "+91 80 XXXX 2290"],
+  ["10:42:03", "answer", "trunk-prod"],
+  ["10:42:03", "status", "in-progress"],
+  ["10:44:19", "hangup", "normal clearing"],
+  ["10:44:20", "recording", "ready"],
+];
+
+/** Observability: copy left, call event log right. */
+export function SipObserve() {
+  return (
+    <section className="wrap sob">
+      <div className="sob-c">
+        <Head tag="Observability" sub="Every call through the trunk reports what happened as it happens, so you can tell a carrier problem from an agent problem.">
+          See every call, <em>not just the bill.</em>
+        </Head>
+        <ul className="sipf-p sob-p">
+          {OBS_POINTS.map((x) => (
+            <li key={x}>
+              <Tick />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="pm sob-v" aria-hidden="true">
+        <div className="pm-h">
+          <span className="pm-c">
+            <span>Calls</span>
+            <span className="sep">›</span>
+            <span>call_8f2a19</span>
+          </span>
+          <span className="pm-b">
+            <span className="pill">Signed</span>
+          </span>
+        </div>
+        <ol className="sob-l">
+          {OBS_LOG.map(([t, e, d]) => (
+            <li key={t + e}>
+              <span className="t">{t}</span>
+              <b>{e}</b>
+              <span className="d">{d}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const VOICE: [string, string, string][] = [
+  ["<200ms", "Response time", "Audio reaches your agent fast enough for natural turn-taking."],
+  ["99.9%", "Platform uptime", "Calls keep connecting on sale days and campaign peaks."],
+  ["24/7", "Always available", "Lines answer at 1 AM as well as at 1 PM."],
+];
+
+/** Built for voice AI: the home page figures in a row. */
+export function SipVoice() {
+  return (
+    <section className="wrap svc">
+      <Head tag="Built for voice AI" sub="A voice agent feels broken when callers talk over it. The trunk keeps audio moving so pauses sound human.">
+        Fast enough for <em>natural turn-taking.</em>
+      </Head>
+      <ul className="mx-row svc-row">
+        {VOICE.map(([v, l, d]) => (
+          <li key={l}>
+            <strong>{v}</strong>
+            <b>{l}</b>
+            <span>{d}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
