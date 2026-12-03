@@ -1465,3 +1465,8 @@ main .shp .ihp-l small{font-size:12.5px!important}
 .sbyoc-in1{padding:12px 14px;border:1px solid rgba(195,162,255,.25);background:#120A24;white-space:nowrap}
 .sbyoc-in.out span{border-color:rgba(89,224,122,.5);color:#59E07A}
 @media (max-width:760px){.sbyoc-in span{white-space:normal;padding:10px 6px;font-size:10.5px;min-width:0}}
+/* v36: feature card type on desktop (home + product pages): heading 20px, body 16px */
+@media (min-width:761px){
+  main .ft4-t h3{font-size:20px!important}
+  main .ft4 .ft4-t p{font-size:16px!important;line-height:1.55!important}
+}
