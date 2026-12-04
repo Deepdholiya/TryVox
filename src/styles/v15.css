@@ -1796,3 +1796,67 @@ main .sl-uc-b{margin:10px 0 24px;font-size:16px!important;line-height:1.55;color
 .sl-uc-card .pw-cb{min-height:240px}
 @media (max-width:1000px){.sl-ucc{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(300px,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-40px);padding:0 40px 6px;scrollbar-width:none;scroll-padding-inline:40px}.sl-ucc::-webkit-scrollbar{display:none}.sl-uc-card{scroll-snap-align:start}}
 @media (max-width:640px){.sl-ucc{grid-auto-columns:86%;gap:12px;margin-inline:-16px;padding:0 16px 6px;scroll-padding-inline:16px}.sl-uc-card{padding:22px 18px 18px}main .sl-uc-card h3{font-size:18px!important}main .sl-uc-b{font-size:14px!important}.sl-uc-card .pw-cb{min-height:220px}}
+/* v46 · Developers: one-line hero heading; steel kept only on the code sample plate; webhooks + response as two flat cards; flat doc cards */
+main .ihv.one .ihc h1.hv-h{max-width:none;white-space:nowrap}
+main .ihv.one h1.hv-h em{display:inline}
+.dv-io-g{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dv-io-c{display:flex;flex-direction:column;min-width:0;padding:28px 28px 28px;background:var(--panel);border:1px solid var(--line-2);border-radius:6px}
+.dv-io-k{margin:0;font-family:var(--f-mono);font-size:12px!important;letter-spacing:.07em;text-transform:uppercase;color:var(--hl)}
+main .dv-io-c h3{margin:14px 0 0;font-family:var(--f-head);font-weight:500;font-size:24px!important;line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
+main .dv-io-c>p:not(.dv-io-k){margin:10px 0 0;color:var(--ink-2);max-width:48ch}
+.dv-io-c .ticks{order:4;margin:22px 0 0}
+.dv-io-c .pm{order:5;flex:1;margin-top:24px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+/* doc groups: plain bordered cards, no steel frame or bolts */
+.dv-docs .dgrp{border:1px solid var(--line-2)!important;border-radius:6px!important;background:var(--panel)!important;box-shadow:none!important;padding:24px}
+.dv-docs .dmap{gap:20px}
+@media (max-width:1000px){.dv-io-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  main .ihv.one .ihc h1.hv-h{white-space:normal}
+  .dv-io-g{gap:12px}
+  .dv-io-c{padding:22px 18px 18px}
+  main .dv-io-c h3{font-size:18px!important}
+  main .dv-io-c>p:not(.dv-io-k),main .dv-io-c .ticks li{font-size:14px!important}
+  .dv-docs .dgrp{border-width:1px!important;padding:20px 18px}
+  main .dv-code .ihx-p li{font-size:16px}
+  main .dv-qs .s3 p{font-size:14px!important}
+}
+/* v47 · flat cards (no steel frame or bolts) for About What we build, Integrations tiles and Pricing Scale */
+.ab-cs .ab-c,.int-tiles .tile,.g-scale .gcard{border:1px solid var(--line-2)!important;border-radius:6px!important;background:var(--panel)!important;box-shadow:none!important}
+.ab-cs .ab-c{padding:28px!important}
+.int-tiles .tiles{gap:20px}
+.int-tiles .tile{padding:24px 24px 22px}
+.int-tiles .tile:hover{border-color:var(--hl)!important}
+main .int-tiles .tile b{font-family:var(--f-head);font-size:20px!important;line-height:1.25;letter-spacing:-.02em;margin-top:14px}
+main .int-tiles .tile small{font-size:16px!important;line-height:1.55;color:var(--ink-2)}
+/* pricing hero: exactly two lines */
+main .ihv.two .ihc h1.hv-h{max-width:none}
+main .ihv.two h1.hv-h,main .ihv.two h1.hv-h em{white-space:nowrap}
+@media (max-width:640px){
+  main .ihv.two h1.hv-h{font-size:clamp(18px,5.6vw,27px)!important}
+  .ab-cs .ab-c{padding:22px 18px!important}
+  .int-tiles .tiles{gap:12px}
+  main .int-tiles .tile b{font-size:18px!important}
+  main .int-tiles .tile small{font-size:14px!important}
+}
+/* v48 · dark mode: no light-on-light or dark-on-dark sections */
+/* inset panels go dark with light ink */
+:root[data-theme="dark"] .uc2 .ind-copy,:root[data-theme="dark"] .stl-light,:root[data-theme="dark"] .ihp-p,:root[data-theme="dark"] .dvp-c,:root[data-theme="dark"] .stc-in,:root[data-theme="dark"] .sfl-ft,:root[data-theme="dark"] .ihx-p{background:#16141C!important;color:#ECE8F4!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)!important}
+:root[data-theme="dark"] .dvp-c .hd,:root[data-theme="dark"] .ihp-p b,:root[data-theme="dark"] .ihx-p li,:root[data-theme="dark"] .sfl-ft b,:root[data-theme="dark"] .stc-in h3,:root[data-theme="dark"] .stc-in b{color:#ECE8F4!important}
+:root[data-theme="dark"] .ihp-r p,:root[data-theme="dark"] .dvp-c p,:root[data-theme="dark"] .stc-in p,:root[data-theme="dark"] .sfl-ft p,:root[data-theme="dark"] .sfl-ft span{color:rgba(236,232,244,.68)!important}
+:root[data-theme="dark"] .ihp-r{border-top-color:rgba(255,255,255,.1)!important}
+:root[data-theme="dark"] .ihx-p li{border-top-color:rgba(255,255,255,.1)!important}
+/* compare table */
+:root[data-theme="dark"] .cmp3 .c3l,:root[data-theme="dark"] .cmp3 .c3v{border-top-color:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .cmp3 .c3v{color:rgba(236,232,244,.62)}
+:root[data-theme="dark"] .cmp3 .c3r.c3h b,:root[data-theme="dark"] .cmp3 .c3r.c3f .c3v b{color:#ECE8F4}
+:root[data-theme="dark"] .cmp3 .c3r.c3h small,:root[data-theme="dark"] .cmp3 .c3r.c3f .c3l{color:rgba(236,232,244,.55)!important}
+:root[data-theme="dark"] .cmp3 .c3r.c3f .c3v b small{color:rgba(236,232,244,.45)!important}
+:root[data-theme="dark"] .cmp3 .cx svg{background:rgba(255,255,255,.08);stroke:rgba(236,232,244,.5)}
+:root[data-theme="dark"] .cmp3 .cy svg{stroke:#3EDB5A}
+:root[data-theme="dark"] .cmp3 .cp{background:transparent;border-color:rgba(255,255,255,.16);color:rgba(236,232,244,.7)}
+:root[data-theme="dark"] .cmp3 .c3r:not(.c3h):not(.c3f):hover .c3l,:root[data-theme="dark"] .cmp3 .c3r:not(.c3h):not(.c3f):hover .c3v:not(.us){background:rgba(255,255,255,.03)}
+:root[data-theme="dark"] .cmp3 .c3r.c3h{background:#16141C}
+:root[data-theme="dark"] .c3tabs-l{color:rgba(236,232,244,.55)}
+:root[data-theme="dark"] .c3tabs button:not(.on){background:#16141C;color:#ECE8F4;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}
+:root[data-theme="dark"] .c3tabs button:not(.on) em{color:rgba(236,232,244,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .uc2 .ind-copy,:root:not([data-theme="light"]) .stl-light,:root:not([data-theme="light"]) .ihp-p,:root:not([data-theme="light"]) .dvp-c,:root:not([data-theme="light"]) .stc-in,:root:not([data-theme="light"]) .sfl-ft,:root:not([data-theme="light"]) .ihx-p{background:#16141C!important;color:#ECE8F4!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)!important}:root:not([data-theme="light"]) .dvp-c .hd,:root:not([data-theme="light"]) .ihp-p b,:root:not([data-theme="light"]) .ihx-p li,:root:not([data-theme="light"]) .sfl-ft b,:root:not([data-theme="light"]) .stc-in h3,:root:not([data-theme="light"]) .stc-in b{color:#ECE8F4!important}:root:not([data-theme="light"]) .ihp-r p,:root:not([data-theme="light"]) .dvp-c p,:root:not([data-theme="light"]) .stc-in p,:root:not([data-theme="light"]) .sfl-ft p,:root:not([data-theme="light"]) .sfl-ft span{color:rgba(236,232,244,.68)!important}:root:not([data-theme="light"]) .ihp-r{border-top-color:rgba(255,255,255,.1)!important}:root:not([data-theme="light"]) .ihx-p li{border-top-color:rgba(255,255,255,.1)!important}:root:not([data-theme="light"]) .cmp3 .c3l,:root:not([data-theme="light"]) .cmp3 .c3v{border-top-color:rgba(255,255,255,.08)}:root:not([data-theme="light"]) .cmp3 .c3v{color:rgba(236,232,244,.62)}:root:not([data-theme="light"]) .cmp3 .c3r.c3h b,:root:not([data-theme="light"]) .cmp3 .c3r.c3f .c3v b{color:#ECE8F4}:root:not([data-theme="light"]) .cmp3 .c3r.c3h small,:root:not([data-theme="light"]) .cmp3 .c3r.c3f .c3l{color:rgba(236,232,244,.55)!important}:root:not([data-theme="light"]) .cmp3 .c3r.c3f .c3v b small{color:rgba(236,232,244,.45)!important}:root:not([data-theme="light"]) .cmp3 .cx svg{background:rgba(255,255,255,.08);stroke:rgba(236,232,244,.5)}:root:not([data-theme="light"]) .cmp3 .cy svg{stroke:#3EDB5A}:root:not([data-theme="light"]) .cmp3 .cp{background:transparent;border-color:rgba(255,255,255,.16);color:rgba(236,232,244,.7)}:root:not([data-theme="light"]) .cmp3 .c3r:not(.c3h):not(.c3f):hover .c3l,:root:not([data-theme="light"]) .cmp3 .c3r:not(.c3h):not(.c3f):hover .c3v:not(.us){background:rgba(255,255,255,.03)}:root:not([data-theme="light"]) .cmp3 .c3r.c3h{background:#16141C}:root:not([data-theme="light"]) .c3tabs-l{color:rgba(236,232,244,.55)}:root:not([data-theme="light"]) .c3tabs button:not(.on){background:#16141C;color:#ECE8F4;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.08)}:root:not([data-theme="light"]) .c3tabs button:not(.on) em{color:rgba(236,232,244,.5)}}
