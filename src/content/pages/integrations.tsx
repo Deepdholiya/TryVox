@@ -13,7 +13,7 @@ export function Body() {
       <PageHero tag="Integrations" h1={<>Connect any agent to
                 {" "}
                 <em>a real phone line.</em></>} sub={<>Bind a TryVox number to Vapi, Retell, ElevenLabs, LiveKit or Bolna in a few clicks, or connect any SIP stack. No deployment, no SIP configuration.</>} cta={[["Start free", "https://app.tryvox.io/"], ["Read the docs", "https://docs.tryvox.io/ai-agents"]]} />
-      <section className="wrap sect tight">
+      <section className="wrap sect tight int-tiles">
         <div className="ctr rv">
           <p className="tag">
             <i />
@@ -72,101 +72,88 @@ export function Body() {
           </a>
         </div>
       </section>
-      <section className="wrap r3s">
-        <div className="r3">
-          <div className="r3-copy rv">
-            <p className="tag">
-              <i />
-              Bind
-            </p>
-            <h2 className="hd">
-              Pick, connect,
-              {" "}
-              <em>answer.</em>
-            </h2>
-            <p>
-              Choose a provider, pick a number and an agent, and confirm. Inbound calls to that number go straight to the agent.
-            </p>
+      <section className="wrap sect tight dv-io">
+        <div className="ctr rv">
+          <p className="tag">
+            <i />
+            How it works
+          </p>
+          <h2 className="hd h2">
+            Bind once,
+            {" "}
+            <em>calls arrive with context.</em>
+          </h2>
+        </div>
+        <div className="dv-io-g">
+          <article className="dv-io-c rv">
+            <p className="dv-io-k">Bind</p>
+            <h3>Pick, connect, answer</h3>
+            <p>Choose a provider, pick a number and an agent, and confirm. Inbound calls to that number go straight to the agent.</p>
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>AI agents</span>
+                <span className="sep">›</span>
+                <span>Connect number</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <div className="mprov">
+                <span className="on">
+                  <BrandLogo id="vapi" size={16} onDark />
+                </span>
+                <span>
+                  <BrandLogo id="retell" size={16} onDark />
+                </span>
+                <span><BrandLogo id="elevenlabs" size={16} onDark /></span>
+                <span>
+                  <BrandLogo id="livekit" size={16} onDark />
+                </span>
+                <span>
+                  <BrandLogo id="bolna" size={16} onDark />
+                </span>
+                <span><em>+ more</em></span>
+              </div>
+              <div className="mrow">
+                <span>Number</span>
+                <span><span className="mono">+91 80 4718 2290</span></span>
+              </div>
+              <div className="mrow">
+                <span>Status</span>
+                <span><span className="pill">Connected</span></span>
+              </div>
+            </div>
+          </div>
             <ul className="ticks">
               <li>One number binds to one agent</li>
               <li>No deployment or SIP configuration</li>
               <li>Remove the binding to fall back</li>
             </ul>
-          </div>
-          <div className="r3-vis rv">
-            <div className="pm">
-              <div className="pm-h">
-                <span className="pm-c">
-                  <span>AI agents</span>
-                  <span className="sep">›</span>
-                  <span>Connect number</span>
-                </span>
-              </div>
-              <div className="pm-body">
-                <div className="mprov">
-                  <span className="on">
-                    <BrandLogo id="vapi" size={16} onDark />
-                  </span>
-                  <span>
-                    <BrandLogo id="retell" size={16} onDark />
-                  </span>
-                  <span><BrandLogo id="elevenlabs" size={16} onDark /></span>
-                  <span>
-                    <BrandLogo id="livekit" size={16} onDark />
-                  </span>
-                  <span>
-                    <BrandLogo id="bolna" size={16} onDark />
-                  </span>
-                  <span><em>+ more</em></span>
-                </div>
-                <div className="mrow">
-                  <span>Number</span>
-                  <span><span className="mono">+91 80 4718 2290</span></span>
-                </div>
-                <div className="mrow">
-                  <span>Status</span>
-                  <span><span className="pill">Connected</span></span>
-                </div>
-              </div>
+          </article>
+          <article className="dv-io-c rv">
+            <p className="dv-io-k">Context</p>
+            <h3>Calls arrive with context</h3>
+            <p>Your agent receives direction, route, provider, caller and number in SIP headers.</p>
+          <div className="pm">
+            <div className="pm-h">
+              <span className="pm-c">
+                <span>SIP headers</span>
+                <span className="sep">›</span>
+                <span>Inbound</span>
+              </span>
+            </div>
+            <div className="pm-body">
+              <pre className="mcode">
+                {SIP_HEADERS}
+              </pre>
             </div>
           </div>
-        </div>
-        <div className="r3 flip">
-          <div className="r3-copy rv">
-            <p className="tag">
-              <i />
-              Context
-            </p>
-            <h2 className="hd">
-              Calls arrive
-              {" "}
-              <em>with context.</em>
-            </h2>
-            <p>
-              Your agent receives direction, route, provider, caller and number in SIP headers.
-            </p>
             <ul className="ticks">
               <li>X-TryVox-Direction and Route</li>
               <li>X-TryVox-From and To</li>
               <li>Outbound from agents: in progress</li>
             </ul>
-          </div>
-          <div className="r3-vis rv">
-            <div className="pm">
-              <div className="pm-h">
-                <span className="pm-c">
-                  <span>SIP headers</span>
-                  <span className="sep">›</span>
-                  <span>Inbound</span>
-                </span>
-              </div>
-              <div className="pm-body">
-                <pre className="mcode">
-                  {SIP_HEADERS}
-                </pre>
-              </div>
-            </div>
-          </div>
+          </article>
         </div>
       </section>
       <Faq items={[["Which agent platforms work with TryVox?", "Vapi, Retell, ElevenLabs, LiveKit and Bolna, plus any standards-based SIP stack."], ["Do I need to configure SIP for agent platforms?", "No. Binding a number to an agent needs no deployment or SIP configuration."], ["Can agents call out through TryVox?", "Outbound calls from agents are still in progress. Inbound calls work today."]]} />

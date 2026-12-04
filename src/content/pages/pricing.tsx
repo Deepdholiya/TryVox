@@ -4,13 +4,13 @@ import { PageHero } from "@/components/kit";
 import { Breadcrumb, Estimator, Icon, Faq, VolumeTiles } from "@/components";
 import { BrandLogo } from "@/components/BrandLogo";
 
-export const meta = { title: "Pricing: Pay-Per-Minute Telephony for AI Voice Agents | TryVox", description: "Telephony for AI voice agents in India: ₹100 setup fee, ₹399 monthly rent and per-minute calls. No lock-in. Volume rate cards on request." };
+export const meta = { title: "Pricing: Pay-Per-Minute Telephony for AI Voice Agents | TryVox", description: "Telephony for AI voice agents in India: ₹100 setup fee, monthly rent from ₹399 and per-minute calls. No lock-in. Volume rate cards on request." };
 
 export function Body() {
   return (
     <>
       <Breadcrumb items={[["Pricing", null]]} path="/pricing/" />
-      <PageHero className="short" tag="Pricing" h1={<>Pricing for every stage.
+      <PageHero className="short two" tag="Pricing" h1={<>Pricing for every stage.
             {" "}
             <em>Pay per minute, scale with volume.</em></>} sub={<>See how TryVox pricing works below. Get in touch for a rate card that fits your volume.</>} cta={[["Let’s chat", "/contact/"], ["Start free", "https://app.tryvox.io/"]]} />
       <section className="gx">
@@ -47,7 +47,7 @@ export function Body() {
             </div>
             <div className="grow">
               <span>Monthly rent</span>
-              <b>₹399</b>
+              <b>From ₹399</b>
             </div>
             <div className="grow">
               <span>Billing</span>
@@ -60,7 +60,7 @@ export function Body() {
           </div>
           <p className="gnote">Voice and messaging on one bill. Numbers require business KYC.</p>
         </div>
-        <div className="wrap gsec">
+        <div className="wrap gsec g-scale">
           <div className="shd c rv">
             <p className="tag">
               <i />
@@ -75,7 +75,7 @@ export function Body() {
                 <span className="gn mono">01</span>
                 Go live on pay as you go
               </h3>
-              <span className="gside">₹100 setup · ₹399/month</span>
+              <span className="gside">₹100 setup · from ₹399/month</span>
             </div>
             <p className="gp1">
               <b>Live in minutes.</b>
@@ -96,7 +96,7 @@ export function Body() {
               Unlock volume rates as you grow.
             </p>
             <VolumeTiles as="div" className="gts">
-              <button type="button" className="gt on" data-i="0" data-msg="₹399 a month plus per-minute calls. No lock-in.">
+              <button type="button" className="gt on" data-i="0" data-msg="From ₹399 a month plus per-minute calls. No lock-in.">
                 <b>Up to 10k</b>
                 <small>minutes a month</small>
               </button>
@@ -113,7 +113,7 @@ export function Body() {
                 <small>Custom</small>
               </button>
             </VolumeTiles>
-            <p className="gmsg" aria-live="polite">₹399 a month plus per-minute calls. No lock-in.</p>
+            <p className="gmsg" aria-live="polite">From ₹399 a month plus per-minute calls. No lock-in.</p>
           </div>
           <div className="gcard rv">
             <div className="gch">
@@ -185,7 +185,7 @@ export function Body() {
       </section>
       <Estimator />
       <IntegrationHub />
-      <Faq items={[["What does TryVox cost?", "A one-time ₹100 setup fee, ₹399 monthly rent, and calls billed per minute on one account. Volume rate cards are available on request."], ["Is there a contract or lock-in?", "No. There is no lock-in, so you can stop any time."], ["How do I get volume rates?", "Use the estimator, then ask for a rate card from the contact page."], ["Is messaging billed separately?", "Voice and messaging run on one account and one bill."]]} />
+      <Faq items={[["What does TryVox cost?", "A one-time ₹100 setup fee, monthly rent from ₹399, and calls billed per minute on one account. Volume rate cards are available on request."], ["Is there a contract or lock-in?", "No. There is no lock-in, so you can stop any time."], ["How do I get volume rates?", "Use the estimator, then ask for a rate card from the contact page."], ["Is messaging billed separately?", "Voice and messaging run on one account and one bill."]]} />
     </>
   );
 }

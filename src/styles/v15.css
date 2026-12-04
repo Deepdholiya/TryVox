@@ -1820,3 +1820,21 @@ main .dv-io-c>p:not(.dv-io-k){margin:10px 0 0;color:var(--ink-2);max-width:48ch}
   main .dv-code .ihx-p li{font-size:16px}
   main .dv-qs .s3 p{font-size:14px!important}
 }
+/* v47 · flat cards (no steel frame or bolts) for About What we build, Integrations tiles and Pricing Scale */
+.ab-cs .ab-c,.int-tiles .tile,.g-scale .gcard{border:1px solid var(--line-2)!important;border-radius:6px!important;background:var(--panel)!important;box-shadow:none!important}
+.ab-cs .ab-c{padding:28px!important}
+.int-tiles .tiles{gap:20px}
+.int-tiles .tile{padding:24px 24px 22px}
+.int-tiles .tile:hover{border-color:var(--hl)!important}
+main .int-tiles .tile b{font-family:var(--f-head);font-size:20px!important;line-height:1.25;letter-spacing:-.02em;margin-top:14px}
+main .int-tiles .tile small{font-size:16px!important;line-height:1.55;color:var(--ink-2)}
+/* pricing hero: exactly two lines */
+main .ihv.two .ihc h1.hv-h{max-width:none}
+main .ihv.two h1.hv-h,main .ihv.two h1.hv-h em{white-space:nowrap}
+@media (max-width:640px){
+  main .ihv.two h1.hv-h{font-size:clamp(18px,5.6vw,27px)!important}
+  .ab-cs .ab-c{padding:22px 18px!important}
+  .int-tiles .tiles{gap:12px}
+  main .int-tiles .tile b{font-size:18px!important}
+  main .int-tiles .tile small{font-size:14px!important}
+}
