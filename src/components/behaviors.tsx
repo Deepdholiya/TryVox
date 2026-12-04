@@ -184,7 +184,12 @@ export const AboutProblems = behavior("AboutProblems", (ab, c) => {
     ds.forEach((x, j) => x.classList.toggle("on", j === a));
     if (innerWidth > 1000) {
       const e = ps[a];
-      l.style.setProperty("--ly", g.clientHeight / 2 - e.offsetTop - e.offsetHeight / 2 + "px");
+      // centre the active problem, but never leave empty space above the first or below the last
+      const h = g.clientHeight;
+      let ly = h / 2 - e.offsetTop - e.offsetHeight / 2;
+      if (l.offsetHeight > h) ly = Math.min(0, Math.max(ly, h - l.offsetHeight));
+      l.style.setProperty("--ly", ly + "px");
+      g.style.setProperty("--dc", ly + e.offsetTop + e.offsetHeight / 2 + "px");
     } else l.style.setProperty("--ly", "0px");
   });
 });

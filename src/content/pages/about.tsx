@@ -378,35 +378,6 @@ export function Body() {
         </section>
       </div>
       <IntegrationHub />
-      <div className="abx">
-        <section className="ab-cta">
-          <svg className="ab-orb" viewBox="0 0 1000 440" aria-hidden="true">
-            <ellipse cx="500" cy="220" rx="480" ry="200" />
-            <ellipse className="d" cx="500" cy="220" rx="410" ry="160" />
-            <circle r="5">
-              <animateMotion dur="14s" repeatCount="indefinite" path="M20,220 a480,200 0 1,0 960,0 a480,200 0 1,0 -960,0" />
-            </circle>
-            <circle className="s" r="3">
-              <animateMotion dur="10s" repeatCount="indefinite" path="M910,220 a410,160 0 1,0 -820,0 a410,160 0 1,0 820,0" />
-            </circle>
-          </svg>
-          <div className="wrap">
-            <p className="tag">
-              <i />
-              Get started
-            </p>
-            <h2 className="hd h2">
-              Give every agent
-              {" "}
-              <em>a real phone line.</em>
-            </h2>
-            <div className="cta">
-              <a className="kbtn" href="https://app.tryvox.io/">Start free</a>
-              <a className="obtn" href="/contact/">Contact us</a>
-            </div>
-          </div>
-        </section>
-      </div>
     </>
   );
 }

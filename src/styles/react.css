@@ -419,3 +419,7 @@ main .ppn-c h2.hd,main .r3 h2.hd{font-size:var(--t-h2)!important;line-height:1.0
 .abp+.sect{padding-top:0!important}
 .ahp-fade{height:var(--sp)!important}
 .ahp-fade+.rvs,.ahp-fade+section.rvs{padding-top:0!important}
+/* about: tighter gap between the problems panel and What we build */
+.abp{padding-bottom:clamp(24px,2.4vw,32px)!important}
+@media (min-width:1001px){.abp .abf{height:min(420px,58vh)}}
+@media (min-width:1001px){.abp .abp-g{grid-template-rows:minmax(0,100%)}.abp .abp-l{align-self:start}.abp .ab-d{top:var(--dc,50%);transition:opacity .45s,transform .55s var(--ease),top .6s var(--ease)}}
